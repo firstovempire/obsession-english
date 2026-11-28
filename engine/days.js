@@ -1,5 +1,5 @@
 /* Модули дня: архив год → месяц → число, страница модуля, отчёт для Claude. */
-import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, norm, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso } from './core.js';
+import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, norm, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso, redirect } from './core.js';
 import { enrollDay, dueList } from './srs.js';
 import { modScore, mastery, topicEntry, PASS } from './grammar.js';
 import { planReport, factMin } from './method.js';
@@ -194,8 +194,8 @@ export function register() {
   route(/^days$/, () => archive());
   route(/^days\/(\d{4})$/, y => archive(y));
   route(/^days\/(\d{4})\/(\d{2})$/, month);
-  route(/^days\/(\d{4})-(\d{2})$/, (y, m) => location.replace(`#/days/${y}/${m}`)); // старые ссылки
+  route(/^days\/(\d{4})-(\d{2})$/, (y, m) => redirect(`#/days/${y}/${m}`)); // старые ссылки
   route(/^day\/(\d{4}-\d{2}-\d{2})$/, id => dayPage(id));
   route(/^day\/(\d{4}-\d{2}-\d{2})\/(\w+)$/, (id, to) => dayPage(id, to)); // сразу к разделу: #/day/2026-11-29/tk
-  route(/^day$/, () => latest() ? location.replace('#/day/' + latest().id) : archive());
+  route(/^day$/, () => latest() ? redirect('#/day/' + latest().id) : archive());
 }

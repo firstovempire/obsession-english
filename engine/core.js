@@ -112,21 +112,34 @@ export const openGuide = id => guideOpener(id);
 const routes = [];
 export const route = (re, fn) => routes.push([re, fn]);
 export const go = h => { if (location.hash === h) render(); else location.hash = h; };
-export const rerender = () => render();
+export const rerender = () => render(true);
 let navHook = () => {};
 export const setNavHook = f => { navHook = f; };
-export async function render() {
+/* «Назад» = туда, откуда пришёл: каждая запись истории помнит свою глубину внутри сайта (d) и прокрутку (y).
+   d > 0 → history.back(); d = 0 (открыл по ссылке снаружи) → на уровень выше по адресу. */
+let curD = -1, curHash = '', yTimer = 0, pendD = null;
+/* переадресация без новой записи в истории: глубина остаётся прежней */
+export const redirect = h => { pendD = curD; location.replace(h); };
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('scroll', () => { clearTimeout(yTimer); yTimer = setTimeout(() => { const st = history.state; if (st && st.d === curD && location.hash === curHash) history.replaceState({ ...st, y: scrollY }, ''); }, 150); }, { passive: true });
+export async function render(same) {
+  same = same === true;
   cleanup.forEach(f => { try { f(); } catch (e) {} }); cleanup = [];
   document.onkeydown = null; if ('speechSynthesis' in window) speechSynthesis.cancel();
   const path = location.hash.replace(/^#\/?/, '');
+  if (!history.state || history.state.d == null) history.replaceState({ d: pendD != null ? pendD : curD + 1 }, '');
+  pendD = null;
+  curD = history.state.d; curHash = location.hash;
+  const keepY = same ? scrollY : history.state.y;
   const back = document.getElementById('back'), parts = path.split('/').filter(Boolean);
-  if (parts.length) { back.href = '#/' + parts.slice(0, -1).join('/'); back.removeAttribute('aria-disabled'); } else { back.removeAttribute('href'); back.setAttribute('aria-disabled', 'true'); }
+  if (parts.length || curD > 0) { back.href = '#/' + parts.slice(0, -1).join('/'); back.removeAttribute('aria-disabled'); } else { back.removeAttribute('href'); back.setAttribute('aria-disabled', 'true'); }
+  back.onclick = curD > 0 ? e => { e.preventDefault(); history.back(); } : null;
   navHook(path);
-  scrollTo(0, 0);
+  if (!same) scrollTo(0, 0);
   for (const [re, fn] of routes) {
     const m = path.match(re);
-    if (m) { try { await fn(...m.slice(1)); } catch (e) { console.error(e); show(`<h1>Ошибка</h1><p class="mute">${esc(e.message)}</p><p><a href="#/">На главную</a></p>`); } return; }
+    if (m) { try { await fn(...m.slice(1)); } catch (e) { console.error(e); show(`<h1>Ошибка</h1><p class="mute">${esc(e.message)}</p><p><a href="#/">На главную</a></p>`); } if (keepY) scrollTo(0, keepY); return; }
   }
-  location.replace('#/');
+  redirect('#/');
 }
 export const loading = () => { app().innerHTML = '<p class="mute">Загрузка…</p>'; };

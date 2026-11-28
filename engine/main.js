@@ -1,5 +1,5 @@
 /* Точка входа: главная «Сегодня», настройки (бэкап), верхнее меню, запуск. */
-import { S, CAT, loadCatalog, route, render, show, esc, dayName, exportState, importState, hasData, setNavHook, DAY, plural } from './core.js';
+import { S, CAT, loadCatalog, route, render, show, esc, dayName, exportState, importState, hasData, setNavHook, DAY, plural, redirect } from './core.js';
 import * as grammar from './grammar.js';
 import * as srs from './srs.js';
 import * as days from './days.js';
@@ -79,7 +79,7 @@ offlineSetup();
   route(/^$/, todayPage);
   route(/^settings$/, settings);
   // старые ссылки вида #/to-be/need/test → #/g/to-be/need/test
-  route(/^([\w-]+)(\/.*)?$/, (id, rest) => { if (CAT.grammar.some(t => t.id === id && t.ready)) location.replace('#/g/' + id + (rest || '')); else location.replace('#/'); });
+  route(/^([\w-]+)(\/.*)?$/, (id, rest) => { if (CAT.grammar.some(t => t.id === id && t.ready)) redirect('#/g/' + id + (rest || '')); else redirect('#/'); });
   setNavHook(nav);
   // значок облака в шапке
   const dl = document.createElement('button'); dl.className = 'dlbtn'; dl.innerHTML = '⬇<span> Скачать прогресс</span>'; dl.title = 'Скачать прогресс в файл'; dl.setAttribute('aria-label', 'Скачать прогресс в файл');
@@ -87,7 +87,7 @@ offlineSetup();
   const ci = document.createElement('a'); ci.id = 'cloud'; ci.href = '#/settings'; document.querySelector('.bar1').append(dl, ci);
   const paint = s => { ci.textContent = { ok: '☁', saving: '⟳', offline: '⚠', error: '⚠', signedout: '☁?' }[s] || ''; ci.title = STATUS[s] || ''; ci.className = 'cloud ' + s; };
   onCloud(s => { paint(s); if (location.hash === '#/settings' && !document.activeElement.matches('input,textarea')) settings(); });
-  cloudStart(() => { if (!document.activeElement.matches('input,textarea')) render(); });
+  cloudStart(() => { if (!document.activeElement.matches('input,textarea')) render(true); });
   addEventListener('hashchange', render);
   render();
 })();

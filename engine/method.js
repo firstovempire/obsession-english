@@ -1,5 +1,5 @@
 /* Методика: система (план до B2), план недели, виджет «сегодня», подсказки (окно), самоанализ недели. */
-import { S, save, route, show, crumbs, esc, iso, dayName, copyText, rerender, setGuideOpener, wireCommon } from './core.js';
+import { S, save, route, show, crumbs, esc, iso, dayName, copyText, rerender, setGuideOpener, wireCommon, redirect } from './core.js';
 import { WEEK, MIN_DAY } from '../content/method/week.js';
 import { GUIDES, RETRO_Q } from '../content/method/guides.js';
 import PLAN from '../content/method/plan.js';
@@ -174,5 +174,5 @@ export function register() {
   route(/^method\/books$/, booksPage);
   route(/^method\/plan$/, () => show(PLAN, H('Система')));
   route(/^method\/guide\/([\w-]+)$/, id => show(`<div class="sec">${guideHtml(id)}</div>`, H('Подсказка')));
-  route(/^(week|plan)$/, p => location.replace('#/method/' + p)); // старые ссылки
+  route(/^(week|plan)$/, p => redirect('#/method/' + p)); // старые ссылки
 }
