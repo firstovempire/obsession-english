@@ -9,7 +9,14 @@ import { CAT } from './core.js';
 
 const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const monday = (d = new Date()) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
-const fixHref = h => h === '#/day' ? (latest() ? '#/day/' + latest().id : '#/days') : h;
+/* ссылка блока плана для конкретного дня k: модуль этого дня, его экзамен, задания блоков */
+const fixHref = (h, k) => {
+  const d = CAT.days.find(x => x.id === k), mod = d || latest();
+  if (h === '#/day') return mod ? '#/day/' + mod.id : '#/days';
+  if (h === '#/exam') { const r = d && d.related.find(x => x.endsWith('/exam')); return r ? '#/g/' + r.replace('/exam', '') + '/exam' : '#/grammar'; }
+  if (!h) return d && d.hasTasks ? '#/day/' + d.id + '/tk' : '';
+  return h;
+};
 const pstate = k => S.plan[k] || (S.plan[k] = { done: {}, min: false });
 const blocksFor = (d, st) => st.min ? MIN_DAY : (WEEK[d.getDay()] || { blocks: [] }).blocks;
 const ratio = d => { const st = S.plan[iso(d)]; if (!st) return 0; const b = blocksFor(d, st); return b.length ? b.filter((_, i) => st.done[i]).length / b.length : 0; };
@@ -42,7 +49,7 @@ export function planWidget() {
     ${isToday ? '' : `<div class="pw-other"><span>${future ? 'Это план на будущий день: смотреть можно, отмечать нельзя.' : ahead ? 'По календарю этот день ещё впереди, но модуль на него уже есть: отмечай блоки и минуты здесь.' : 'Ты смотришь прошедший день. Можно дописать минуты задним числом и закрыть его.'}</span><button class="lnk" id="ptoday">← к сегодня</button></div>`}
     <div class="pw-head"><div><b>${isToday ? '' : esc(dayName(k)) + ', '}${esc(w.name)} · ${esc(st.min ? 'Минимум (тяжёлый день)' : w.theme)}</b><small class="mute">${st.min ? 'Пропуск хуже короткого дня. Сделай хотя бы это.' : esc(w.note)}</small></div><span class="badge ${fact >= tot ? 'ok' : ''}" id="pwsum">${fact} / ${tot} мин</span></div>
     ${lock ? '' : '<p class="mute pw-hint">Отмечай блок галочкой и пиши справа, сколько минут <b>на самом деле</b> ушло. В конце нажми «Закончить день», даже если успел не всё.</p>'}
-    <div class="pw-list">${bl.map((b, i) => `<div class="pb ${st.done[i] ? 'on' : ''}"><label><input type="checkbox" data-pb="${i}" ${st.done[i] ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="pm">${b.min}′</span><span><b>${esc(b.t)}</b>${b.d ? `<small>${esc(b.d)}</small>` : ''}</span></label>${inp(i, b.min)}<span class="pa">${b.href ? `<a class="ico" href="${fixHref(b.href)}" title="Открыть">→</a>` : ''}${b.g ? `<button class="ico" data-guide="${b.g}" title="Как делать правильно">?</button>` : ''}</span></div>`).join('')}
+    <div class="pw-list">${bl.map((b, i) => `<div class="pb ${st.done[i] ? 'on' : ''}"><label><input type="checkbox" data-pb="${i}" ${st.done[i] ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="pm">${b.min}′</span><span><b>${esc(b.t)}</b>${b.d ? `<small>${esc(b.d)}</small>` : ''}</span></label>${inp(i, b.min)}<span class="pa">${fixHref(b.href, k) ? `<a class="ico" href="${fixHref(b.href, k)}" title="Открыть">→</a>` : ''}${b.g ? `<button class="ico" data-guide="${b.g}" title="Как делать правильно">?</button>` : ''}</span></div>`).join('')}
     ${readingNow().length ? `<div class="pb rd"><span class="pm">📖</span><span><small>Сейчас читаешь</small><b>${readingNow().map(b => esc(b.title)).join(', ')}</b></span><span class="pa"><a class="ico" href="#/method/books" title="Что читать">→</a></span></div>` : ''}
     <div class="pb extra"><label><span class="pm">+</span><span><b>Сверх плана</b><small>Книга, сериал, разговор: всё на английском помимо блоков.</small></span></label>${inp('x', 0)}<span class="pa"></span></div></div>
     ${closed ? `<div class="pw-done"><b>✓ День закрыт: ${fmtMin(fact)}</b> <span class="mute">из ${tot} мин по плану · блоков ${bl.filter((_, i) => st.done[i]).length} из ${bl.length}</span><br><button class="lnk" id="preopen">исправить</button> · <a class="lnk" href="#/progress">график времени</a></div>`
@@ -143,8 +150,8 @@ function methodHome() {
     <a class="row" href="#/method/books"><span class="num">❑</span><span><b>Что читать</b><small>Книги по этапам от A2 до Аристотеля, где брать epub, отметки «читаю / прочитал»</small></span><span></span></a></div>
     <h2>Подсказки: как делать правильно</h2><div class="glist">${Object.keys(GUIDES).map(id => `<button class="gcard" data-guide="${id}"><b>${esc(GUIDES[id].title)}</b><small>${esc(GUIDES[id].short)}</small></button>`).join('')}</div>`, crumbs(['#/', 'Главная'], 'Методика'));
 }
-function weekPage() {
-  const now = new Date(), mon = monday(now), wk = iso(mon), R = S.retro[wk] || (S.retro[wk] = {});
+function weekPage(toRetro) {
+  const now = studyDay(), mon = monday(now), wk = iso(mon), R = S.retro[wk] || (S.retro[wk] = {});
   const order = [1, 2, 3, 4, 5, 6, 0];
   const total = order.reduce((a, i) => a + WEEK[i].blocks.reduce((x, b) => x + b.min, 0), 0);
   show(`<h1>План недели</h1><p class="mute">Около ${Math.round(total / 60)} часов в неделю. Основа каждый будний день одна и та же: повторение, модуль дня, Mr. X (50 мин). Меняется вторая половина: слушание, чтение, грамматика, говорение, погружение.</p>` +
@@ -152,16 +159,18 @@ function weekPage() {
       return `<details class="wkd ${cur ? 'cur' : ''}" ${cur ? 'open' : ''}><summary><b>${w.name}</b> · ${esc(w.theme)} <span class="mute">· ${tot} мин${r ? ` · сделано ${Math.round(r * 100)}%` : ''}</span></summary><p class="mute">${esc(w.note)}</p>
       <table class="ex">${w.blocks.map(b => `<tr><td><b>${b.min}′ ${esc(b.t)}</b><small class="mute">${esc(b.d || '')}</small></td><td style="width:1%;white-space:nowrap">${b.g ? `<button class="ico" data-guide="${b.g}">? как</button>` : ''}</td></tr>`).join('')}</table></details>`; }).join('') +
     `<h2>Подсказки</h2><div class="glist">${Object.keys(GUIDES).map(id => `<button class="gcard" data-guide="${id}"><b>${esc(GUIDES[id].title)}</b><small>${esc(GUIDES[id].short)}</small></button>`).join('')}</div>
-    <h2>Самоанализ недели <span class="mute" style="font-size:16px;font-weight:400">· неделя с ${dayName(wk)}</span></h2><p class="mute">Заполняй в воскресенье, цифры бери со страницы <a href="#/progress">прогресса</a>. Потом скопируй и пришли мне.</p>
+    <h2 id="retro">Самоанализ недели <span class="mute" style="font-size:16px;font-weight:400">· неделя с ${dayName(wk)}</span></h2><p class="mute">Заполняй в воскресенье, цифры бери со страницы <a href="#/progress">прогресса</a>. Потом скопируй и пришли мне.</p>
     ${RETRO_Q.map((q, i) => `<p class="trq">${i + 1}. ${esc(q)}</p><textarea class="ta" rows="2" data-rq="${i}">${esc(R[i] || '')}</textarea>`).join('')}
     <div class="btns"><button class="btn" id="rcopy">Скопировать самоанализ</button></div><p class="mute" id="copied" aria-live="polite"></p>`, H('План недели'));
   document.querySelectorAll('[data-rq]').forEach(t => t.oninput = () => { R[t.dataset.rq] = t.value; save(); });
   document.getElementById('rcopy').onclick = () => copyText(`=== Самоанализ недели с ${dayName(wk)} ===\n` + RETRO_Q.map((q, i) => `${i + 1}. ${q}\n   ${R[i] || '—'}`).join('\n'), document.getElementById('copied'));
+  if (toRetro) { const h = document.getElementById('retro'); h.scrollIntoView(); const t = document.querySelector('[data-rq="0"]'); if (t) t.focus({ preventScroll: true }); }
 }
 
 export function register() {
   route(/^method$/, methodHome);
-  route(/^method\/week$/, weekPage);
+  route(/^method\/week$/, () => weekPage());
+  route(/^method\/retro$/, () => weekPage(true));
   route(/^method\/books$/, booksPage);
   route(/^method\/plan$/, () => show(PLAN, H('Система')));
   route(/^method\/guide\/([\w-]+)$/, id => show(`<div class="sec">${guideHtml(id)}</div>`, H('Подсказка')));

@@ -78,7 +78,7 @@ function wireTr(d, s, onChange = () => {}) {
 const trReport = (items, bucket) => (items || []).map((t, i) => { const r = (bucket || {})[i] || {}; return `${i + 1}. ${t.ru}\n   первый ответ: ${r.first || '—'}${r.v && r.v !== r.first ? `\n   финальный: ${r.v}` : ''}  [${r.fo ? 'совпало сразу' : r.ok === true ? (r.self ? 'считаю верным' : 'исправил') : r.ok === false ? 'не совпало' : 'не делал'}]`; }).join('\n');
 
 /* ---------- страница модуля ---------- */
-async function dayPage(id) {
+async function dayPage(id, to) {
   const meta = CAT.days.find(x => x.id === id); if (!meta) return archive();
   loading(); const d = (await loadModule(meta.file)).default;
   const s = S.days[id] || (S.days[id] = { tr: {}, wu: {}, speak: '', write: '', hard: '', min: '' }); save();
@@ -174,6 +174,7 @@ async function dayPage(id) {
   document.querySelectorAll('[data-f]').forEach(el => el.oninput = () => { const v = s.vid || (s.vid = {}); v[el.dataset.f.slice(4)] = el.value; save(); paintMiss(); });
   paintMiss();
   wireTr(d, s, () => { autoMark(); paintMiss(); });
+  if (to) go(to);
   document.getElementById('done').onclick = e => { s.done = !s.done; save(); e.target.textContent = s.done ? '✓ Модуль сделан' : 'Отметить модуль сделанным'; };
   document.getElementById('copy').onclick = () => {
     const tests = (d.related || []).filter(r => r.includes('/')).map(r => { const [tid, mid] = r.split('/'), t = topicEntry(tid); if (t && mid === 'exam') return `${t.title} / ЭКЗАМЕН: ${S.tests.exam[tid] == null ? 'не сдавал' : 'лучший ' + S.tests.exam[tid] + '%'}`; const mm = t && t.modules.find(x => x.id === mid); return mm ? `${t.title} / ${plain(mm.title)}: ${modScore(tid, mid) == null ? 'не проходил' : modScore(tid, mid) + '%'}` : ''; }).filter(Boolean).join('\n');
@@ -194,6 +195,7 @@ export function register() {
   route(/^days\/(\d{4})$/, y => archive(y));
   route(/^days\/(\d{4})\/(\d{2})$/, month);
   route(/^days\/(\d{4})-(\d{2})$/, (y, m) => location.replace(`#/days/${y}/${m}`)); // старые ссылки
-  route(/^day\/(\d{4}-\d{2}-\d{2})$/, dayPage);
+  route(/^day\/(\d{4}-\d{2}-\d{2})$/, id => dayPage(id));
+  route(/^day\/(\d{4}-\d{2}-\d{2})\/(\w+)$/, (id, to) => dayPage(id, to)); // сразу к разделу: #/day/2026-11-29/tk
   route(/^day$/, () => latest() ? location.replace('#/day/' + latest().id) : archive());
 }

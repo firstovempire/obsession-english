@@ -90,7 +90,7 @@ for (const f of walk(C('days')).sort()) {
   const label = `${+m[3]} ${MONG[+m[2] - 1]} · ${d.title}`;
   (d.phrases || []).forEach(p => addCard(p, label, where, date));
   days.push({ id: date, date, type: d.type, title: d.title, focus: d.focus || '', related: d.related || [], file: where,
-    nTr: (d.translate || []).length, nPh: (d.phrases || []).length, hasLetter: !!d.letter });
+    nTr: (d.translate || []).length, nPh: (d.phrases || []).length, hasLetter: !!d.letter, hasTasks: !!(d.tasks && d.tasks.length) });
 }
 
 /* ---------- итог ---------- */
