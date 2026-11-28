@@ -25,17 +25,21 @@ export const planMin = d => { const st = S.plan[iso(d)] || { min: false }; retur
 const fmtMin = m => m >= 60 ? `${Math.floor(m / 60)} ч${m % 60 ? ' ' + m % 60 + ' мин' : ''}` : m + ' мин';
 /* выбранный день в полоске недели: null = сегодня */
 let sel = null;
-const selDate = () => sel ? new Date(sel + 'T12:00') : new Date();
+/* учебный день может обогнать календарь (сдвинутый режим сна): день впереди, на который уже есть модуль, открыт для отметок.
+   Если календарное «сегодня» закрыто, а модуль на следующий день есть, по умолчанию показываем его. */
+const hasModule = k => CAT.days.some(d => d.id === k);
+const studyDay = () => { const t = new Date(), k = iso(t); if (!(S.plan[k] || {}).closed) return t; const n = new Date(t); n.setDate(t.getDate() + 1); return hasModule(iso(n)) ? n : t; };
+const selDate = () => sel ? new Date(sel + 'T12:00') : studyDay();
 export function planWidget() {
-  const today = new Date(), tk = iso(today); if (sel === tk) sel = null;
-  const now = selDate(), k = iso(now), isToday = k === tk, future = k > tk, st = S.plan[k] || { done: {}, min: false }, w = WEEK[now.getDay()], mins = st.mins || {}, closed = !!st.closed;
+  const today = studyDay(), tk = iso(today); if (sel === tk) sel = null;
+  const now = selDate(), k = iso(now), isToday = k === tk, future = k > tk && !hasModule(k), ahead = k > tk && !future, st = S.plan[k] || { done: {}, min: false }, w = WEEK[now.getDay()], mins = st.mins || {}, closed = !!st.closed;
   const lock = closed || future, bl = blocksFor(now, st), tot = bl.reduce((a, b) => a + b.min, 0), fact = factMin(k), mon = monday(now);
   const strip = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const r = ratio(d), wk = WEEK[d.getDay()], cur = iso(d) === tk, past = iso(d) < tk && iso(d) >= startDate(), f = factMin(iso(d)), on = iso(d) === k;
     return `<button type="button" class="wd ${cur ? 'cur' : ''} ${on ? 'sel' : ''} ${r === 1 ? 'full' : r > 0 ? 'part' : past ? 'miss' : ''}" data-wd="${iso(d)}" aria-pressed="${on}" title="${esc(dayName(iso(d)))}: показать план"><b>${WD[d.getDay()]}${f ? ` <em>${f}′</em>` : ''}</b><small>${esc(wk.theme)}</small><i style="width:${r * 100}%"></i></button>`; }).join('');
   const val = key => mins[key] != null && mins[key] !== '' ? num(mins[key]) : '';
   const inp = (key, ph) => `<span class="pmw"><input class="pmin" type="number" inputmode="numeric" min="0" max="900" data-pm="${key}" value="${val(key)}" placeholder="${ph}" aria-label="Сколько минут ушло" ${lock ? 'disabled' : ''}><small>мин</small></span>`;
   return `<div class="plan-w ${closed ? 'closed' : ''}">
-    ${isToday ? '' : `<div class="pw-other"><span>${future ? 'Это план на будущий день: смотреть можно, отмечать нельзя.' : 'Ты смотришь прошедший день. Можно дописать минуты задним числом и закрыть его.'}</span><button class="lnk" id="ptoday">← к сегодня</button></div>`}
+    ${isToday ? '' : `<div class="pw-other"><span>${future ? 'Это план на будущий день: смотреть можно, отмечать нельзя.' : ahead ? 'По календарю этот день ещё впереди, но модуль на него уже есть: отмечай блоки и минуты здесь.' : 'Ты смотришь прошедший день. Можно дописать минуты задним числом и закрыть его.'}</span><button class="lnk" id="ptoday">← к сегодня</button></div>`}
     <div class="pw-head"><div><b>${isToday ? '' : esc(dayName(k)) + ', '}${esc(w.name)} · ${esc(st.min ? 'Минимум (тяжёлый день)' : w.theme)}</b><small class="mute">${st.min ? 'Пропуск хуже короткого дня. Сделай хотя бы это.' : esc(w.note)}</small></div><span class="badge ${fact >= tot ? 'ok' : ''}" id="pwsum">${fact} / ${tot} мин</span></div>
     ${lock ? '' : '<p class="mute pw-hint">Отмечай блок галочкой и пиши справа, сколько минут <b>на самом деле</b> ушло. В конце нажми «Закончить день», даже если успел не всё.</p>'}
     <div class="pw-list">${bl.map((b, i) => `<div class="pb ${st.done[i] ? 'on' : ''}"><label><input type="checkbox" data-pb="${i}" ${st.done[i] ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="pm">${b.min}′</span><span><b>${esc(b.t)}</b>${b.d ? `<small>${esc(b.d)}</small>` : ''}</span></label>${inp(i, b.min)}<span class="pa">${b.href ? `<a class="ico" href="${fixHref(b.href)}" title="Открыть">→</a>` : ''}${b.g ? `<button class="ico" data-guide="${b.g}" title="Как делать правильно">?</button>` : ''}</span></div>`).join('')}
