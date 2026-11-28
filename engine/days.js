@@ -1,8 +1,9 @@
 /* Модули дня: архив год → месяц → число, страница модуля, отчёт для Claude. */
-import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, norm, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading } from './core.js';
+import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, norm, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso } from './core.js';
 import { enrollDay, dueList } from './srs.js';
 import { modScore, mastery, topicEntry, PASS } from './grammar.js';
 import { planReport, factMin } from './method.js';
+import { RETRO_Q } from '../content/method/guides.js';
 import { dynamicsHtml } from './dynamics.js';
 
 const TYPE = { regular: '', review: 'обзор недели', snapshot: 'срез месяца' };
@@ -11,6 +12,7 @@ export const isDone = id => !!(S.days[id] || {}).done;
 export const badge = id => { const s = S.days[id]; return s && s.done ? '<span class="badge ok">✓ сделан</span>' : `<span class="badge">${s ? 'начат' : 'не начат'}</span>`; };
 export const latest = () => CAT.days[CAT.days.length - 1];
 const ym = d => d.date.slice(0, 7);
+const weekKey = date => { const x = new Date(date + 'T12:00'); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return iso(x); };
 const H = (...p) => crumbs(['#/', 'Главная'], ['#/days', 'Модули дня'], ...p);
 const dayRow = d => `<a class="row" href="#/day/${d.id}"><span class="num">${+d.date.slice(8)}</span><span><b>${esc(d.title)}${TYPE[d.type] ? ` <span class="pill mid">${TYPE[d.type]}</span>` : ''}</b><small>${esc(d.focus)}</small></span>${badge(d.id)}</a>`;
 
@@ -36,6 +38,7 @@ function month(y, m) {
 /* ---------- ссылки на грамматику ---------- */
 function refRow(r, n) {
   const [tid, mid] = r.split('/'), t = topicEntry(tid); if (!t) return '';
+  if (mid === 'exam') { const ex = S.tests.exam[tid]; return `<a class="row" href="#/g/${tid}/exam"><span class="num">★</span><span><b>Экзамен: ${esc(t.title)}</b><small>25 случайных вопросов по всей теме</small></span><span class="badge ${ex >= PASS ? 'ok' : ''}">${ex == null ? 'не сдавал' : 'лучший: ' + ex + '%'}</span></a>`; }
   if (mid) {
     const m = t.modules.find(x => x.id === mid); if (!m) return '';
     const b = modScore(tid, mid);
@@ -87,7 +90,7 @@ async function dayPage(id) {
   const sec = (key, title, tagT, body) => { const mk = key !== 'rep'; parts.push({ key, title, mk, html: `<section class="sec" id="s-${key}"><h2><span class="sn">${++n}</span><button type="button" class="st" disabled>${title}</button><span class="tag">${tagT}</span>${mk ? `<button type="button" class="secdone" data-sd="${key}" aria-pressed="false">Готово</button>` : ''}</h2><div class="secb">${body}</div></section>` }); };
   const due = dueList().length;
   sec('dyn', 'Итоги и динамика', 'посмотреть', dynamicsHtml(d.date, factMin));
-  if (d.tasks && d.tasks.length) sec('tk', 'Задания для блоков плана', 'план', `<p class="mute">Что именно делать в блоках сегодняшнего плана, кроме модуля. Темы и материал подобраны под тебя.</p><div class="steps">${d.tasks.map(t => `<div class="rule"><b>${t.min ? t.min + '′ · ' : ''}${esc(t.block)}</b><br>${t.d}</div>`).join('')}</div>`);
+  if (d.tasks && d.tasks.length) sec('tk', 'Задания для блоков плана', 'план', `<p class="mute">Что именно делать в блоках сегодняшнего плана, кроме модуля. Темы и материал подобраны под тебя.</p><div class="steps">${d.tasks.map((t, i) => `<div class="rule"><b>${t.min ? t.min + '′ · ' : ''}${esc(t.block)}</b><br>${t.d}${t.field ? `<textarea class="ta" data-tk="${i}" rows="${t.rows || 5}" style="margin-top:10px" placeholder="${esc(t.field)}">${esc((s.tk || {})[i] || '')}</textarea>` : ''}</div>`).join('')}</div>`);
   sec('rev', 'Повторение фраз', 'вспомнить', `${G('srs')}<p>${due ? `Сегодня к повтору <b>${due}</b>. Сделай их первыми, пока свежая голова.` : 'На сегодня всё повторено.'}</p><div class="btns sm"><a class="btn ${due ? '' : 'alt'}" href="#/review">Открыть повторение</a></div>`);
   if (d.warmup && d.warmup.length) sec('wu', 'Разминка: старые темы', 'вспомнить', `<p class="mute">Темы прошлых дней на новых предложениях. Если ошибся, сначала открой тему и повтори её, потом иди дальше.</p>${trHtml(d.warmup, 'wu', s)}`);
   if (d.review) sec('err', 'Разбор твоих ошибок', 'понять', d.review);
@@ -155,6 +158,8 @@ async function dayPage(id) {
     if (d.translate && d.translate.length && cnt(d.translate, s.tr) < d.translate.length) r.push(`перевод: ${cnt(d.translate, s.tr)} из ${d.translate.length}`);
     if (d.write && !(s.write || '').trim()) r.push('письмо Mr. X');
     if (d.speak && !(s.speak || '').trim()) r.push('говорение (диктовка)');
+    (d.tasks || []).forEach((t, i) => { if (t.field && blank((s.tk || {})[i])) r.push('задание: ' + t.block); });
+    if (d.type === 'review' && RETRO_Q.some((_, i) => blank(((S.retro || {})[weekKey(d.date)] || {})[i]))) r.push('самоанализ недели (на странице «План недели»)');
     const v = s.vid || {}; if (!blank(v.what) && (blank(v.ear) || blank(v.word))) r.push('видео: «ухо» и «слово»');
     return r;
   };
@@ -165,18 +170,21 @@ async function dayPage(id) {
     mh.textContent = f ? `в плане на главной: ${f} мин${ownMin() != null && ownMin() !== f ? ', в отчёт пойдёт число отсюда' : ''}` : 'в плане на главной минут нет';
   };
   ['speak', 'write', 'hard', 'min', 'read'].forEach(k => { const el = document.getElementById(k); if (el) el.oninput = () => { s[k] = el.value; save(); paintMiss(); }; });
+  document.querySelectorAll('[data-tk]').forEach(el => el.oninput = () => { (s.tk || (s.tk = {}))[el.dataset.tk] = el.value; save(); paintMiss(); });
   document.querySelectorAll('[data-f]').forEach(el => el.oninput = () => { const v = s.vid || (s.vid = {}); v[el.dataset.f.slice(4)] = el.value; save(); paintMiss(); });
   paintMiss();
   wireTr(d, s, () => { autoMark(); paintMiss(); });
   document.getElementById('done').onclick = e => { s.done = !s.done; save(); e.target.textContent = s.done ? '✓ Модуль сделан' : 'Отметить модуль сделанным'; };
   document.getElementById('copy').onclick = () => {
-    const tests = (d.related || []).filter(r => r.includes('/')).map(r => { const [tid, mid] = r.split('/'), t = topicEntry(tid), mm = t && t.modules.find(x => x.id === mid); return mm ? `${t.title} / ${plain(mm.title)}: ${modScore(tid, mid) == null ? 'не проходил' : modScore(tid, mid) + '%'}` : ''; }).filter(Boolean).join('\n');
+    const tests = (d.related || []).filter(r => r.includes('/')).map(r => { const [tid, mid] = r.split('/'), t = topicEntry(tid); if (t && mid === 'exam') return `${t.title} / ЭКЗАМЕН: ${S.tests.exam[tid] == null ? 'не сдавал' : 'лучший ' + S.tests.exam[tid] + '%'}`; const mm = t && t.modules.find(x => x.id === mid); return mm ? `${t.title} / ${plain(mm.title)}: ${modScore(tid, mid) == null ? 'не проходил' : modScore(tid, mid) + '%'}` : ''; }).filter(Boolean).join('\n');
     const v = s.vid || {}, q = x => String(x ?? '').trim().replace(/%$/, '') || '?';
     const vid = ['what', 'p1', 'p2', 'ear', 'word', 'phr', 'miss'].some(k => String(v[k] || '').trim()) ? `\n\n--- Видео ---\nЧто: ${q(v.what)}\nПонимание: ${q(v.p1)}% → ${q(v.p2)}%\nУхо ${q(v.ear)} / слово ${q(v.word)}${v.miss ? `\nНе расслышал: ${v.miss}` : ''}${v.phr ? `\nФразы:\n${v.phr.split('\n').map(x => x.trim()).filter(Boolean).map(x => '  ' + x).join('\n')}` : ''}` : '';
     const read = s.read ? `\n\n--- Чтение ---\n${s.read}` : '', miss = missing();
+    const tk = (d.tasks || []).map((t, i) => t.field ? `[${t.block}]\n${((s.tk || {})[i] || '').trim() || '—'}` : '').filter(Boolean).join('\n\n');
+    const R = (S.retro || {})[weekKey(d.date)] || {}, retro = d.type === 'review' ? `\n\n--- Самоанализ недели ---\n${RETRO_Q.map((q, i) => `${i + 1}. ${q}\n   ${(R[i] || '').trim() || '—'}`).join('\n')}` : '';
     const txt = `=== Модуль дня ${d.date} · ${d.title} ===\nМинут всего: ${minutes() || (ownMin() === 0 ? 0 : '?')}${ownMin() == null && factMin(d.date) ? ' (из плана)' : ''}\n` +
       (d.warmup && d.warmup.length ? `\n--- Разминка ---\n${trReport(d.warmup, s.wu)}\n` : '') +
-      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}${vid}${read}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\nПовторение: к повтору ${dueList().length}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
+      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\nПовторение: к повтору ${dueList().length}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
     copyText(txt, document.getElementById('copied'));
   };
 }

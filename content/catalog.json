@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28T01:34:35.788Z",
+ "built": "2026-11-28T19:20:43.768Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -492,6 +492,23 @@
    "nTr": 12,
    "nPh": 12,
    "hasLetter": true
+  },
+  {
+   "id": "2026-11-29",
+   "date": "2026-11-29",
+   "type": "review",
+   "title": "Обзор недели",
+   "focus": "экзамены: предлоги и артикли · is / are · переписать 2 письма · самоанализ",
+   "related": [
+    "prepositions-1/exam",
+    "articles-1/exam",
+    "to-be/which",
+    "present-simple/s"
+   ],
+   "file": "content/days/2026/11/29.js",
+   "nTr": 10,
+   "nPh": 0,
+   "hasLetter": false
   }
  ],
  "cards": [

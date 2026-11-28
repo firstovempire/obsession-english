@@ -62,7 +62,7 @@ const ordered = roadmap.map(r => topicIndex[r.id] || { ...r, ready: false })
   .sort((a, b) => LV.indexOf(a.level) - LV.indexOf(b.level));
 
 /* ---------- модули дня ---------- */
-const refOk = r => { const [tid, mid] = r.split('/'), t = topicIndex[tid]; return t && (!mid || t.modules.some(m => m.id === mid)); };
+const refOk = r => { const [tid, mid] = r.split('/'), t = topicIndex[tid]; return t && (!mid || mid === 'exam' || t.modules.some(m => m.id === mid)); };
 const days = [], cards = [], seenCards = new Map();
 const addCard = (c, src, where, day) => {
   if (!c.en || !c.ru) return err(where, 'карточка без en или ru');
