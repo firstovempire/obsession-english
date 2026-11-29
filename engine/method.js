@@ -35,7 +35,10 @@ let sel = null;
 /* учебный день может обогнать календарь (сдвинутый режим сна): день впереди, на который уже есть модуль, открыт для отметок.
    Если календарное «сегодня» закрыто, а модуль на следующий день есть, по умолчанию показываем его. */
 const hasModule = k => CAT.days.some(d => d.id === k);
-const studyDay = () => { const t = new Date(), k = iso(t); if (!(S.plan[k] || {}).closed) return t; const n = new Date(t); n.setDate(t.getDate() + 1); return hasModule(iso(n)) ? n : t; };
+/* И наоборот: календарь уже перевалил за полночь, а вчерашний день с модулем не закрыт и модуля на сегодня ещё нет: учебный день всё ещё вчерашний. */
+const studyDay = () => { const t = new Date(), k = iso(t), y = new Date(t); y.setDate(t.getDate() - 1);
+  if (!hasModule(k) && hasModule(iso(y)) && !(S.plan[iso(y)] || {}).closed) return y;
+  if (!(S.plan[k] || {}).closed) return t; const n = new Date(t); n.setDate(t.getDate() + 1); return hasModule(iso(n)) ? n : t; };
 const selDate = () => sel ? new Date(sel + 'T12:00') : studyDay();
 export function planWidget() {
   const today = studyDay(), tk = iso(today); if (sel === tk) sel = null;
@@ -55,10 +58,12 @@ export function planWidget() {
     ${closed ? `<div class="pw-done"><b>✓ День закрыт: ${fmtMin(fact)}</b> <span class="mute">из ${tot} мин по плану · блоков ${bl.filter((_, i) => st.done[i]).length} из ${bl.length}</span><br><button class="lnk" id="preopen">исправить</button> · <a class="lnk" href="#/progress">график времени</a></div>`
       : future ? '' : `<div class="btns"><button class="btn" id="pclose">Закончить день</button></div>`}
     <div class="pw-foot">${lock ? '<span></span>' : `<button class="lnk" id="pmin">${st.min ? '← вернуть полный план' : 'Тяжёлый день? Переключить на минимум (30 мин)'}</button>`}<a class="lnk" href="#/method/week">План недели и подсказки →</a></div>
+    <div class="wnav"><button type="button" class="lnk" data-wk="-7">← пред. неделя</button><span class="mute">${mon.getDate()}.${String(mon.getMonth() + 1).padStart(2, '0')} – ${new Date(mon.getTime() + 6 * 864e5).getDate()}.${String(new Date(mon.getTime() + 6 * 864e5).getMonth() + 1).padStart(2, '0')}</span><button type="button" class="lnk" data-wk="7">след. неделя →</button></div>
     <div class="wstrip">${strip}</div></div>`;
 }
 export function wirePlan() {
   document.querySelectorAll('[data-wd]').forEach(b => b.onclick = () => { sel = b.dataset.wd; rerender(); });
+  document.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { const d = selDate(); d.setDate(d.getDate() + +b.dataset.wk); sel = iso(d); rerender(); });
   const tb = document.getElementById('ptoday'); if (tb) tb.onclick = () => { sel = null; rerender(); };
   const k = iso(selDate()), sum = document.getElementById('pwsum');
   document.querySelectorAll('[data-pb]').forEach(c => c.onchange = () => { pstate(k).done[c.dataset.pb] = c.checked; save(); rerender(); });
