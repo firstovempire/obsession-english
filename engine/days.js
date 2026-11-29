@@ -12,7 +12,8 @@ export const isDone = id => !!(S.days[id] || {}).done;
 export const badge = id => { const s = S.days[id]; return s && s.done ? '<span class="badge ok">✓ сделан</span>' : `<span class="badge">${s ? 'начат' : 'не начат'}</span>`; };
 export const latest = () => CAT.days[CAT.days.length - 1];
 const ym = d => d.date.slice(0, 7);
-const weekKey = date => { const x = new Date(date + 'T12:00'); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return iso(x); };
+/* самоанализ относится к неделе, закончившейся в последнее воскресенье (в воскресенье это текущая неделя): в понедельник ещё можно доделать вчерашний */
+const weekKey = date => { const x = new Date(date + 'T12:00'); x.setDate(x.getDate() - x.getDay() - 6); return iso(x); };
 const H = (...p) => crumbs(['#/', 'Главная'], ['#/days', 'Модули дня'], ...p);
 const dayRow = d => `<a class="row" href="#/day/${d.id}"><span class="num">${+d.date.slice(8)}</span><span><b>${esc(d.title)}${TYPE[d.type] ? ` <span class="pill mid">${TYPE[d.type]}</span>` : ''}</b><small>${esc(d.focus)}</small></span>${badge(d.id)}</a>`;
 
@@ -159,7 +160,7 @@ async function dayPage(id, to) {
     if (d.write && !(s.write || '').trim()) r.push('письмо Mr. X');
     if (d.speak && !(s.speak || '').trim()) r.push('говорение (диктовка)');
     (d.tasks || []).forEach((t, i) => { if (t.field && blank((s.tk || {})[i])) r.push('задание: ' + t.block); });
-    if (d.type === 'review' && RETRO_Q.some((_, i) => blank(((S.retro || {})[weekKey(d.date)] || {})[i]))) r.push('самоанализ недели (на странице «План недели»)');
+    if ((d.type === 'review' || d.retro) && RETRO_Q.some((_, i) => blank(((S.retro || {})[weekKey(d.date)] || {})[i]))) r.push('самоанализ недели (на странице «План недели»)');
     const v = s.vid || {}; if (!blank(v.what) && (blank(v.ear) || blank(v.word))) r.push('видео: «ухо» и «слово»');
     return r;
   };
@@ -182,7 +183,7 @@ async function dayPage(id, to) {
     const vid = ['what', 'p1', 'p2', 'ear', 'word', 'phr', 'miss'].some(k => String(v[k] || '').trim()) ? `\n\n--- Видео ---\nЧто: ${q(v.what)}\nПонимание: ${q(v.p1)}% → ${q(v.p2)}%\nУхо ${q(v.ear)} / слово ${q(v.word)}${v.miss ? `\nНе расслышал: ${v.miss}` : ''}${v.phr ? `\nФразы:\n${v.phr.split('\n').map(x => x.trim()).filter(Boolean).map(x => '  ' + x).join('\n')}` : ''}` : '';
     const read = s.read ? `\n\n--- Чтение ---\n${s.read}` : '', miss = missing();
     const tk = (d.tasks || []).map((t, i) => t.field ? `[${t.block}]\n${((s.tk || {})[i] || '').trim() || '—'}` : '').filter(Boolean).join('\n\n');
-    const R = (S.retro || {})[weekKey(d.date)] || {}, retro = d.type === 'review' ? `\n\n--- Самоанализ недели ---\n${RETRO_Q.map((q, i) => `${i + 1}. ${q}\n   ${(R[i] || '').trim() || '—'}`).join('\n')}` : '';
+    const R = (S.retro || {})[weekKey(d.date)] || {}, retro = d.type === 'review' || d.retro ? `\n\n--- Самоанализ недели ---\n${RETRO_Q.map((q, i) => `${i + 1}. ${q}\n   ${(R[i] || '').trim() || '—'}`).join('\n')}` : '';
     const txt = `=== Модуль дня ${d.date} · ${d.title} ===\nМинут всего: ${minutes() || (ownMin() === 0 ? 0 : '?')}${ownMin() == null && factMin(d.date) ? ' (из плана)' : ''}\n` +
       (d.warmup && d.warmup.length ? `\n--- Разминка ---\n${trReport(d.warmup, s.wu)}\n` : '') +
       (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\nПовторение: к повтору ${dueList().length}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');

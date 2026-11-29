@@ -156,7 +156,7 @@ function methodHome() {
     <h2>Подсказки: как делать правильно</h2><div class="glist">${Object.keys(GUIDES).map(id => `<button class="gcard" data-guide="${id}"><b>${esc(GUIDES[id].title)}</b><small>${esc(GUIDES[id].short)}</small></button>`).join('')}</div>`, crumbs(['#/', 'Главная'], 'Методика'));
 }
 function weekPage(toRetro) {
-  const now = studyDay(), mon = monday(now), wk = iso(mon), R = S.retro[wk] || (S.retro[wk] = {});
+  const now = studyDay(), mon = monday(now), sun = new Date(now); sun.setDate(now.getDate() - now.getDay()); const wk = iso(monday(sun)), R = S.retro[wk] || (S.retro[wk] = {});
   const order = [1, 2, 3, 4, 5, 6, 0];
   const total = order.reduce((a, i) => a + WEEK[i].blocks.reduce((x, b) => x + b.min, 0), 0);
   show(`<h1>План недели</h1><p class="mute">Около ${Math.round(total / 60)} часов в неделю. Основа каждый будний день одна и та же: повторение, модуль дня, Mr. X (50 мин). Меняется вторая половина: слушание, чтение, грамматика, говорение, погружение.</p>` +

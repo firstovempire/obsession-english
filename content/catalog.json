@@ -1,5 +1,5 @@
 {
- "built": "2026-11-28T20:13:48.887Z",
+ "built": "2026-11-29T21:27:25.201Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -513,6 +513,22 @@
    "nPh": 0,
    "hasLetter": false,
    "hasTasks": true
+  },
+  {
+   "id": "2026-11-30",
+   "date": "2026-11-30",
+   "type": "regular",
+   "title": "Это и то",
+   "focus": "this / that / these / those · these keys are, не is · долги с воскресенья",
+   "related": [
+    "demonstratives/choice",
+    "demonstratives/agreement"
+   ],
+   "file": "content/days/2026/11/30.js",
+   "nTr": 8,
+   "nPh": 8,
+   "hasLetter": true,
+   "hasTasks": true
   }
  ],
  "cards": [
@@ -991,6 +1007,62 @@
    "note": "",
    "src": "28 ноября · Где и когда",
    "day": "2026-11-28"
+  },
+  {
+   "en": "What's that called in English?",
+   "ru": "Как это называется по-английски?",
+   "note": "самая нужная фраза для разговора с носителем",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
+  },
+  {
+   "en": "That's a good question.",
+   "ru": "Хороший вопрос.",
+   "note": "",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
+  },
+  {
+   "en": "That's right.",
+   "ru": "Верно. Да, именно так.",
+   "note": "",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
+  },
+  {
+   "en": "That sounds great!",
+   "ru": "Звучит отлично!",
+   "note": "",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
+  },
+  {
+   "en": "This is my friend Erich.",
+   "ru": "Это мой друг Эрих.",
+   "note": "так знакомят",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
+  },
+  {
+   "en": "Is this seat free?",
+   "ru": "Это место свободно?",
+   "note": "",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
+  },
+  {
+   "en": "How much is this?",
+   "ru": "Сколько это стоит?",
+   "note": "",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
+  },
+  {
+   "en": "These days I'm reading a lot.",
+   "ru": "В последнее время я много читаю.",
+   "note": "these days = в последнее время",
+   "src": "30 ноября · Это и то",
+   "day": "2026-11-30"
   }
  ]
 }

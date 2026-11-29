@@ -32,7 +32,8 @@ export const ERRORS = [
 export const DAILY = [
 {date:'2026-11-26', tr:[4,10], wu:null, typos:1, tests:98, letter:85, speak:90, min:72},
 {date:'2026-11-27', tr:[3,12], wu:[2,5], typos:6, tests:99, letter:124, speak:136, min:78, ear:17, word:9},
-{date:'2026-11-28', tr:[8,12], wu:[3,5], typos:1, tests:100, letter:91, speak:146, min:105}
+{date:'2026-11-28', tr:[8,12], wu:[3,5], typos:1, tests:100, letter:91, speak:146, min:105},
+{date:'2026-11-29', tr:null, wu:null, typos:null, tests:98, letter:null, speak:null, min:48}
 ];
 
 export const SNAPSHOTS = [
