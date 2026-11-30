@@ -1,51 +1,69 @@
-/* Прогресс: ошибки (веду я в me/progress.js), перевод с первой попытки, фразы, грамматика, дисциплина, срезы. */
+/* Прогресс. Порядок по важности: главные цифры → графики → ошибки по статусу → грамматика и фразы → время → срезы.
+   Ошибки и цифры отчётов веду я в me/progress.js; фразы, тесты и время берутся из сохранённого состояния. */
 import { S, CAT, route, show, crumbs, esc, dayName } from './core.js';
 import { ERRORS, SNAPSHOTS } from '../me/progress.js';
 import { cardMap, active, LEARNED } from './srs.js';
 import { mastery, modScore, PASS, topicEntry } from './grammar.js';
 import { isDone } from './days.js';
 import { timeChart, factMin } from './method.js';
+import { errState as errAt, reportRows, tiles, trend, pct, TARGET_TR, PLAN_MIN, liveErrors, errorCards, dotsLegend } from './dynamics.js';
 
-import { errState as errAt } from './dynamics.js';
 const errState = e => errAt(e) || ['активна', 'bad', 0];
 export const activeErrors = () => ERRORS.filter(e => errState(e)[2] === 0).length;
 
+const fig = (cap, note, svg) => `<figure class="cfig"><figcaption>${cap}${note ? `<small class="mute"> · ${note}</small>` : ''}</figcaption>${svg}</figure>`;
+
 function progress() {
+  const rows = reportRows('9999', factMin), cur = rows[rows.length - 1];
   const m = cardMap(), all = active(), learned = all.filter(k => S.srs[k].b >= LEARNED), fresh = all.filter(k => !S.srs[k].n);
   const hard = all.filter(k => (S.srs[k].l || 0) >= 2).sort((a, b) => S.srs[b].l - S.srs[a].l);
-  const acc = CAT.days.map(d => { const v = Object.values((S.days[d.id] || {}).tr || {}).filter(x => x.first); return { d, n: v.length, ok: v.filter(x => x.fo).length }; }).filter(x => x.n);
-  const errs = ERRORS.slice().sort((a, b) => errState(a)[2] - errState(b)[2]);
-  const mins = CAT.days.reduce((a, d) => a + (parseInt((S.days[d.id] || {}).min) || 0), 0);
   const ready = CAT.grammar.filter(t => t.ready);
+  const live = cur ? liveErrors(cur.date) : [], dates = rows.slice(-10).map(r => r.date), byS = k => live.filter(x => x.st[2] === k);
+  const train = tid => topicEntry(tid);
+
+  /* вывод одной строкой: что сейчас главное */
+  const trs = rows.map(r => pct(r.tr)).filter(v => v != null), trAvg = trs.length ? Math.round(trs.reduce((a, b) => a + b, 0) / trs.length) : null;
+  const wk = rows.slice(-7), full = wk.filter(r => r.min != null && r.min >= PLAN_MIN).length;
+  const verdict = cur ? `<div class="verdict"><b>Главное сейчас:</b> перевод с первой попытки в среднем <b>${trAvg ?? '—'}%</b> при цели ${TARGET_TR}%. Тесты ${cur.tests ?? '—'}%: правила ты знаешь, а в своих предложениях ошибаешься. Последние ${wk.length} отчётов: полный план (${PLAN_MIN}+ мин) в <b>${full}</b>.</div>` : '';
+
+  const col = (k, t, empty) => { const l = byS(k); return `<div class="ecol"><h3><span class="pill ${['bad', 'mid', 'ok'][k]}">${t}</span> <span class="mute">${l.length}</span></h3>${l.length ? errorCards(l, dates, train) : `<p class="mute">${empty}</p>`}</div>`; };
 
   show(`<h1>Мой прогресс</h1>
-  <div class="rule"><b>Как понять, что прогресс есть.</b> Смотри на три вещи, а не на количество новых слов:
-  <ol class="alg"><li><b>Ошибки уходят.</b> «Активных» меньше, «побеждённых» больше.</li>
-  <li><b>Перевод с первой попытки растёт.</b> Например, было 50%, через месяц на новых темах стало 70% и выше.</li>
-  <li><b>Срезы раз в месяц:</b> меньше ошибок на 100 слов и длиннее текст за те же 2 минуты.</li></ol></div>
+  ${rows.length ? verdict + tiles(rows) : '<p class="mute">Цифры появятся после первого отчёта.</p>'}
 
-  <h2>Мои типичные ошибки</h2><p class="mute">Веду я после каждого отчёта. Ошибка побеждена, когда 3 отчёта подряд её нет там, где она могла быть.</p>
-  <table class="ex errs">${errs.map(e => { const [t, c] = errState(e), [tid, mid] = (e.topic || '').split('/'), te = tid && topicEntry(tid);
-    return `<tr><td><b>${esc(e.title)}</b><small><s>${esc(e.bad)}</s> → ${esc(e.good)}</small></td><td><span class="pill ${c}">${t}</span><small class="mute">была: ${e.seen.length} раз${e.clean.length ? ` · чисто: ${e.clean.length}` : ''}</small>${te ? `<small><a href="#/g/${tid}${mid ? '/' + mid : ''}">тренировать →</a></small>` : ''}</td></tr>`; }).join('')}</table>
+  ${rows.length ? `<h2>Динамика по отчётам</h2>
+  <div class="charts2">
+    ${fig('Перевод с первой попытки, %', 'выше = лучше', trend(rows, { v: r => pct(r.tr), unit: '%', max: 100, ref: TARGET_TR, refLabel: 'цель ' + TARGET_TR + '%', title: 'Перевод с первой попытки', extra: r => r.tr[0] + ' из ' + r.tr[1] }))}
+    ${fig('Минут за день', 'выше = лучше', trend(rows, { kind: 'bar', v: r => r.min, step: 30, ref: PLAN_MIN, refLabel: 'план ' + PLAN_MIN, title: 'Минут за день' }))}
+    ${fig('Слов в письме Mr. X', 'длиннее = лучше', trend(rows, { kind: 'bar', v: r => r.letter, step: 50, title: 'Слов в письме' }))}
+    ${fig('Видео: не узнал на слух', 'ниже = лучше', trend(rows, { v: r => r.ear, step: 10, title: 'Промахи на слух', extra: r => r.word != null ? 'не знал слов: ' + r.word : '' }))}
+  </div>` : ''}
 
-  <h2>Перевод с первой попытки</h2>
-  ${acc.length ? `<table class="ex">${acc.map(a => `<tr><td><a href="#/day/${a.d.id}">${dayName(a.d.date)} · ${esc(a.d.title)}</a></td><td><b>${Math.round(a.ok / a.n * 100)}%</b> <span class="mute">(${a.ok} из ${a.n}${a.n < a.d.nTr ? `, сделано ${a.n} из ${a.d.nTr}` : ''})</span></td></tr>`).join('')}</table>` : '<p class="mute">Пока нет данных: сделай раздел «Переведи сам» в модуле дня.</p>'}
+  <h2>Ошибки</h2>
+  <p class="mute">Веду я после каждого отчёта. Уходит = после последней ошибки был хотя бы один чистый отчёт. Побеждена = три чистых подряд.</p>
+  <div class="ecols">${col(0, 'активны', 'Активных нет. Так держать.')}${col(1, 'уходят', 'Пока ни одна.')}</div>
+  ${byS(2).length ? `<details><summary>Побеждённые (${byS(2).length})</summary><div class="ecards">${errorCards(byS(2), dates, train)}</div></details>` : ''}
+  ${dotsLegend}
 
-  <h2>Фразы</h2>
-  <table class="ex"><tr><td>В повторении</td><td><b>${all.length}</b> · <a href="#/review/all">все фразы</a></td></tr>
-  <tr><td>Выучено (держатся неделю и дольше)</td><td><b>${learned.length}</b></td></tr>
-  <tr><td>В процессе</td><td>${all.length - learned.length - fresh.length}</td></tr><tr><td>Ещё ни разу не повторял</td><td>${fresh.length}</td></tr></table>
-  ${hard.length ? `<p><b>Трудные фразы</b> (забывал 2 раза и больше):</p><table class="ex">${hard.slice(0, 15).map(k => `<tr><td>${esc(k)}</td><td>${esc(m.get(k).ru)} · забыл ${S.srs[k].l}×</td></tr>`).join('')}</table>` : ''}
+  <h2>Грамматика и фразы</h2>
+  <div class="pcards">
+    <div class="pcard"><h3>Грамматика</h3><p class="mute">Готово тем: ${ready.length} из ${CAT.grammar.length}</p>
+      ${ready.map(t => { const done = t.modules.filter(x => modScore(t.id, x.id) >= PASS).length, ex = S.tests.exam[t.id];
+        return `<a class="prow" href="#/g/${t.id}"><span>${esc(t.title)}</span><span class="pbar"><i style="width:${done / t.modules.length * 100}%"></i></span><small class="mute">${done}/${t.modules.length}${ex != null ? ` · экзамен ${ex}%` : ''}</small></a>`; }).join('')}</div>
+    <div class="pcard"><h3>Фразы</h3>
+      <div class="kpis k3">${[['всего', all.length], ['выучено', learned.length], ['не начаты', fresh.length]].map(([t, v]) => `<div class="kpi"><small class="mute">${t}</small><b>${v}</b></div>`).join('')}</div>
+      <p class="mute">Выучено = держится неделю и дольше. <a href="#/review/all">Все фразы →</a></p>
+      ${hard.length ? `<details><summary>Трудные (${hard.length})</summary><table class="ex">${hard.slice(0, 15).map(k => `<tr><td>${esc(k)}</td><td>${esc(m.get(k).ru)} · забыл ${S.srs[k].l}×</td></tr>`).join('')}</table></details>` : ''}</div>
+  </div>
 
-  <h2>Грамматика</h2><table class="ex">${ready.map(t => `<tr><td><a href="#/g/${t.id}">${t.level} · ${esc(t.title)}</a></td><td>сдано ${t.modules.filter(x => modScore(t.id, x.id) >= PASS).length} из ${t.modules.length} · автомат ${mastery(t)} из ${t.total}${S.tests.exam[t.id] != null ? ` · экзамен ${S.tests.exam[t.id]}%` : ''}</td></tr>`).join('')}</table>
-  <p class="mute">Дорожная карта: готово ${ready.length} тем из ${CAT.grammar.length}.</p>
-
-  <h2 id="time">Время по дням</h2><p class="mute">Из виджета плана на главной: минуты, которые ты вписал у каждого блока, плюс «сверх плана».</p>${timeChart()}
-
-  <h2>Дисциплина</h2><table class="ex"><tr><td>Модулей дня сделано</td><td><b>${CAT.days.filter(d => isDone(d.id)).length}</b> из ${CAT.days.length}</td></tr><tr><td>Всего времени по плану</td><td><b>${Object.keys(S.plan).reduce((a, k) => a + factMin(k), 0)}</b> мин</td></tr><tr><td>Минут (по отчётам модулей)</td><td>${mins}</td></tr></table>
+  <h2 id="time">Время по блокам плана</h2><p class="mute">Из виджета плана на главной. Модулей дня сделано: ${CAT.days.filter(d => isDone(d.id)).length} из ${CAT.days.length}.</p>${timeChart()}
 
   <h2>Контрольные срезы</h2><p class="mute">Раз в месяц одно и то же задание: 2 минуты о себе. Я считаю ошибки и оцениваю уровень.</p>
-  <table class="ex">${SNAPSHOTS.map(x => `<tr><td><b>${dayName(x.date)} ${x.date.slice(0, 4)}</b><small class="mute">${esc(x.what)}</small></td><td>уровень <b>${esc(x.level)}</b> · ${x.words} слов · <b>${x.err100}</b> ошибок на 100 слов · опечаток ${x.typos}<small class="mute">${esc(x.note)}</small></td></tr>`).join('')}</table>`,
+  <table class="ex">${SNAPSHOTS.map(x => `<tr><td><b>${dayName(x.date)} ${x.date.slice(0, 4)}</b><small class="mute">${esc(x.what)}</small></td><td>уровень <b>${esc(x.level)}</b> · ${x.words} слов · <b>${x.err100}</b> ошибок на 100 слов<small class="mute">${esc(x.note)}</small></td></tr>`).join('')}</table>
+
+  <details><summary>Как понять, что прогресс есть</summary><ol class="alg"><li><b>Ошибки уходят:</b> активных меньше, побеждённых больше.</li>
+  <li><b>Перевод с первой попытки растёт:</b> цель сейчас ${TARGET_TR}%, дальше 70% и выше на новых темах.</li>
+  <li><b>Срезы раз в месяц:</b> меньше ошибок на 100 слов, длиннее текст за те же 2 минуты.</li></ol></details>`,
     crumbs(['#/', 'Главная'], 'Прогресс'));
 }
 export function register() { route(/^progress$/, progress); }
