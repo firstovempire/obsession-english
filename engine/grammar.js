@@ -13,6 +13,8 @@ export function mastery(entry) {
   return Math.min(k, entry.total || 0);
 }
 export const modScore = (tid, mid) => T().mods[tid + '/' + mid];
+/* попытки теста за период: [{t, p, n, bad}] */
+export const testRuns = (key, from = 0) => ((T().runs || {})[key] || []).filter(r => r.t > from);
 export const topicEntry = id => CAT.grammar.find(t => t.id === id && t.ready);
 
 async function getTopic(id) {
@@ -159,8 +161,11 @@ async function runner(id, mode, mid) {
     const vals = [...first.values()], good = vals.filter(Boolean).length, p = vals.length ? Math.round(good / vals.length * 100) : 0;
     if (mode === 'test') { const k = t.id + '/' + m.id; T().mods[k] = Math.max(T().mods[k] || 0, p); }
     if (mode === 'exam') T().exam[t.id] = Math.max(T().exam[t.id] || 0, p);
-    save();
     const bad = [...first].filter(x => !x[1]).map(x => x[0]), nx = m && t.modules[t.modules.indexOf(m) + 1], pass = p >= PASS;
+    /* каждая попытка теста и экзамена: время, %, вопросы с ошибкой (для отчёта, хранятся последние 20) */
+    if (mode !== 'drill') { const rk = mode === 'exam' ? t.id + '/exam' : t.id + '/' + m.id, R = T().runs || (T().runs = {});
+      R[rk] = (R[rk] || []).concat([{ t: Date.now(), p, n: vals.length, bad: bad.map(q => plain(q.q).slice(0, 80)) }]).slice(-20); }
+    save();
     show(`<h1>${mode === 'drill' ? 'Тренировка окончена' : pass ? 'Пройдено' : 'Нужно повторить'}</h1>
     <p class="big">${mode === 'drill' ? `${right}/${done ? n : n - 1}` : p + '%'}</p>
     <p class="mute">${mode === 'drill' ? `Верных ответов. Закреплено ${base.filter(isM).length} из ${base.length}.` : `С первой попытки верно ${good} из ${vals.length}. ` + (pass ? '' : `Для зачёта нужно ${PASS}%. Перечитай теорию и попробуй ещё раз.`)}</p>

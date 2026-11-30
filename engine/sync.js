@@ -27,7 +27,7 @@ const set = s => { status = s; listeners.forEach(f => { try { f(s); } catch (e) 
 
 /* ---------- части состояния ---------- */
 function parts() {
-  const p = { tests: S.tests, srs: S.srs, plan: S.plan, retro: S.retro, books: S.books || {}, meta: { backupAt: S.backupAt || 0, created: S.created || 0 } };
+  const p = { tests: S.tests, srs: S.srs, srslog: S.srsLog || {}, plan: S.plan, retro: S.retro, books: S.books || {}, meta: { backupAt: S.backupAt || 0, created: S.created || 0 } };
   for (const id in S.days) { const y = 'days-' + id.slice(0, 4); (p[y] || (p[y] = {}))[id] = S.days[id]; }
   return p;
 }
@@ -39,6 +39,7 @@ function setPart(name, data) {
     for (const id in data) { const o = S.days[id]; if (o === data[id]) continue; if (o && typeof o === 'object') { const v = { ...data[id] }; for (const k in o) delete o[k]; Object.assign(o, v); } else S.days[id] = data[id]; }
     return;
   }
+  if (name === 'srslog') { S.srsLog = data; return; }
   S[name] = data;
 }
 const isObj = x => x && typeof x === 'object' && !Array.isArray(x);

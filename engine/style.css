@@ -252,3 +252,16 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .prow:hover span:first-child{text-decoration:underline}.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--a)}
 .words{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 10px;margin:10px 0 18px;line-height:1.55}
 .words h2{margin-top:12px}.words ul{margin:4px 0 10px;padding-left:20px}.words li{margin:4px 0}
+/* чек-лист перед «Проверить» */
+.chkl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px;font-size:14px;color:var(--mute)}
+.chkl label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.chkl label:has(input:checked){color:var(--ok);border-color:var(--ok)}
+.chkl input{margin:0;accent-color:var(--ok)}
+.tr.cl-done .chkl{display:none}
+.tr.cl-need .chkl label:not(:has(input:checked)){border-color:var(--bad);color:var(--bad);animation:clshake .3s}
+@keyframes clshake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@media(prefers-reduced-motion:reduce){.tr.cl-need .chkl label{animation:none}}
+.tr .chk:disabled{opacity:.45;cursor:not-allowed}
+/* повторение: 4 оценки */
+.btns.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.btns.g4 .btn{padding-left:6px;padding-right:6px}
+@media(max-width:560px){.btns.g4{grid-template-columns:repeat(2,1fr)}}

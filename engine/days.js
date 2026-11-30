@@ -1,8 +1,8 @@
 /* Модули дня: архив год → месяц → число, страница модуля, отчёт для Claude. */
 import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, norm, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso, redirect } from './core.js';
-import { enrollDay, dueList } from './srs.js';
-import { modScore, mastery, topicEntry, PASS } from './grammar.js';
-import { planReport, factMin } from './method.js';
+import { enrollDay, dueList, srsReport } from './srs.js';
+import { modScore, mastery, topicEntry, PASS, testRuns } from './grammar.js';
+import { planReport, factMin, readingNow } from './method.js';
 import { RETRO_Q } from '../content/method/guides.js';
 import { dynamicsHtml } from './dynamics.js';
 
@@ -49,12 +49,18 @@ function refRow(r, n) {
 }
 
 /* ---------- перевод (общий для разминки и перевода дня) ---------- */
-const trHtml = (items, key, s) => items.map((t, i) => `<div class="tr" data-k="${key}" data-i="${i}"><p class="trq"><span class="mute">${i + 1}.</span> ${esc(t.ru)}</p><div class="trrow"><input class="inp" autocomplete="off" spellcheck="false" value="${esc(((s[key] || {})[i] || {}).v || '')}"><button class="btn alt chk">Проверить</button></div><div class="trfb"></div></div>`).join('');
+/* чек-лист против спешки: «Проверить» работает только когда отмечены все три пункта (в модуле можно выключить: checklist: false) */
+const CL = [['есть глагол', 'В английском предложении всегда есть глагол: обычный (work, likes) или am / is / are.'], ['он один', 'Главный глагол один. Не «is works», не «are work», не «likes reads».'], ['-s и is / are по подлежащему', 'He / she / it / одна вещь → works, is. Много → work, are.']];
+const clHtml = on => on ? `<div class="chkl" role="group" aria-label="Проверь себя перед проверкой">${CL.map((c, j) => `<label title="${esc(c[1])}"><input type="checkbox" data-cl="${j}"> ${c[0]}</label>`).join('')}</div>` : '';
+const trHtml = (items, key, s, cl) => items.map((t, i) => `<div class="tr" data-k="${key}" data-i="${i}"><p class="trq"><span class="mute">${i + 1}.</span> ${esc(t.ru)}</p><div class="trrow"><input class="inp" autocomplete="off" spellcheck="false" value="${esc(((s[key] || {})[i] || {}).v || '')}"><button class="btn alt chk">Проверить</button></div>${clHtml(cl)}<div class="trfb"></div></div>`).join('');
 function wireTr(d, s, onChange = () => {}) {
   document.querySelectorAll('.tr').forEach(box => {
     const key = box.dataset.k, i = +box.dataset.i, t = (key === 'wu' ? d.warmup : d.translate)[i], bucket = s[key] || (s[key] = {});
-    const inp = box.querySelector('.inp'), fb = box.querySelector('.trfb');
-    const render = () => {
+    const inp = box.querySelector('.inp'), fb = box.querySelector('.trfb'), btn = box.querySelector('.chk'), cl = [...box.querySelectorAll('[data-cl]')];
+    const clOk = () => cl.every(c => c.checked);
+    const paintCl = () => { const r = bucket[i], hide = r && r.ok === true; box.classList.toggle('cl-done', !!hide); btn.disabled = !hide && cl.length > 0 && !clOk(); };
+    cl.forEach(c => c.onchange = () => { box.classList.remove('cl-need'); paintCl(); });
+    const render = () => { paintCl();
       const r = bucket[i]; if (!r || r.ok == null) { fb.innerHTML = ''; return; }
       const best = t.a[0];
       fb.innerHTML = r.ok === true
@@ -67,8 +73,11 @@ function wireTr(d, s, onChange = () => {}) {
     };
     const check = () => {
       const v = inp.value.trim(); if (!v) return;
+      if (cl.length && !clOk()) { box.classList.remove('cl-need'); void box.offsetWidth; box.classList.add('cl-need'); (cl.find(c => !c.checked) || cl[0]).focus(); return; }
       const ok = t.a.some(x => norm(x) === norm(v)), p = bucket[i];
       bucket[i] = p && p.first ? Object.assign(p, { v, ok, self: false }) : { v, ok, first: v, fo: ok };
+      const r = bucket[i]; r.att = (r.att || 0) + 1; if (!ok && !(r.bad || []).includes(v)) (r.bad || (r.bad = [])).push(v);
+      cl.forEach(c => c.checked = false); /* следующая попытка: снова пройти чек-лист */
       save(); render(); onChange();
     };
     box.querySelector('.chk').onclick = check;
@@ -76,7 +85,47 @@ function wireTr(d, s, onChange = () => {}) {
     render();
   });
 }
-const trReport = (items, bucket) => (items || []).map((t, i) => { const r = (bucket || {})[i] || {}; return `${i + 1}. ${t.ru}\n   первый ответ: ${r.first || '—'}${r.v && r.v !== r.first ? `\n   финальный: ${r.v}` : ''}  [${r.fo ? 'совпало сразу' : r.ok === true ? (r.self ? 'считаю верным' : 'исправил') : r.ok === false ? 'не совпало' : 'не делал'}]`; }).join('\n');
+/* отчёт по переводу: итог сверху, по каждому предложению число проверок и все неверные варианты */
+const trReport = (items, bucket) => {
+  const rs = (items || []).map((_, i) => (bucket || {})[i] || {}), done = rs.filter(r => r.ok != null), att = rs.reduce((a, r) => a + (r.att || (r.first ? 1 : 0)), 0);
+  const head = `С первой попытки: ${rs.filter(r => r.fo).length} из ${items.length} · проверок всего: ${att} · исправил сам: ${rs.filter(r => r.ok === true && !r.fo && !r.self).length} · «мой вариант верный»: ${rs.filter(r => r.self).length} · так и не совпало: ${rs.filter(r => r.ok === false).length}${done.length < items.length ? ` · не делал: ${items.length - done.length}` : ''}`;
+  return head + '\n' + items.map((t, i) => { const r = rs[i], wrong = (r.bad || []).filter(x => x !== r.first);
+    return `${i + 1}. ${t.ru}\n   первый ответ: ${r.first || '—'}${wrong.length ? `\n   потом неверно: ${wrong.join(' | ')}` : ''}${r.v && r.v !== r.first ? `\n   финальный: ${r.v}` : ''}  [${r.fo ? 'совпало сразу' : r.ok === true ? (r.self ? 'считаю верным' : 'исправил') : r.ok === false ? 'не совпало' : 'не делал'}${r.att > 1 ? `, проверок ${r.att}` : ''}]`; }).join('\n');
+};
+
+/* ---------- время по разделам ----------
+   Каждые 5 секунд, пока вкладка открыта и ты что-то делал за последние 90 секунд, время идёт тому разделу,
+   где курсор в поле ввода, а если фокуса нет, тому, что в середине экрана. Задания блоков считаются по отдельности. */
+let tick = null, lastAct = Date.now();
+['keydown', 'pointerdown', 'pointermove', 'scroll', 'input', 'wheel'].forEach(ev => addEventListener(ev, () => { lastAct = Date.now(); }, { passive: true, capture: true }));
+function trackTime(id, s) {
+  clearInterval(tick); let n = 0;
+  tick = setInterval(() => {
+    const page = document.getElementById('s-rep');
+    if (!page || !location.hash.startsWith('#/day/' + id)) { clearInterval(tick); tick = null; return; }
+    if (document.hidden || Date.now() - lastAct > 90000) return;
+    const a = document.activeElement, tk = a && a.dataset && a.dataset.tk;
+    let key = tk != null ? 'tk' + tk : (a && a.closest && a.closest('.sec') || {}).id;
+    if (!key || key === 'tk') { const el = document.elementFromPoint(innerWidth / 2, innerHeight / 2); key = (el && el.closest('.sec') || {}).id; }
+    if (!key) return; key = key.replace(/^s-/, '');
+    const T = s.ts || (s.ts = {}); T[key] = (T[key] || 0) + 5;
+    if (++n % 6 === 0) save();
+  }, 5000);
+}
+const SEC_T = { dyn: 'Итоги и динамика', tk: 'Задания блоков (без поля)', rev: 'Повторение (раздел)', wu: 'Разминка', err: 'Разбор ошибок', th: 'Грамматика дня', ph: 'Фразы', tr: 'Перевод', let: 'Письмо Mr. X (чтение)', wr: 'Письмо (ответ)', sp: 'Говорение', th2: 'Думать на английском', rep: 'Отчёт' };
+function timeReport(d, s) {
+  const T = s.ts || {}, keys = Object.keys(T).filter(k => T[k] >= 30).sort((a, b) => T[b] - T[a]);
+  if (!keys.length) return 'Время по разделам: нет данных';
+  const name = k => /^tk\d+$/.test(k) ? '[' + ((d.tasks || [])[+k.slice(2)] || {}).block + ']' : SEC_T[k] || k;
+  const tot = Object.values(T).reduce((a, x) => a + x, 0);
+  return `--- Время на странице модуля (активное, авто) ---\nВсего: ${Math.round(tot / 60)} мин\n` + keys.map(k => `  ${name(k)}: ${Math.round(T[k] / 60)} мин`).join('\n');
+}
+/* начало периода для статистики повторения: последняя отправка отчёта за прошлые дни, иначе сутки назад */
+function prevCopy(id, s) {
+  const prev = Object.entries(S.days).filter(([k, v]) => k < id && v && v.copiedAt).map(([, v]) => v.copiedAt);
+  const last = prev.length ? Math.max(...prev) : 0;
+  return last || Date.now() - 864e5;
+}
 
 /* ---------- страница модуля ---------- */
 async function dayPage(id, to) {
@@ -90,15 +139,16 @@ async function dayPage(id, to) {
   const marks = s.sec || (s.sec = {});
   const sec = (key, title, tagT, body) => { const mk = key !== 'rep'; parts.push({ key, title, mk, html: `<section class="sec" id="s-${key}"><h2><span class="sn">${++n}</span><button type="button" class="st" disabled>${title}</button><span class="tag">${tagT}</span>${mk ? `<button type="button" class="secdone" data-sd="${key}" aria-pressed="false">Готово</button>` : ''}</h2><div class="secb">${body}</div></section>` }); };
   const due = dueList().length;
+  if (!s.t0) { s.t0 = Date.now(); save(); }
   sec('dyn', 'Итоги и динамика', 'посмотреть', dynamicsHtml(d.date, factMin));
   if (d.tasks && d.tasks.length) sec('tk', 'Задания для блоков плана', 'план', `<p class="mute">Что именно делать в блоках сегодняшнего плана, кроме модуля. Темы и материал подобраны под тебя.</p><div class="steps">${d.tasks.map((t, i) => `<div class="rule"><b>${t.min ? t.min + '′ · ' : ''}${esc(t.block)}</b><br>${t.d}${t.field ? `<textarea class="ta" data-tk="${i}" rows="${t.rows || 5}" style="margin-top:10px" placeholder="${esc(t.field)}">${esc((s.tk || {})[i] || '')}</textarea>` : ''}</div>`).join('')}</div>`);
   sec('rev', 'Повторение фраз', 'вспомнить', `${G('srs')}<p>${due ? `Сегодня к повтору <b>${due}</b>. Сделай их первыми, пока свежая голова.` : 'На сегодня всё повторено.'}</p><div class="btns sm"><a class="btn ${due ? '' : 'alt'}" href="#/review">Открыть повторение</a></div>`);
-  if (d.warmup && d.warmup.length) sec('wu', 'Разминка: старые темы', 'вспомнить', `<p class="mute">Темы прошлых дней на новых предложениях. Если ошибся, сначала открой тему и повтори её, потом иди дальше.</p>${trHtml(d.warmup, 'wu', s)}`);
+  if (d.warmup && d.warmup.length) sec('wu', 'Разминка: старые темы', 'вспомнить', `<p class="mute">Темы прошлых дней на новых предложениях. Если ошибся, сначала открой тему и повтори её, потом иди дальше.</p>${trHtml(d.warmup, 'wu', s, d.checklist !== false)}`);
   if (d.review) sec('err', 'Разбор твоих ошибок', 'понять', d.review);
   if (d.theory) sec('th', 'Грамматика дня', 'понять', G('grammar') + d.theory + ((d.related || []).length ? `<h2>Закрепи тестами</h2><p class="mute">В тестах другие предложения, чем в теории: они проверяют, что ты понял правило, а не запомнил пример. Зачёт: ${PASS}%.</p><div class="list">${d.related.map((r, i) => refRow(r, i + 1)).join('')}</div>` : ''));
   if (d.phrases) sec('ph', 'Фразы дня', 'выучить', `<p class="mute">Послушай каждую, повтори вслух 3 раза с той же интонацией. Специально не зубри: с завтрашнего дня они будут приходить в повторение.</p><table class="ex ph">` +
     d.phrases.map(p => `<tr><td><b>${esc(p.en)}</b>${p.note ? `<small class="mute">${p.note}</small>` : ''}</td><td>${esc(p.ru)}</td><td class="say">${sayBtns(p.en)}</td></tr>`).join('') + '</table>');
-  if (d.translate) sec('tr', 'Переведи сам', 'применить', `<p class="mute">Предложения новые, их не было ни в теории, ни во фразах. Пиши по-английски без подсказок. Enter = проверить. Если написал по-другому, но уверен, что верно, отметь это, а я проверю в отчёте.</p>${trHtml(d.translate, 'tr', s)}`);
+  if (d.translate) sec('tr', 'Переведи сам', 'применить', `<p class="mute">Предложения новые, их не было ни в теории, ни во фразах. Пиши по-английски без подсказок. Enter = проверить. Если написал по-другому, но уверен, что верно, отметь это, а я проверю в отчёте.</p>${trHtml(d.translate, 'tr', s, d.checklist !== false)}`);
   if (d.letter) sec('let', 'Письмо от ' + esc(d.letter.from), 'читать', `<p class="mute">Mr. X это вымышленный собеседник, с которым ты переписываешься. Прочитай письмо вслух. Сначала попробуй понять без словарика.</p>
     <div class="letter"><p>${esc(d.letter.text).replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p><div class="btns sm">${sayBtns(d.letter.text)}</div></div>
     ${d.letter.gloss ? `<details><summary>Словарик к письму</summary><table class="ex">${d.letter.gloss.map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('')}</table></details>` : ''}`);
@@ -109,16 +159,18 @@ async function dayPage(id, to) {
     <textarea class="ta" id="speak" rows="6" placeholder="Здесь появится текст диктовки…">${esc(s.speak)}</textarea>`);
   if (d.think) sec('th2', 'Думать на английском сегодня', 'привычка', d.think);
   /* отчёт: минуты из плана, отдельные поля для видео и чтения, список незаполненного перед копированием */
+  const RD = s.rd || {}, R = (k, label, ph, w) => `<label class="rf${w ? ' ' + w : ''}"><span>${label}</span><input class="inp" data-rd="${k}" autocomplete="off" placeholder="${esc(ph)}" value="${esc(RD[k] || '')}"></label>`;
   const V = s.vid || {}, F = (k, label, ph, w) => `<label class="rf${w ? ' ' + w : ''}"><span>${label}</span><input class="inp" data-f="${k}" autocomplete="off" placeholder="${ph}" value="${esc(V[k.slice(4)] || '')}"></label>`;
   sec('rep', 'Отчёт для Claude', 'отправить', `<p class="mute">Заполни, что было сегодня, нажми «Скопировать» и пришли мне в чат. Я разберу ошибки, и следующий модуль соберу из них.</p>
     <h3>Время</h3>
     <div class="trrow"><label class="mute" style="white-space:nowrap" for="min">Минут за день</label><input class="inp" id="min" inputmode="numeric" style="max-width:110px" value="${esc(s.min)}" placeholder="${factMin(d.date) ? 'из плана: ' + factMin(d.date) : 'напр. 80'}"><span class="mute" id="minhint"></span></div>
     <h3>Видео <span class="mute" style="font-weight:400">· если смотрел</span></h3>
-    <div class="rfs">${F('vid.what', 'Что смотрел', 'напр. Over the Garden Wall, 7 серия', 'wide')}${F('vid.p1', 'Понял с 1-го раза, %', 'напр. 50')}${F('vid.p2', 'С последнего раза, %', 'напр. 90')}${F('vid.ear', '«Ухо»: знал, но не узнал', 'напр. 12')}${F('vid.word', '«Слово»: не знал', 'напр. 5')}</div>
+    <div class="rfs">${F('vid.what', 'Что смотрел', 'напр. Infinity Train', 'wide')}${F('vid.ep', 'Серия и минута сцены', 'напр. 2 серия, 4:10–7:30')}${F('vid.p1', 'Понял с 1-го раза, %', 'напр. 50')}${F('vid.p2', 'С последнего раза, %', 'напр. 90')}${F('vid.ear', '«Ухо»: знал, но не узнал', 'напр. 12')}${F('vid.word', '«Слово»: не знал', 'напр. 5')}</div>
     <label class="rf wide"><span>Фразы из видео (по одной на строку, можно с репликой целиком)</span><textarea class="ta" data-f="vid.phr" rows="3" placeholder="напр. What a nice way to spend our last day">${esc(V.phr || '')}</textarea></label>
     <label class="rf wide"><span>Что не расслышал и как это звучало</span><input class="inp" data-f="vid.miss" autocomplete="off" placeholder="напр. won't have → «вон афте»" value="${esc(V.miss || '')}"></label>
     <h3>Чтение</h3>
-    <label class="rf wide"><span>Что читал и сколько</span><input class="inp" id="read" autocomplete="off" placeholder="напр. The Elephant Man, глава 3, 10 страниц, легко" value="${esc(s.read || '')}"></label>
+    <div class="rfs">${R('book', 'Книга', readingNow()[0] ? readingNow()[0].title : 'напр. The Elephant Man', 'wide')}${R('where', 'Где остановился', 'напр. глава 3, с. 18')}${R('pages', 'Страниц сегодня', 'напр. 8')}</div>
+    <label class="rf wide"><span>Как шло (легко / трудно, что непонятно)</span><input class="inp" id="read" autocomplete="off" placeholder="напр. легко, 3 новых слова: …" value="${esc(s.read || '')}"></label>
     <h3>Трудно / заметки</h3>
     <textarea class="ta" id="hard" rows="3" placeholder="Что было трудно? Что пропустил и почему? Вопросы ко мне (можно по-русски)">${esc(s.hard)}</textarea>
     <div class="miss" id="miss" aria-live="polite"></div>
@@ -162,6 +214,8 @@ async function dayPage(id, to) {
     (d.tasks || []).forEach((t, i) => { if (t.field && blank((s.tk || {})[i])) r.push('задание: ' + t.block); });
     if ((d.type === 'review' || d.retro) && RETRO_Q.some((_, i) => blank(((S.retro || {})[weekKey(d.date)] || {})[i]))) r.push('самоанализ недели (на странице «План недели»)');
     const v = s.vid || {}; if (!blank(v.what) && (blank(v.ear) || blank(v.word))) r.push('видео: «ухо» и «слово»');
+    if (!blank(v.what) && blank(v.ep)) r.push('видео: серия');
+    const rd = s.rd || {}; if ((!blank(rd.book) || !blank(s.read) || !blank(rd.pages)) && blank(rd.where)) r.push('чтение: где остановился');
     return r;
   };
   const paintMiss = () => {
@@ -172,21 +226,28 @@ async function dayPage(id, to) {
   };
   ['speak', 'write', 'hard', 'min', 'read'].forEach(k => { const el = document.getElementById(k); if (el) el.oninput = () => { s[k] = el.value; save(); paintMiss(); }; });
   document.querySelectorAll('[data-tk]').forEach(el => el.oninput = () => { (s.tk || (s.tk = {}))[el.dataset.tk] = el.value; save(); paintMiss(); });
+  document.querySelectorAll('[data-rd]').forEach(el => el.oninput = () => { (s.rd || (s.rd = {}))[el.dataset.rd] = el.value; save(); paintMiss(); });
   document.querySelectorAll('[data-f]').forEach(el => el.oninput = () => { const v = s.vid || (s.vid = {}); v[el.dataset.f.slice(4)] = el.value; save(); paintMiss(); });
   paintMiss();
   wireTr(d, s, () => { autoMark(); paintMiss(); });
   if (to) go(to);
+  trackTime(id, s);
   document.getElementById('done').onclick = e => { s.done = !s.done; save(); e.target.textContent = s.done ? '✓ Модуль сделан' : 'Отметить модуль сделанным'; };
   document.getElementById('copy').onclick = () => {
-    const tests = (d.related || []).filter(r => r.includes('/')).map(r => { const [tid, mid] = r.split('/'), t = topicEntry(tid); if (t && mid === 'exam') return `${t.title} / ЭКЗАМЕН: ${S.tests.exam[tid] == null ? 'не сдавал' : 'лучший ' + S.tests.exam[tid] + '%'}`; const mm = t && t.modules.find(x => x.id === mid); return mm ? `${t.title} / ${plain(mm.title)}: ${modScore(tid, mid) == null ? 'не проходил' : modScore(tid, mid) + '%'}` : ''; }).filter(Boolean).join('\n');
+    /* тесты: лучший результат + все попытки с начала периода и вопросы, где ошибся */
+    const from = prevCopy(id, s), runs = key => { const rr = testRuns(key, from); return rr.length ? `
+   попыток за день: ${rr.length} (${rr.map(r => r.p + '%').join(' → ')})${rr.some(r => r.bad.length) ? `
+   вопросы с ошибкой: ${[...new Set(rr.flatMap(r => r.bad))].join(' | ')}` : ''}` : ''; };
+    const tests = (d.related || []).filter(r => r.includes('/')).map(r => { const [tid, mid] = r.split('/'), t = topicEntry(tid); if (t && mid === 'exam') return `${t.title} / ЭКЗАМЕН: ${S.tests.exam[tid] == null ? 'не сдавал' : 'лучший ' + S.tests.exam[tid] + '%'}${runs(tid + '/exam')}`; const mm = t && t.modules.find(x => x.id === mid); return mm ? `${t.title} / ${plain(mm.title)}: ${modScore(tid, mid) == null ? 'не проходил' : 'лучший ' + modScore(tid, mid) + '%'}${runs(r)}` : ''; }).filter(Boolean).join('\n');
     const v = s.vid || {}, q = x => String(x ?? '').trim().replace(/%$/, '') || '?';
-    const vid = ['what', 'p1', 'p2', 'ear', 'word', 'phr', 'miss'].some(k => String(v[k] || '').trim()) ? `\n\n--- Видео ---\nЧто: ${q(v.what)}\nПонимание: ${q(v.p1)}% → ${q(v.p2)}%\nУхо ${q(v.ear)} / слово ${q(v.word)}${v.miss ? `\nНе расслышал: ${v.miss}` : ''}${v.phr ? `\nФразы:\n${v.phr.split('\n').map(x => x.trim()).filter(Boolean).map(x => '  ' + x).join('\n')}` : ''}` : '';
-    const read = s.read ? `\n\n--- Чтение ---\n${s.read}` : '', miss = missing();
+    const vid = ['what', 'ep', 'p1', 'p2', 'ear', 'word', 'phr', 'miss'].some(k => String(v[k] || '').trim()) ? `\n\n--- Видео ---\nЧто: ${q(v.what)} · серия: ${q(v.ep)}\nПонимание: ${q(v.p1)}% → ${q(v.p2)}%\nУхо ${q(v.ear)} / слово ${q(v.word)}${v.miss ? `\nНе расслышал: ${v.miss}` : ''}${v.phr ? `\nФразы:\n${v.phr.split('\n').map(x => x.trim()).filter(Boolean).map(x => '  ' + x).join('\n')}` : ''}` : '';
+    const rd = s.rd || {}, read = s.read || rd.book || rd.where || rd.pages ? `\n\n--- Чтение ---\nКнига: ${q(rd.book || (readingNow()[0] || {}).title)}\nГде остановился: ${q(rd.where)}\nСтраниц: ${q(rd.pages)}${s.read ? `\nКак шло: ${s.read}` : ''}` : '', miss = missing();
+    s.copiedAt = Date.now(); save();
     const tk = (d.tasks || []).map((t, i) => t.field ? `[${t.block}]\n${((s.tk || {})[i] || '').trim() || '—'}` : '').filter(Boolean).join('\n\n');
     const R = (S.retro || {})[weekKey(d.date)] || {}, retro = d.type === 'review' || d.retro ? `\n\n--- Самоанализ недели ---\n${RETRO_Q.map((q, i) => `${i + 1}. ${q}\n   ${(R[i] || '').trim() || '—'}`).join('\n')}` : '';
     const txt = `=== Модуль дня ${d.date} · ${d.title} ===\nМинут всего: ${minutes() || (ownMin() === 0 ? 0 : '?')}${ownMin() == null && factMin(d.date) ? ' (из плана)' : ''}\n` +
       (d.warmup && d.warmup.length ? `\n--- Разминка ---\n${trReport(d.warmup, s.wu)}\n` : '') +
-      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\nПовторение: к повтору ${dueList().length}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
+      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
     copyText(txt, document.getElementById('copied'));
   };
 }
