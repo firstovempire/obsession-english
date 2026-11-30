@@ -119,5 +119,5 @@ export function dynamicsHtml(dayDate, minutesOf) {
   </div>
   <h2>Ошибки сейчас <small class="mute"><span class="pill bad">активна ${act.length}</span> <span class="pill mid">уходит ${going.length}</span> <span class="pill ok">побеждена ${won.length}</span></small></h2>
   <div class="ecards">${errorCards(act.concat(going), dates)}</div>${dotsLegend}
-  <p><a href="#/progress">Весь прогресс: все графики, побеждённые ошибки, грамматика, фразы →</a></p>`;
+  <p><a href="#/progress">Весь прогресс: отчёт словами, все графики, побеждённые ошибки →</a></p>`;
 }

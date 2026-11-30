@@ -250,3 +250,5 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.pcard h3{margin:0 0 4px}
 .prow{display:grid;grid-template-columns:1fr 90px auto;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}
 .prow:hover span:first-child{text-decoration:underline}.pbar{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--a)}
+.words{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px 10px;margin:10px 0 18px;line-height:1.55}
+.words h2{margin-top:12px}.words ul{margin:4px 0 10px;padding-left:20px}.words li{margin:4px 0}

@@ -1,7 +1,7 @@
 /* Прогресс. Порядок по важности: главные цифры → графики → ошибки по статусу → грамматика и фразы → время → срезы.
    Ошибки и цифры отчётов веду я в me/progress.js; фразы, тесты и время берутся из сохранённого состояния. */
 import { S, CAT, route, show, crumbs, esc, dayName } from './core.js';
-import { ERRORS, SNAPSHOTS } from '../me/progress.js';
+import { ERRORS, SNAPSHOTS, NOTES } from '../me/progress.js';
 import { cardMap, active, LEARNED } from './srs.js';
 import { mastery, modScore, PASS, topicEntry } from './grammar.js';
 import { isDone } from './days.js';
@@ -26,9 +26,14 @@ function progress() {
   const wk = rows.slice(-7), full = wk.filter(r => r.min != null && r.min >= PLAN_MIN).length;
   const verdict = cur ? `<div class="verdict"><b>Главное сейчас:</b> перевод с первой попытки в среднем <b>${trAvg ?? '—'}%</b> при цели ${TARGET_TR}%. Тесты ${cur.tests ?? '—'}%: правила ты знаешь, а в своих предложениях ошибаешься. Последние ${wk.length} отчётов: полный план (${PLAN_MIN}+ мин) в <b>${full}</b>.</div>` : '';
 
+  const notes = (NOTES || []).slice().sort((a, b) => a.date < b.date ? 1 : -1), note = notes[0];
+  const words = note ? `<section class="words"><h2>Отчёт словами <small class="mute">· ${dayName(note.date)} · ${esc(note.title)}</small></h2>${note.html}
+    ${notes.length > 1 ? `<details><summary>Прошлые отчёты (${notes.length - 1})</summary>${notes.slice(1).map(n => `<h3>${dayName(n.date)} · ${esc(n.title)}</h3>${n.html}`).join('')}</details>` : ''}</section>` : '';
   const col = (k, t, empty) => { const l = byS(k); return `<div class="ecol"><h3><span class="pill ${['bad', 'mid', 'ok'][k]}">${t}</span> <span class="mute">${l.length}</span></h3>${l.length ? errorCards(l, dates, train) : `<p class="mute">${empty}</p>`}</div>`; };
 
   show(`<h1>Мой прогресс</h1>
+  ${words}
+  <h2>Цифры</h2>
   ${rows.length ? verdict + tiles(rows) : '<p class="mute">Цифры появятся после первого отчёта.</p>'}
 
   ${rows.length ? `<h2>Динамика по отчётам</h2>
