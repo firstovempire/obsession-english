@@ -1,5 +1,5 @@
 {
- "built": "2026-11-29T21:27:25.201Z",
+ "built": "2026-11-30T22:59:04.908Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -529,6 +529,22 @@
    "nPh": 8,
    "hasLetter": true,
    "hasTasks": true
+  },
+  {
+   "id": "2026-12-01",
+   "date": "2026-12-01",
+   "type": "regular",
+   "title": "Walks, likes reading, is walking",
+   "focus": "один главный глагол · like + -ing это не Continuous · обычно → walks, сейчас → is walking · it или that",
+   "related": [
+    "demonstratives/usage",
+    "present-simple/meaning"
+   ],
+   "file": "content/days/2026/12/01.js",
+   "nTr": 8,
+   "nPh": 8,
+   "hasLetter": true,
+   "hasTasks": true
   }
  ],
  "cards": [
@@ -746,6 +762,48 @@
    "en": "You won't have to wait.",
    "ru": "Тебе не придётся ждать.",
    "note": "на слух «уоун-тэв»: t прилипает к have, h пропадает",
+   "src": "Из видео",
+   "day": ""
+  },
+  {
+   "en": "It's not my fault.",
+   "ru": "Это не моя вина.",
+   "note": "Infinity Train, 1 серия",
+   "src": "Из видео",
+   "day": ""
+  },
+  {
+   "en": "This isn't fair!",
+   "ru": "Это нечестно!",
+   "note": "Infinity Train · this = то, что происходит прямо сейчас",
+   "src": "Из видео",
+   "day": ""
+  },
+  {
+   "en": "You have a gross palate.",
+   "ru": "У тебя отвратительный вкус (в еде).",
+   "note": "Infinity Train · palate = нёбо, вкус. Ты записал palette (палитра): звучат одинаково",
+   "src": "Из видео",
+   "day": ""
+  },
+  {
+   "en": "I'm gonna work.",
+   "ru": "Я буду работать. Я собираюсь работать.",
+   "note": "gonna = going to, на слух «аймгона»",
+   "src": "Из видео",
+   "day": ""
+  },
+  {
+   "en": "That's the day I found out…",
+   "ru": "В тот день я узнал…",
+   "note": "The Pursuit of Happyness · that's на слух «зэтс» или просто «эс»",
+   "src": "Из видео",
+   "day": ""
+  },
+  {
+   "en": "You didn't have anything to do with that.",
+   "ru": "Ты тут ни при чём.",
+   "note": "The Pursuit of Happyness · didn't have → «диднэв», h пропадает",
    "src": "Из видео",
    "day": ""
   },
@@ -1063,6 +1121,62 @@
    "note": "these days = в последнее время",
    "src": "30 ноября · Это и то",
    "day": "2026-11-30"
+  },
+  {
+   "en": "That's all.",
+   "ru": "Это всё. Больше ничего.",
+   "note": "на слух «зэтс-ол», почти слитно",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
+  },
+  {
+   "en": "I'm into philosophy.",
+   "ru": "Я увлекаюсь философией.",
+   "note": "be into = увлекаться, очень разговорное",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
+  },
+  {
+   "en": "I'm not really into it.",
+   "ru": "Мне это не особо интересно.",
+   "note": "",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
+  },
+  {
+   "en": "What do you mean?",
+   "ru": "Что ты имеешь в виду?",
+   "note": "для разговора с носителем: когда не понял мысль",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
+  },
+  {
+   "en": "I agree with you.",
+   "ru": "Я с тобой согласен.",
+   "note": "без am: не I am agree",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
+  },
+  {
+   "en": "I don't agree.",
+   "ru": "Я не согласен.",
+   "note": "agree это глагол → don't, не I'm not agree",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
+  },
+  {
+   "en": "What's it about?",
+   "ru": "О чём это (фильм, книга)?",
+   "note": "it: фильм уже назван",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
+  },
+  {
+   "en": "I enjoy talking about life.",
+   "ru": "Мне нравится говорить о жизни.",
+   "note": "enjoy + -ing, всегда",
+   "src": "1 декабря · Walks, likes reading, is walking",
+   "day": "2026-12-01"
   }
  ]
 }
