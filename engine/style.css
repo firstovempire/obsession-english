@@ -285,3 +285,12 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .vw:has(input:checked){border-color:var(--ok);color:var(--ok)}.vw input{margin:0;accent-color:var(--ok)}
 .wlist{line-height:1.9;font-size:14px;color:var(--mute)}.wlist .k{color:var(--ok);font-weight:600}
 .rule.warn{border-color:var(--bad)}
+/* цели недели на главной */
+.goals{margin:4px 0 18px}
+.goals .gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:4px}.goals .gh a{font-size:14px}
+.grow{display:grid;grid-template-columns:minmax(170px,1.2fr) 150px 1fr;gap:4px 14px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.grow .gt{font-size:15px}.grow .gv b{font-size:17px}
+.gbar{height:5px;border-radius:3px;background:var(--line);overflow:hidden}.gbar i{display:block;height:100%;background:var(--a)}
+.grow.ok .gbar i{background:var(--ok)}.grow.bad .gv b{color:var(--bad)}
+.grow .gs{grid-column:1/-1;font-size:13px;margin-top:-2px}
+@media(max-width:560px){.grow{grid-template-columns:1fr auto}.grow .gbar{grid-column:1/-1}}

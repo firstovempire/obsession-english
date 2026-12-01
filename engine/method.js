@@ -19,6 +19,8 @@ const fixHref = (h, k) => {
 };
 const pstate = k => S.plan[k] || (S.plan[k] = { done: {}, min: false });
 const blocksFor = (d, st) => st.min ? MIN_DAY : (WEEK[d.getDay()] || { blocks: [] }).blocks;
+/* полный план: обычный (не минимальный) день, отмечены все блоки */
+export const fullDay = k => { const st = S.plan[k]; if (!st || st.min) return false; const d = new Date(k + 'T12:00'), b = blocksFor(d, st); return b.length > 0 && b.every((_, i) => st.done[i]); };
 const ratio = d => { const st = S.plan[iso(d)]; if (!st) return 0; const b = blocksFor(d, st); return b.length ? b.filter((_, i) => st.done[i]).length / b.length : 0; };
 const startDate = () => CAT.days.length ? CAT.days[0].date : '9999';
 const H = (...p) => crumbs(['#/', 'Главная'], ['#/method', 'Методика'], ...p);

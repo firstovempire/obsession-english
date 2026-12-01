@@ -26,7 +26,8 @@ export const ERRORS = [
 {id:'native', title:'native вместо native speakers', bad:'speak to native', good:'speak with native speakers', topic:'', seen:['2026-11-26'], clean:['2026-11-26.1']},
 {id:'plural-verb', title:'is вместо are, когда подлежащих много', bad:'The keys is · The bluebird and children is', good:'The keys are · The bluebird and the children are', topic:'to-be/which', seen:['2026-11-28','2026-11-30'], clean:[]},
 {id:'article-the', title:'Пропуск the перед конкретной вещью', bad:'Meeting is on Friday · City is a very quiet', good:'The meeting is on Friday · The city is very quiet', topic:'articles-1/the', seen:['2026-11-28','2026-11-30'], clean:[]},
-{id:'cap-i', title:'i с маленькой буквы', bad:'i am not german', good:'I am not German', topic:'', seen:['2026-11-26','2026-11-27'], clean:['2026-11-26.1','2026-11-28','2026-11-30']},
+{id:'cap-i', title:'i с маленькой буквы', bad:'i am not german', good:'I am not German', topic:'', seen:['2026-11-26','2026-11-27'], clean:['2026-11-26.1','2026-11-28','2026-11-30']}
+,
 {id:'article-name', title:'Артикль перед именем', bad:'My friend is an Erich', good:'My friend Erich · Erich is my friend', topic:'articles-1', seen:['2026-11-30'], clean:[]},
 {id:'adj-plural', title:'-s у прилагательного', bad:'My favorites TV series', good:'My favorite TV series', topic:'', seen:['2026-11-30'], clean:[]}
 ];
@@ -67,3 +68,11 @@ export const NOTES = [
 <p><b>Одно изменение, которое даст больше всего:</b> перед кнопкой «Проверить» найди в предложении главный глагол. Он есть? Он один? Если he / she / it, есть -s? Три секунды на предложение. Если это станет привычкой, половина твоих ошибок исчезнет за 2 недели.</p>
 <p><b>Цели на неделю 1–7 декабря:</b> перевод с первой попытки <b>60%</b> · полный план <b>5 из 7</b> · пропуск is и -s хотя бы раз «уходят» (отчёт без них). Проверю в воскресенье.</p>`}
 ];
+
+/* GOALS: цели недели, ставлю я в «Отчёте словами», сайт показывает их на главной и считает сам.
+   k: 'tr' = перевод с первой попытки за период (target %), 'full' = дней с полным планом (target), 'err' = ошибки ids должны «уходить». */
+export const GOALS = { from: '2026-12-01', to: '2026-12-07', title: 'Цели на 1–7 декабря', items: [
+  { k: 'tr', t: 'Перевод с первой попытки', target: 60 },
+  { k: 'full', t: 'Полный план', target: 5 },
+  { k: 'err', t: 'Пропуск is / are и -s', ids: ['be-missing', 'ps-s'] }
+] };

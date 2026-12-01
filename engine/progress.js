@@ -1,15 +1,43 @@
 /* Прогресс. Порядок по важности: главные цифры → графики → ошибки по статусу → грамматика и фразы → время → срезы.
    Ошибки и цифры отчётов веду я в me/progress.js; фразы, тесты и время берутся из сохранённого состояния. */
 import { S, CAT, route, show, crumbs, esc, dayName } from './core.js';
-import { ERRORS, SNAPSHOTS, NOTES } from '../me/progress.js';
+import { ERRORS, SNAPSHOTS, NOTES, GOALS } from '../me/progress.js';
 import { cardMap, active, LEARNED, srsStats, hardCards } from './srs.js';
 import { mastery, modScore, PASS, topicEntry } from './grammar.js';
 import { isDone } from './days.js';
-import { timeChart, factMin } from './method.js';
+import { timeChart, factMin, fullDay } from './method.js';
 import { errState as errAt, reportRows, stats, headline, trend, pct, TARGET_TR, PLAN_MIN, liveErrors, errorList, dotsLegend } from './dynamics.js';
 
 const errState = e => errAt(e) || ['активна', 'bad', 0];
 export const activeErrors = () => ERRORS.filter(e => errState(e)[2] === 0).length;
+
+/* ---------- цели недели на главной: считаются из сохранённого состояния сразу, не дожидаясь моего отчёта ---------- */
+const isoD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+export function goalsData(G = GOALS, now = new Date()) {
+  if (!G) return null;
+  const todayK = isoD(now), days = []; for (let d = new Date(G.from + 'T12:00'); isoD(d) <= G.to; d.setDate(d.getDate() + 1)) days.push(isoD(d));
+  const left = days.filter(k => k > todayK).length;
+  return { G, left, over: todayK > G.to, items: G.items.map(it => {
+    if (it.k === 'tr') {
+      const v = CAT.days.filter(d => d.date >= G.from && d.date <= G.to).flatMap(d => Object.values((S.days[d.id] || {}).tr || {}).filter(x => x.first));
+      const p = v.length ? Math.round(v.filter(x => x.fo).length / v.length * 100) : null;
+      return { ...it, val: p == null ? '—' : p + '%', sub: v.length ? `${v.filter(x => x.fo).length} из ${v.length} предложений` : 'переводов на этой неделе ещё нет', ratio: p == null ? 0 : Math.min(1, p / it.target), ok: p != null && p >= it.target, goal: it.target + '%' };
+    }
+    if (it.k === 'full') {
+      const n = days.filter(k => k <= todayK && fullDay(k)).length, can = n + left;
+      return { ...it, val: n, sub: can < it.target ? `уже не успеть: максимум ${can}` : `осталось дней: ${left}`, ratio: Math.min(1, n / it.target), ok: n >= it.target, bad: can < it.target, goal: `${it.target} из ${days.length}` };
+    }
+    const st = it.ids.map(id => { const e = ERRORS.find(x => x.id === id); return e ? [e, errState(e)] : null; }).filter(Boolean);
+    const going = st.filter(([, s]) => s[2] >= 1).length;
+    return { ...it, val: `${going} из ${st.length}`, sub: st.map(([e, s]) => `${e.title.replace(/^Пропуск /, '')}: ${s[0]}`).join(' · '), ratio: st.length ? going / st.length : 0, ok: going === st.length, goal: 'уходят' };
+  }) };
+}
+export function goalsHtml() {
+  const g = goalsData(); if (!g) return '';
+  return `<section class="goals"><div class="gh"><b>${esc(g.G.title)}</b><a class="mute" href="#/progress">отчёт словами →</a></div>
+    ${g.over ? '<p class="mute">Неделя закончилась. Итоги и новые цели будут в отчёте словами после самоанализа.</p>' : ''}
+    ${g.items.map(it => `<div class="grow ${it.ok ? 'ok' : it.bad ? 'bad' : ''}"><span class="gt">${esc(it.t)}</span><span class="gv"><b>${it.val}</b> <small class="mute">цель ${it.goal}</small></span><span class="gbar"><i style="width:${Math.round(it.ratio * 100)}%"></i></span><small class="gs mute">${it.ok ? '✓ взято · ' : ''}${esc(it.sub)}</small></div>`).join('')}</section>`;
+}
 
 const fig = (cap, note, svg) => `<figure class="cfig"><figcaption>${cap}${note ? ` <small class="mute">${note}</small>` : ''}</figcaption>${svg}</figure>`;
 

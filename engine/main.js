@@ -17,7 +17,7 @@ function todayPage() {
   const every = cloudUser() ? 30 : BACKUP_DAYS; // с облаком файл — запасной вариант, раз в месяц
   const stale = hasData() && Date.now() - (S.backupAt || S.created || Date.now()) > every * DAY; // первые дни не напоминаем
   show(`${stale ? `<div class="trap warn"><b>Сделай бэкап прогресса.</b> ${S.backupAt ? 'Последний был ' + plural(Math.floor((Date.now() - S.backupAt) / DAY), 'день', 'дня', 'дней') + ' назад.' : 'Ты ещё ни разу его не делал.'} ${cloudUser() ? 'Облако сохраняет прогресс, файл — запасная копия.' : 'Прогресс хранится только в этом браузере.'} <a href="#/settings">Скачать прогресс →</a></div>` : ''}
-  <h1>Сегодня</h1>${method.planWidget()}
+  <h1>Сегодня</h1>${progress.goalsHtml()}${method.planWidget()}
   <div class="list">
   ${last ? `<a class="row" href="#/day/${last.id}"><span class="num">☀</span><span><b>${dayName(last.date)} · ${esc(last.title)}</b><small>${esc(last.focus)}</small></span>${days.badge(last.id)}</a>` : ''}
   <a class="row" href="#/review"><span class="num">↻</span><span><b>Повторение фраз</b><small>Каждый день первым делом</small></span><span class="badge ${due ? '' : 'ok'}">${due ? 'к повтору: ' + due : 'всё повторено'}</span></a>

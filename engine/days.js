@@ -56,7 +56,7 @@ const clHtml = on => on ? `<div class="chkl" role="group" aria-label="Прове
 const trHtml = (items, key, s, cl) => items.map((t, i) => `<div class="tr" data-k="${key}" data-i="${i}"><p class="trq"><span class="mute">${i + 1}.</span> ${esc(t.ru)}</p><div class="trrow"><input class="inp" autocomplete="off" spellcheck="false" value="${esc(((s[key] || {})[i] || {}).v || '')}"><button class="btn alt chk">Проверить</button></div>${clHtml(cl)}<div class="trfb"></div></div>`).join('');
 function wireTr(d, s, onChange = () => {}) {
   document.querySelectorAll('.tr').forEach(box => {
-    const key = box.dataset.k, i = +box.dataset.i, t = (key === 'wu' ? d.warmup : d.translate)[i], bucket = s[key] || (s[key] = {});
+    const key = box.dataset.k, i = +box.dataset.i, t = (key === 'wu' ? d.warmup : key === 'eo' ? d._eod : d.translate)[i], bucket = s[key] || (s[key] = {});
     const inp = box.querySelector('.inp'), fb = box.querySelector('.trfb'), btn = box.querySelector('.chk'), cl = [...box.querySelectorAll('[data-cl]')];
     const clOk = () => cl.every(c => c.checked);
     const paintCl = () => { const r = bucket[i], hide = r && r.ok === true; box.classList.toggle('cl-done', !!hide); btn.disabled = !hide && cl.length > 0 && !clOk(); };
@@ -133,12 +133,35 @@ function prevCopy(id, s) {
   return last || Date.now() - 864e5;
 }
 
+/* ---------- ошибка дня ----------
+   Кандидаты: предложения прошлых модулей (разминка и перевод), где первый ответ был неверным.
+   Порядок: сначала ни разу не бывшие «ошибкой дня», потом те, что в «ошибке дня» снова не совпали с первого раза; среди них самые старые.
+   Выбор запоминается в s.eodSrc, чтобы не менялся при перезагрузке. Можно задать вручную в модуле: fix: {ru, bad, a: [...], note, from}. */
+async function pickEod(d, s) {
+  if (d.fix) return [{ ...d.fix, from: d.fix.from || 'письма' }];
+  const used = {}; for (const [k, v] of Object.entries(S.days)) if (k !== d.id && v && v.eodSrc) used[v.eodSrc] = (v.eo || {})[0] && v.eo[0].fo ? 'ok' : 'bad';
+  const prev = CAT.days.filter(x => x.date < d.date), cand = [];
+  for (const meta of prev) {
+    const st = S.days[meta.id]; if (!st) continue;
+    for (const key of ['wu', 'tr']) for (const [i, r] of Object.entries(st[key] || {})) if (r && r.first && !r.fo && !r.self) cand.push({ src: `${meta.id}/${key}/${i}`, meta, key, i: +i, bad: r.first });
+  }
+  const rank = c => used[c.src] === 'ok' ? 2 : used[c.src] === 'bad' ? 1 : 0;
+  let c = s.eodSrc && cand.find(x => x.src === s.eodSrc);
+  if (!c) { const pool = cand.filter(x => rank(x) < 2).sort((a, b) => rank(a) - rank(b) || (a.meta.date < b.meta.date ? -1 : a.meta.date > b.meta.date ? 1 : a.i - b.i)); c = pool[0]; }
+  if (!c) return null;
+  const mod = (await loadModule(c.meta.file)).default, t = (c.key === 'wu' ? mod.warmup : mod.translate || [])[c.i];
+  if (!t) return null;
+  if (s.eodSrc !== c.src) { s.eodSrc = c.src; save(); }
+  return [{ ru: t.ru, a: t.a, note: t.note, bad: c.bad, from: `${dayName(c.meta.date)}, ${c.key === 'wu' ? 'разминка' : 'перевод'}` }];
+}
+
 /* ---------- страница модуля ---------- */
 async function dayPage(id, to) {
   const meta = CAT.days.find(x => x.id === id); if (!meta) return archive();
   loading(); const d = (await loadModule(meta.file)).default;
   const s = S.days[id] || (S.days[id] = { tr: {}, wu: {}, speak: '', write: '', hard: '', min: '' }); save();
   enrollDay(id);
+  d._eod = await pickEod(d, s);
   const G = g => `<button class="ico gbtn" data-guide="${g}">? как делать</button>`;
   const parts = []; let n = 0;
   /* раздел: шапка с отметкой «сделано»; сделанный раздел сворачивается до шапки (s.sec[key] = true) */
@@ -147,6 +170,9 @@ async function dayPage(id, to) {
   const due = dueList().length;
   if (!s.t0) { s.t0 = Date.now(); save(); }
   sec('dyn', 'Итоги и динамика', 'посмотреть', dynamicsHtml(d.date, factMin));
+  if (d._eod) { const e = d._eod[0];
+    sec('eo', 'Ошибка дня', 'исправить', `<p class="mute">Твоё неверное предложение из ${esc(e.from)}. Найди ошибку сам и напиши предложение правильно. Не подглядывай в разбор, 30 секунд.</p>
+    <p class="eod">Тогда ты написал: <s>${esc(e.bad)}</s></p>${trHtml(d._eod, 'eo', s, d.checklist !== false)}`); }
   if (d.tasks && d.tasks.length) sec('tk', 'Задания для блоков плана', 'план', `<p class="mute">Что именно делать в блоках сегодняшнего плана, кроме модуля. Темы и материал подобраны под тебя.</p><div class="steps">${d.tasks.map((t, i) => `<div class="rule"><b>${t.min ? t.min + '′ · ' : ''}${esc(t.block)}</b><br>${t.d}${t.field ? `<textarea class="ta" data-tk="${i}" rows="${t.rows || 5}" style="margin-top:10px" placeholder="${esc(t.field)}">${esc((s.tk || {})[i] || '')}</textarea>` : ''}</div>`).join('')}</div>`);
   sec('rev', 'Повторение фраз', 'вспомнить', `${G('srs')}<p>${due ? `Сегодня к повтору <b>${due}</b>. Сделай их первыми, пока свежая голова.` : 'На сегодня всё повторено.'}</p><div class="btns sm"><a class="btn ${due ? '' : 'alt'}" href="#/review">Открыть повторение</a></div>`);
   if (d.warmup && d.warmup.length) sec('wu', 'Разминка: старые темы', 'вспомнить', `<p class="mute">Темы прошлых дней на новых предложениях. Если ошибся, сначала открой тему и повтори её, потом иди дальше.</p>${trHtml(d.warmup, 'wu', s, d.checklist !== false)}`);
@@ -207,12 +233,13 @@ async function dayPage(id, to) {
   document.querySelectorAll('.sec > h2 .st').forEach(t => t.onclick = () => { const el = t.closest('.sec'); if (!el.classList.contains('dn')) return; el.classList.toggle('open'); t.setAttribute('aria-expanded', el.classList.contains('open')); });
   paintMarks();
   /* разминка и перевод отмечаются сами, когда проверено каждое предложение */
-  const autoMark = () => ['wu', 'tr'].forEach(key => { const items = key === 'wu' ? d.warmup : d.translate; if (!items || !items.length || marks[key]) return; const b = s[key] || {}; if (items.every((_, i) => b[i] && b[i].ok != null)) { const el = document.getElementById('s-' + key); el.classList.add('open'); setMark(key, true); } });
+  const autoMark = () => ['wu', 'tr', 'eo'].forEach(key => { const items = key === 'wu' ? d.warmup : key === 'eo' ? d._eod : d.translate; if (!items || !items.length || marks[key]) return; const b = s[key] || {}; if (items.every((_, i) => b[i] && b[i].ok != null)) { const el = document.getElementById('s-' + key); el.classList.add('open'); setMark(key, true); } });
   const ownMin = () => { const n = parseInt(s.min); return isNaN(n) ? null : n; }, minutes = () => ownMin() ?? factMin(d.date);
   /* чего не хватает в отчёте: показываем до копирования, копировать всё равно можно */
   const missing = () => {
     const r = [], cnt = (items, b) => (items || []).filter((_, i) => ((b || {})[i] || {}).ok != null).length, blank = x => !String(x ?? '').trim();
     if (!minutes() && ownMin() !== 0) r.push('минуты за день (впиши здесь или в плане на главной)');
+    if (d._eod && cnt(d._eod, s.eo) < 1) r.push('ошибка дня');
     if (d.warmup && d.warmup.length && cnt(d.warmup, s.wu) < d.warmup.length) r.push(`разминка: ${cnt(d.warmup, s.wu)} из ${d.warmup.length}`);
     if (d.translate && d.translate.length && cnt(d.translate, s.tr) < d.translate.length) r.push(`перевод: ${cnt(d.translate, s.tr)} из ${d.translate.length}`);
     if (d.write && !(s.write || '').trim()) r.push('письмо Mr. X');
@@ -252,6 +279,7 @@ async function dayPage(id, to) {
     const tk = (d.tasks || []).map((t, i) => t.field ? `[${t.block}]\n${((s.tk || {})[i] || '').trim() || '—'}` : '').filter(Boolean).join('\n\n');
     const R = (S.retro || {})[weekKey(d.date)] || {}, retro = d.type === 'review' || d.retro ? `\n\n--- Самоанализ недели ---\n${RETRO_Q.map((q, i) => `${i + 1}. ${q}\n   ${(R[i] || '').trim() || '—'}`).join('\n')}` : '';
     const txt = `=== Модуль дня ${d.date} · ${d.title} ===\nМинут всего: ${minutes() || (ownMin() === 0 ? 0 : '?')}${ownMin() == null && factMin(d.date) ? ' (из плана)' : ''}\n` +
+      (d._eod ? `\n--- Ошибка дня (из ${d._eod[0].from}) ---\nТогда: ${d._eod[0].bad}\n${trReport(d._eod, s.eo)}\n` : '') +
       (d.warmup && d.warmup.length ? `\n--- Разминка ---\n${trReport(d.warmup, s.wu)}\n` : '') +
       (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${wordsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
     copyText(txt, document.getElementById('copied'));
