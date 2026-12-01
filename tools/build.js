@@ -87,6 +87,18 @@ for (const f of walk(C('days')).sort()) {
     t.a.forEach(a => { if (known.has(norm(a))) err(where, `перевод «${t.ru}»: ответ «${a}» совпадает с теорией или фразами дня`); });
   });
   (d.warmup || []).forEach(t => { if (t.topic && !refOk(t.topic)) err(where, `warmup topic '${t.topic}' не найден`); });
+  /* тест дня: от 6 вариантов (мало вариантов = подсказка), у каждого объяснение, вопросы без повторов в модуле */
+  const qseen = new Set();
+  (d.quiz || []).forEach((q, i) => {
+    const qw = `тест дня ${i + 1}`, keys = Object.keys(q.w || {});
+    if (!q.q || !q.a) return err(where, `${qw}: нужны q и a`);
+    if (keys.length < 6) err(where, `${qw}: вариантов ${keys.length}, нужно от 6`);
+    if (!keys.includes(q.a)) err(where, `${qw}: ответ '${q.a}' не среди вариантов`);
+    keys.forEach(k => { if (!String(q.w[k] || '').trim()) err(where, `${qw}: нет объяснения для «${k}»`); });
+    if (qseen.has(q.q + '|' + q.a)) err(where, `${qw}: повтор вопроса`); qseen.add(q.q + '|' + q.a);
+    const full = q.q.includes('___') ? q.q.replace('___', q.a === '—' ? '' : q.a) : q.a;
+    if (full.split(' ').length >= 3 && known.has(norm(full))) err(where, `${qw}: «${full}» совпадает с теорией или фразами дня`);
+  });
   const label = `${+m[3]} ${MONG[+m[2] - 1]} · ${d.title}`;
   (d.phrases || []).forEach(p => addCard(p, label, where, date));
   days.push({ id: date, date, type: d.type, title: d.title, focus: d.focus || '', related: d.related || [], file: where,

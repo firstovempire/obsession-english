@@ -98,6 +98,150 @@ theory: `
 </table>
 <div class="rule">Можно по-русски сказать «он / она / оно» без жеста? → <b>it</b>. Хочется сказать «это / то» и показать или ответить на чужое → <b>that</b>.</div>`,
 
+/* Тест дня вместо старых тестов: по активным ошибкам из me/progress.js, у каждого вопроса свой набор вариантов */
+quiz: [
+{q:'My uncle usually ___ at night and sleeps in the day.', ru:'Мой дядя обычно работает ночью, а днём спит.', err:'ps-s / cont-habit', a:'works', w:{
+ 'works':'Uncle = he, а usually («обычно») значит привычку. Привычка → Present Simple, у he / she / it глагол получает -s. Подсказка во второй половине: sleeps, тоже с -s.',
+ 'work':'Без -s глагол бывает только после I / you / we / they. Uncle один человек = he → works.',
+ 'is work':'Два глагола подряд: is и work. В предложении один главный глагол. Is нужен, только если дальше нет обычного глагола (He is tired) или для is + -ing.',
+ 'is working':'Is + -ing значит «прямо сейчас». А usually говорит о привычке, о том, что бывает всегда. Привычка → works. Ровно эта ошибка у тебя в трёх отчётах.',
+ 'working':'-ing без am / is / are не может быть главным глаголом. «He working» = «он работающий», предложение без глагола.',
+ 'workes':'Опечатка в окончании. -es пишут после s, sh, ch, x, o: watches, goes. После k просто -s: works.',
+ 'are works':'Are для «они / вы», а дядя один. И снова два глагола вместо одного.'}},
+
+{q:'Why ___ the shop closed today?', ru:'Почему магазин сегодня закрыт?', err:'be-missing', a:'is', w:{
+ 'is':'Closed не действие, а состояние («закрытый»), как tired, happy. Перед состоянием нужен глагол to be. Shop один → is. В вопросе is встаёт перед подлежащим: Why is the shop…',
+ 'are':'Are для нескольких. Shop один → is. Были бы shops: Why are the shops closed?',
+ 'does':'Does помогает только обычному глаголу (Why does the shop close at six?). Closed это не глагол-действие, тут нужен is.',
+ 'do':'Do для I / you / we / they и только с обычным глаголом. Здесь нет обычного глагола, и shop один.',
+ '—':'Без is в предложении нет глагола вообще: «Почему магазин закрытый сегодня?». По-русски так можно, по-английски нет. Это твоя ошибка №1, была в каждом отчёте.',
+ 'has':'Has = «имеет». «Почему магазин имеет закрытый» не имеет смысла.',
+ 'be':'Be это начальная форма, сама по себе в таком предложении не стоит. Нужна форма по подлежащему: shop → is.'}},
+
+{q:'I ___ sure that this is a good idea.', ru:'Я не уверен, что это хорошая идея.', err:'do-be', a:'am not', w:{
+ 'am not':'Sure («уверенный») это состояние, а не действие, глагол тут to be: I am sure. Отрицание ставится после am: I am not sure (I\'m not sure).',
+ "don't":'Don\'t нужен только для обычного глагола: I don\'t know, I don\'t like. Sure не глагол, значит «я не делаю уверенный» не работает. У тебя было «I don\'t sure».',
+ "doesn't":'Doesn\'t для he / she / it и тоже только с обычным глаголом. Здесь I и нет обычного глагола.',
+ 'not':'Not сам по себе не глагол. «I not sure» = в предложении нет глагола. Нужно am: I am not sure.',
+ "am don't":'Два вспомогательных сразу. Am и don\'t не встречаются вместе: либо am not (с состоянием), либо don\'t (с действием).',
+ "isn't":'Isn\'t = is not, для he / she / it. С I только am.',
+ "aren't":'Aren\'t для you / we / they. С I только am (I\'m not).'}},
+
+{q:'My sister loves ___ old films at night.', ru:'Моя сестра обожает смотреть старые фильмы по ночам.', err:'verb-verb', a:'watching', w:{
+ 'watching':'После like / love / enjoy второй глагол получает -ing: loves watching. Главный глагол один: loves. Watching тут не «смотрит сейчас», а название занятия: «смотрение».',
+ 'watch':'Два голых глагола подряд (loves watch) нельзя. Второму нужна форма: watching или to watch.',
+ 'watches':'Два глагола с -s подряд = два главных глагола. Главный уже есть: loves. Второй ставится в -ing.',
+ 'is watching':'Is + -ing здесь лишнее: «любит есть смотрит». После loves никаких is, просто watching.',
+ 'to watching':'Либо to + голый глагол (to watch), либо -ing (watching). Смешивать нельзя: to watching неверно.',
+ 'the watching':'The перед -ing после love не ставят. Занятие называется просто watching.'}},
+
+{q:'Be quiet, please! The baby ___.', ru:'Тише, пожалуйста! Ребёнок спит.', err:'cont-habit', a:'is sleeping', w:{
+ 'is sleeping':'«Тише!» значит: прямо сейчас, в эту минуту. Сейчас → is + -ing. Baby = it → is.',
+ 'sleeps':'Sleeps значит «вообще спит, обычно» (The baby sleeps a lot). А просьба «тише» про этот момент.',
+ 'sleep':'Без -s и без is: не подходит ни для «сейчас», ни для привычки. Baby один = it.',
+ 'is sleep':'Два глагола: is и sleep. Для «сейчас» нужно is + sleeping, с -ing.',
+ 'sleeping':'Только -ing без is: в предложении нет главного глагола. Нужно is sleeping.',
+ 'are sleeping':'Are для нескольких. Baby один → is sleeping.',
+ 'does sleep':'Does sleep это усиленное «правда спит» про привычку, и после «тише!» не подходит. Сейчас → is sleeping.'}},
+
+{q:'My keys and my phone ___ in the car.', ru:'Мои ключи и телефон в машине.', err:'plural-verb / be-missing', a:'are', w:{
+ 'are':'Подлежащее: keys and phone, несколько вещей = they → are. В машине это место, а не действие, поэтому нужен глагол to be.',
+ 'is':'Is видит только последнее слово phone. Но подлежащее всё: ключи и телефон, это много → are. У тебя было «The keys is».',
+ 'am':'Am только с I.',
+ '—':'Без глагола: «ключи и телефон в машине» по-русски можно, по-английски нужен are.',
+ 'be':'Be не стоит в предложении сам. Нужна форма: много → are.',
+ 'has':'Has = «имеет». Здесь говорим, где вещи, а не что они имеют.',
+ 'does':'Does только помогает обычному глаголу и только для одного. Здесь нет обычного глагола.'}},
+
+{q:'Какое предложение верное?', ru:'Он работает учителем.', err:'article-a', a:'He works as a teacher.', w:{
+ 'He works as a teacher.':'Profession = один из многих учителей → a. As = «в качестве». Works с -s, потому что he.',
+ 'He works as teacher.':'Перед профессией в единственном числе нужен a / an: as a teacher, an engineer. По-русски артикля нет, поэтому его и теряешь.',
+ 'He works as the teacher.':'The = «тот самый, известный нам». Так говорят, только если учитель один на всю школу и все знают, о ком речь. Про профессию вообще → a.',
+ 'He work as a teacher.':'He → works, с -s.',
+ 'He is work as a teacher.':'Два глагола: is и work. Главный один: works.',
+ 'He works like a teacher.':'Like = «как, похоже на»: он работает как будто учитель, но не учитель. Профессия → as.',
+ 'He works how a teacher.':'How = «как, каким способом» в вопросах (How do you work?). В значении «в качестве» нужно as.'}},
+
+{q:'Can you close ___ door, please? It is cold.', ru:'Можешь закрыть дверь? Холодно.', err:'article-the', a:'the', w:{
+ 'the':'Понятно, какая дверь: та, что в этой комнате, открытая. Конкретная известная вещь → the.',
+ 'a':'A = «какую-нибудь, одну из многих». Закрыть «какую-нибудь дверь» странно: речь о той самой двери в комнате.',
+ 'an':'An ставят перед гласным звуком (an apple). Door начинается с [d], и нужна конкретная дверь → the.',
+ '—':'Door в единственном числе не может стоять без слова перед ним: нужен a, the, this, my… Здесь конкретная → the.',
+ 'these':'These для нескольких, а door одна.',
+ 'those':'Those для нескольких далёких предметов, а door одна.',
+ 'it':'It заменяет существительное целиком, а не стоит перед ним: close it или close the door, но не «it door».'}},
+
+{q:'Какое предложение верное?', ru:'Это мой друг Эрих.', err:'article-name', a:'This is my friend Erich.', w:{
+ 'This is my friend Erich.':'Знакомишь с человеком рядом → this. My friend уже определяет, артикль не нужен, а перед именем его не бывает: Erich.',
+ 'This is my friend an Erich.':'Перед именем артикль не ставят. Эрих один такой, это не «один из многих Эрихов». У тебя было «My friend is an Erich».',
+ 'This is my friend the Erich.':'The перед именем человека тоже не ставят. Имя уже говорит, кто это.',
+ 'This my friend Erich.':'Нет глагола: нужно is. «This my friend» = «это мой друг» без связки, по-английски нельзя.',
+ 'These is my friend Erich.':'These для нескольких и требует are. Друг один → this is.',
+ 'This is a my friend Erich.':'A и my вместе не ставят: либо a friend, либо my friend.',
+ 'This is my friends Erich.':'Friends = много друзей, а Эрих один → my friend.'}},
+
+{q:'Some of my ___ books are very long.', ru:'Некоторые из моих любимых книг очень длинные.', err:'adj-plural', a:'favorite', w:{
+ 'favorite':'Favorite здесь прилагательное («любимый»). Прилагательные в английском никогда не меняются: a favorite book, favorite books. Число показывает только books.',
+ 'favorites':'-s у прилагательного не бывает. Много книг, но favorite остаётся без -s. Твоя ошибка из письма: «My favorites TV-serials».',
+ "favorite's":'Апостроф + s значит «чей-то» (Erich\'s book = книга Эриха). Тут никакой принадлежности.',
+ 'favourites':'Favourite британское написание, оно верное. Но -s у прилагательного неверно и в британском.',
+ 'more favorite':'Favorite уже значит «самый любимый», сравнивать его не нужно.',
+ 'favoriting':'-ing от favorite не делают, это не глагол.'}},
+
+{q:'I don\'t watch TV, but I like this new Netflix ___.', ru:'Я не смотрю телевизор, но мне нравится этот новый сериал на Netflix.', err:'false-friend', a:'series', w:{
+ 'series':'Сериал = series. Одно слово для одного и для многих: one series, two series.',
+ 'serial':'Serial по-английски «серийный, порядковый»: serial killer, serial number. Сериал так не называют. Ты писал serials три раза за неделю.',
+ 'serials':'И слово не то (serial), и -s лишнее после this. Сериал = series.',
+ 'seria':'Такого слова нет, это русское «серия» латиницей.',
+ 'serie':'Такого слова в английском нет (это французский). Всегда series, с s на конце даже для одного.',
+ 'serieses':'Series не меняется во множественном: two series. Лишнего -es нет.'}},
+
+{q:'We have lunch ___ noon ___ Sundays.', ru:'По воскресеньям мы обедаем в полдень.', err:'prep', a:'at / on', w:{
+ 'at / on':'Точное время, точка на часах → at: at noon, at 6. Дни недели → on: on Sundays, on Monday.',
+ 'in / on':'In для частей дня и месяцев: in the morning, in May. Noon это точка, а не часть дня → at.',
+ 'on / at':'Наоборот: on для дней, at для времени. At Sundays неверно.',
+ 'at / in':'In для месяцев и лет (in May, in 2026). Для дней недели on: on Sundays.',
+ 'in / in':'Оба неверно: noon → at, Sundays → on.',
+ 'at / at':'Noon → at верно, но дни недели всегда с on.',
+ 'on / on':'On для дней верно, но точное время → at noon.'}},
+
+{q:'Learning English is hard, but ___ interesting.', ru:'Учить английский трудно, но интересно.', err:'no-subject', a:"it's", w:{
+ "it's":'Во второй части нужно своё подлежащее и глагол: it is = it\'s. It = «это» (учить английский). По-русски «но интересно» без подлежащего, по-английски нельзя.',
+ 'is':'Is без подлежащего: «но есть интересно». Перед is нужно it. Твоя ошибка: «hard, but is interesting».',
+ 'it':'It без глагола: «но оно интересное» без is. Нужно it is.',
+ 'its':'Its без апострофа = «его, её» (its name). It\'s с апострофом = it is. Путать нельзя.',
+ '—':'Нет ни подлежащего, ни глагола. По-английски каждая часть после but полная: it\'s interesting.',
+ "they're":'They для нескольких. Learning English одно занятие → it.',
+ 'it are':'It всегда с is, не с are.'}},
+
+{q:'I have a new job! – Wow, ___ great!', ru:'У меня новая работа! – Ух ты, это здорово!', err:'it / that', a:"that's", w:{
+ "that's":'Реакция на то, что сказал собеседник → that: That\'s great! That\'s true. That\'s = that is.',
+ 'that':'That без is: в предложении нет глагола. That\'s = that is.',
+ 'those are':'Those для нескольких. Новость одна → that\'s.',
+ 'these are':'These для нескольких и близких предметов. Тут реакция на слова → that\'s.',
+ 'that are':'That всегда с is, не с are.',
+ "they're":'They = «они», несколько. Новость одна, и для реакции нужно that.',
+ 'is':'Без подлежащего. Нужно that is.'}},
+
+{q:'My cat ___ fish. It only eats meat.', ru:'Мой кот не любит рыбу. Он ест только мясо.', err:'do-be / ps-s', a:"doesn't like", w:{
+ "doesn't like":'Like обычный глагол → отрицание через do. Cat = it → does. -s уходит в does, поэтому like без -s.',
+ "don't like":'Don\'t для I / you / we / they. Cat один = it → doesn\'t.',
+ "doesn't likes":'-s ставится только один раз: в does. После doesn\'t глагол голый: doesn\'t like.',
+ "isn't like":'Like глагол-действие, значит отрицание через doesn\'t, не через isn\'t. Это та же путаница, что «I\'m not understand».',
+ 'not likes':'Not сам не делает отрицание у обычного глагола, нужен doesn\'t.',
+ 'no like':'No ставят перед существительным (no fish), не перед глаголом.',
+ "isn't liking":'Like почти не бывает в -ing: это не действие в моменте, а отношение. И по смыслу это привычка → doesn\'t like.'}},
+
+{q:'Найди предложение БЕЗ ошибки.', ru:'Те люди работают в банке.', err:'plural-verb / demonstratives', a:'Those people work in a bank.', w:{
+ 'Those people work in a bank.':'People = много (они) → those и work без -s. В банке → in a bank.',
+ 'Those people is working in a bank.':'People = они → are, не is. И постоянная работа это не «сейчас», лучше просто work.',
+ 'Those people are work in a bank.':'Два глагола: are и work. Твоя ошибка из отчёта: «Those people are work».',
+ 'That people work in a bank.':'People всегда множественное число → those, не that.',
+ 'Those peoples work in a bank.':'People уже множественное (один = person). Peoples значит «народы».',
+ 'Those people works in a bank.':'Works с -s для одного (he / she / it). People = они → work.',
+ 'Those people work on a bank.':'On a bank значит «на банке» (сидят на крыше). Работать внутри → in a bank.'}}
+],
+
 phrases: [
 {en:"That's all.", ru:'Это всё. Больше ничего.', note:'на слух «зэтс-ол», почти слитно'},
 {en:"I'm into philosophy.", ru:'Я увлекаюсь философией.', note:'be into = увлекаться, очень разговорное'},

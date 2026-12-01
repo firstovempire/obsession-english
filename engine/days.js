@@ -94,6 +94,35 @@ const trReport = (items, bucket) => {
     return `${i + 1}. ${t.ru}\n   первый ответ: ${r.first || '—'}${wrong.length ? `\n   потом неверно: ${wrong.join(' | ')}` : ''}${r.v && r.v !== r.first ? `\n   финальный: ${r.v}` : ''}  [${r.fo ? 'совпало сразу' : r.ok === true ? (r.self ? 'считаю верным' : 'исправил') : r.ok === false ? 'не совпало' : 'не делал'}${r.att > 1 ? `, проверок ${r.att}` : ''}]`; }).join('\n');
 };
 
+/* ---------- тест дня ----------
+   Свои вопросы в модуле: quiz: [{q, ru?, hint?, a, w: {вариант: почему}, err?}]. Варианты = ключи w (6–8 штук, сборка требует от 6),
+   порядок перемешивается при каждом показе, цветных подсказок нет. Ответ один раз: первый клик и есть результат (s.qz[i] = {v, fo}). */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const qzText = q => esc(q.q).replace(/___/g, '<span class="gap">&nbsp;</span>');
+const qzLong = q => Object.keys(q.w).some(k => k.length > 12);
+const qzOpt = x => x === '—' ? '— <small class="mute">ничего</small>' : esc(x);
+function wireQuiz(d, s, onChange) {
+  const B = s.qz || (s.qz = {});
+  document.querySelectorAll('.qz').forEach(box => {
+    const i = +box.dataset.i, q = d.quiz[i], ord = shuffle(Object.keys(q.w)), ob = box.querySelector('.opts'), fb = box.querySelector('.trfb');
+    const render = () => {
+      const r = B[i];
+      ob.innerHTML = ord.map(o => `<button class="opt${r ? (o === q.a ? ' ok' : o === r.v ? ' bad' : '') : ''}" data-o="${esc(o)}"${r ? ' disabled' : ''}><span>${qzOpt(o)}</span></button>`).join('');
+      if (!r) { fb.innerHTML = ''; ob.querySelectorAll('.opt').forEach(b => b.onclick = () => { B[i] = { v: b.dataset.o, fo: b.dataset.o === q.a }; save(); render(); onChange(); }); return; }
+      const why = (x, c, h) => `<div class="why ${c}"><b class="h">${h}</b>${q.w[x]}</div>`, rest = ord.filter(x => x !== q.a && x !== r.v);
+      fb.innerHTML = (r.fo ? `<p class="res ok">Верно</p>` : `<p class="res bad">Неверно</p>${why(r.v, 'bad', `Твой ответ «${esc(r.v)}»: почему нет`)}`) +
+        (q.ru ? `<p class="mute">${esc(q.ru)}</p>` : '') + why(q.a, 'ok', `Правильно «${esc(q.a)}»: почему`) +
+        `<details><summary>Почему не остальные</summary>${rest.map(x => why(x, '', `«${esc(x)}»`)).join('')}</details>`;
+    };
+    render();
+  });
+}
+const qzReport = (items, B = {}) => {
+  const done = items.filter((_, i) => B[i]).length, ok = items.filter((_, i) => (B[i] || {}).fo).length;
+  return `С первой попытки: ${ok} из ${items.length}${done < items.length ? ` · не делал: ${items.length - done}` : ''}` +
+    items.map((q, i) => { const r = B[i]; return r && !r.fo ? `\n✗ ${q.q}${q.err ? ` [${q.err}]` : ''}\n   выбрал: ${r.v} · верно: ${q.a}` : ''; }).join('');
+};
+
 /* ---------- время по разделам ----------
    Каждые 5 секунд, пока вкладка открыта и ты что-то делал за последние 90 секунд, время идёт тому разделу,
    где курсор в поле ввода, а если фокуса нет, тому, что в середине экрана. Задания блоков считаются по отдельности. */
@@ -113,7 +142,7 @@ function trackTime(id, s) {
     if (++n % 6 === 0) save();
   }, 5000);
 }
-const SEC_T = { dyn: 'Итоги и динамика', tk: 'Задания блоков (без поля)', rev: 'Повторение (раздел)', wu: 'Разминка', err: 'Разбор ошибок', th: 'Грамматика дня', ph: 'Фразы', tr: 'Перевод', let: 'Письмо Mr. X (чтение)', wr: 'Письмо (ответ)', sp: 'Говорение', th2: 'Думать на английском', rep: 'Отчёт' };
+const SEC_T = { dyn: 'Итоги и динамика', tk: 'Задания блоков (без поля)', rev: 'Повторение (раздел)', wu: 'Разминка', err: 'Разбор ошибок', th: 'Грамматика дня', qz: 'Тест дня', ph: 'Фразы', tr: 'Перевод', let: 'Письмо Mr. X (чтение)', wr: 'Письмо (ответ)', sp: 'Говорение', th2: 'Думать на английском', rep: 'Отчёт' };
 function timeReport(d, s) {
   const T = s.ts || {}, keys = Object.keys(T).filter(k => T[k] >= 30).sort((a, b) => T[b] - T[a]);
   if (!keys.length) return 'Время по разделам: нет данных';
@@ -197,7 +226,9 @@ async function dayPage(id, to) {
   sec('rev', 'Повторение фраз', 'вспомнить', `${G('srs')}<p>${due ? `Сегодня к повтору <b>${due}</b>. Сделай их первыми, пока свежая голова.` : 'На сегодня всё повторено.'}</p><div class="btns sm"><a class="btn ${due ? '' : 'alt'}" href="#/review">Открыть повторение</a></div>`);
   if ((d.warmup && d.warmup.length) || d._rep) sec('wu', 'Разминка: старые темы', 'вспомнить', `${d.warmup && d.warmup.length ? `<p class="mute">Темы прошлых дней на новых предложениях. Если ошибся, сначала открой тему и повтори её, потом иди дальше.</p>${trHtml(d.warmup, 'wu', s, d.checklist !== false)}` : ''}${d._rep ? `<h3 class="rph">Твои ошибки 3+ дня назад</h3><p class="mute">Эти предложения ты тогда перевёл неверно. Исправишь с первой попытки, и они больше не вернутся. Ошибёшься, вернутся снова через несколько дней.</p>${d._rep.map((e, i) => `<p class="mute rpbad">${i + 1}. ${esc(e.from)}: тогда <s>${esc(e.bad)}</s></p>`).join('')}${trHtml(d._rep, 'rp', s, d.checklist !== false)}` : ''}`);
   if (d.review) sec('err', 'Разбор твоих ошибок', 'понять', d.review);
-  if (d.theory) sec('th', 'Грамматика дня', 'понять', G('grammar') + d.theory + ((d.related || []).length ? `<h2>Закрепи тестами</h2><p class="mute">В тестах другие предложения, чем в теории: они проверяют, что ты понял правило, а не запомнил пример. Зачёт: ${PASS}%.</p><div class="list">${d.related.map((r, i) => refRow(r, i + 1)).join('')}</div>` : ''));
+  const oldTests = (d.related || []).length ? `<div class="list">${d.related.map((r, i) => refRow(r, i + 1)).join('')}</div>` : '';
+  if (d.theory) sec('th', 'Грамматика дня', 'понять', G('grammar') + d.theory + (!oldTests ? '' : d.quiz ? `<details><summary>Тесты по теме из раздела «Грамматика» (не обязательно)</summary>${oldTests}</details>` : `<h2>Закрепи тестами</h2><p class="mute">В тестах другие предложения, чем в теории: они проверяют, что ты понял правило, а не запомнил пример. Зачёт: ${PASS}%.</p>${oldTests}`));
+  if (d.quiz && d.quiz.length) sec('qz', 'Тест дня', 'проверить', `<p class="mute">Вопросы новые и собраны по твоим ошибкам. В каждом много вариантов, порядок меняется. Засчитывается первый клик: сначала найди главный глагол и подумай, потом жми.</p>${d.quiz.map((q, i) => `<div class="qz" data-i="${i}"><p class="trq"><span class="mute">${i + 1}.</span> ${qzText(q)}</p>${q.hint ? `<p class="mute">${q.hint}</p>` : ''}<div class="opts ${qzLong(q) ? 'long' : ''}"></div><div class="trfb"></div></div>`).join('')}`);
   if (d.phrases) sec('ph', 'Фразы дня', 'выучить', `<p class="mute">Послушай каждую, повтори вслух 3 раза с той же интонацией. Специально не зубри: с завтрашнего дня они будут приходить в повторение.</p><table class="ex ph">` +
     d.phrases.map(p => `<tr><td><b>${esc(p.en)}</b>${p.note ? `<small class="mute">${p.note}</small>` : ''}</td><td>${esc(p.ru)}</td><td class="say">${sayBtns(p.en)}</td></tr>`).join('') + '</table>');
   if (d.translate) sec('tr', 'Переведи сам', 'применить', `<p class="mute">Предложения новые, их не было ни в теории, ни во фразах. Пиши по-английски без подсказок. Enter = проверить. Если написал по-другому, но уверен, что верно, отметь это, а я проверю в отчёте.</p>${trHtml(d.translate, 'tr', s, d.checklist !== false)}`);
@@ -262,6 +293,7 @@ async function dayPage(id, to) {
     if (d._eod && cnt(d._eod, s.eo) < 1) r.push('ошибка дня');
     if (d._rep && cnt(d._rep, s.rp) < d._rep.length) r.push(`повтор своих ошибок: ${cnt(d._rep, s.rp)} из ${d._rep.length}`);
     if (d.warmup && d.warmup.length && cnt(d.warmup, s.wu) < d.warmup.length) r.push(`разминка: ${cnt(d.warmup, s.wu)} из ${d.warmup.length}`);
+    if (d.quiz && d.quiz.length && Object.keys(s.qz || {}).length < d.quiz.length) r.push(`тест дня: ${Object.keys(s.qz || {}).length} из ${d.quiz.length}`);
     if (d.translate && d.translate.length && cnt(d.translate, s.tr) < d.translate.length) r.push(`перевод: ${cnt(d.translate, s.tr)} из ${d.translate.length}`);
     if (d.write && !(s.write || '').trim()) r.push('письмо Mr. X');
     if (d.speak && !(s.speak || '').trim()) r.push('говорение (диктовка)');
@@ -284,6 +316,7 @@ async function dayPage(id, to) {
   document.querySelectorAll('[data-f]').forEach(el => el.oninput = () => { const v = s.vid || (s.vid = {}); v[el.dataset.f.slice(4)] = el.value; save(); paintMiss(); });
   paintMiss();
   wireTr(d, s, () => { autoMark(); paintMiss(); });
+  if (d.quiz && d.quiz.length) wireQuiz(d, s, () => { if (!marks.qz && d.quiz.every((_, i) => s.qz[i])) { document.getElementById('s-qz').classList.add('open'); setMark('qz', true); } paintMiss(); });
   if (to) go(to);
   trackTime(id, s);
   document.getElementById('done').onclick = e => { s.done = !s.done; save(); e.target.textContent = s.done ? '✓ Модуль сделан' : 'Отметить модуль сделанным'; };
@@ -303,7 +336,7 @@ async function dayPage(id, to) {
       (d._eod ? `\n--- Ошибка дня (из ${d._eod[0].from}) ---\nТогда: ${d._eod[0].bad}\n${trReport(d._eod, s.eo)}\n` : '') +
       (d.warmup && d.warmup.length ? `\n--- Разминка ---\n${trReport(d.warmup, s.wu)}\n` : '') +
       (d._rep ? `\n--- Повтор своих ошибок (3+ дня) ---\n${d._rep.map((e, i) => `${i + 1}) ${e.from}, тогда: ${e.bad}`).join('\n')}\n${trReport(d._rep, s.rp)}\n` : '') +
-      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${wordsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
+      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + (d.quiz && d.quiz.length ? `\n--- Тест дня ---\n${qzReport(d.quiz, s.qz)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${wordsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
     copyText(txt, document.getElementById('copied'));
   };
 }
