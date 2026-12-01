@@ -91,5 +91,13 @@ offlineSetup();
   onCloud(s => { paint(s); if (location.hash === '#/settings' && !document.activeElement.matches('input,textarea')) settings(); });
   cloudStart(() => { if (!document.activeElement.matches('input,textarea')) render(true); });
   addEventListener('hashchange', render);
+  /* таймер блока идёт, а ты на другой странице: плашка внизу с временем и кнопкой «стоп» */
+  const pill = document.createElement('div'); pill.className = 'tpill'; pill.hidden = true; document.body.append(pill);
+  const paintPill = () => { const r = method.runningTimer(), home = !location.hash || location.hash === '#/';
+    if (!r || home) { pill.hidden = true; return; }
+    if (pill.hidden || pill.dataset.k !== r.k + r.i) { pill.innerHTML = `<a href="#/">⏱ <span class="tpn"></span> <b class="tpv"></b></a><button type="button" title="Остановить и записать минуты">■ стоп</button>`; pill.dataset.k = r.k + r.i;
+      pill.querySelector('button').onclick = () => { const add = method.stopTimer(r.k); pill.hidden = true; pill.dataset.k = ''; const n = document.createElement('div'); n.className = 'tpill'; n.textContent = add ? `Записано: +${add} мин в «${r.name}»` : 'Таймер остановлен'; document.body.append(n); setTimeout(() => n.remove(), 2500); }; }
+    pill.querySelector('.tpn').textContent = r.name; pill.querySelector('.tpv').textContent = r.label; pill.hidden = false; };
+  setInterval(paintPill, 1000); addEventListener('hashchange', paintPill);
   render();
 })();

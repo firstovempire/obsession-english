@@ -49,7 +49,8 @@ export function planWidget() {
   const strip = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const r = ratio(d), wk = WEEK[d.getDay()], cur = iso(d) === tk, past = iso(d) < tk && iso(d) >= startDate(), f = factMin(iso(d)), on = iso(d) === k;
     return `<button type="button" class="wd ${cur ? 'cur' : ''} ${on ? 'sel' : ''} ${r === 1 ? 'full' : r > 0 ? 'part' : past ? 'miss' : ''}" data-wd="${iso(d)}" aria-pressed="${on}" title="${esc(dayName(iso(d)))}: показать план"><b>${WD[d.getDay()]}${f ? ` <em>${f}′</em>` : ''}</b><small>${esc(wk.theme)}</small><i style="width:${r * 100}%"></i></button>`; }).join('');
   const val = key => mins[key] != null && mins[key] !== '' ? num(mins[key]) : '';
-  const inp = (key, ph) => `<span class="pmw"><input class="pmin" type="number" inputmode="numeric" min="0" max="900" data-pm="${key}" value="${val(key)}" placeholder="${ph}" aria-label="Сколько минут ушло" ${lock ? 'disabled' : ''}><small>мин</small></span>`;
+  const run = st.run, tm = key => lock ? '' : `<button type="button" class="tmr ${run && String(run.i) === String(key) ? 'on' : ''}" data-tm="${key}" title="${run && String(run.i) === String(key) ? 'Остановить и записать минуты' : 'Запустить таймер блока'}" aria-label="Таймер блока">${run && String(run.i) === String(key) ? '■ <span class="tmv"></span>' : '▶'}</button>`;
+  const inp = (key, ph) => tm(key) + `<span class="pmw"><input class="pmin" type="number" inputmode="numeric" min="0" max="900" data-pm="${key}" value="${val(key)}" placeholder="${ph}" aria-label="Сколько минут ушло" ${lock ? 'disabled' : ''}><small>мин</small></span>`;
   return `<div class="plan-w ${closed ? 'closed' : ''}">
     ${isToday ? '' : `<div class="pw-other"><span>${future ? 'Это план на будущий день: смотреть можно, отмечать нельзя.' : ahead ? 'По календарю этот день ещё впереди, но модуль на него уже есть: отмечай блоки и минуты здесь.' : 'Ты смотришь прошедший день. Можно дописать минуты задним числом и закрыть его.'}</span><button class="lnk" id="ptoday">← к сегодня</button></div>`}
     <div class="pw-head"><div><b>${isToday ? '' : esc(dayName(k)) + ', '}${esc(w.name)} · ${esc(st.min ? 'Минимум (тяжёлый день)' : w.theme)}</b><small class="mute">${st.min ? 'Пропуск хуже короткого дня. Сделай хотя бы это.' : esc(w.note)}</small></div><span class="badge ${fact >= tot ? 'ok' : ''}" id="pwsum">${fact} / ${tot} мин</span></div>
@@ -63,6 +64,25 @@ export function planWidget() {
     <div class="wnav"><button type="button" class="lnk" data-wk="-7">← пред. неделя</button><span class="mute">${mon.getDate()}.${String(mon.getMonth() + 1).padStart(2, '0')} – ${new Date(mon.getTime() + 6 * 864e5).getDate()}.${String(new Date(mon.getTime() + 6 * 864e5).getMonth() + 1).padStart(2, '0')}</span><button type="button" class="lnk" data-wk="7">след. неделя →</button></div>
     <div class="wstrip">${strip}</div></div>`;
 }
+/* ---------- таймер блока ----------
+   Один таймер на день: S.plan[день].run = {i: блок, t: время старта}. Идёт по часам, поэтому переживает перезагрузку и уход на другие страницы.
+   Стоп: минуты прибавляются к полю блока (от 30 секунд = 1 минута). Шёл дольше 3 часов: спросить, не забыт ли. */
+const fmtT = ms => { const m = Math.floor(ms / 60000), sec = Math.floor(ms / 1000) % 60; return m >= 60 ? `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}:${String(sec).padStart(2, '0')}` : `${m}:${String(sec).padStart(2, '0')}`; };
+export function stopTimer(k) {
+  const st = S.plan[k]; if (!st || !st.run) return 0;
+  const ms = Date.now() - st.run.t, i = st.run.i; delete st.run;
+  let add = ms < 30000 ? 0 : Math.max(1, Math.round(ms / 60000));
+  if (add > 180 && !confirm(`Таймер шёл ${fmtT(ms)}. Похоже, его забыли выключить. Записать все ${add} мин? «Отмена» = не записывать.`)) add = 0;
+  if (add) { const m = st.mins || (st.mins = {}); m[i] = num(m[i]) + add; }
+  save(); return add;
+}
+let tick = null;
+function tickTimer(k) {
+  clearInterval(tick); const st = S.plan[k]; if (!st || !st.run) return;
+  const paint = () => { const el = document.querySelector('.tmr.on .tmv'); if (!el) { clearInterval(tick); return; } el.textContent = fmtT(Date.now() - st.run.t); };
+  paint(); tick = setInterval(paint, 1000);
+}
+export const runningTimer = () => { for (const k in S.plan) { const st = S.plan[k], r = st && st.run; if (r) { const bl = blocksFor(new Date(k + 'T12:00'), st)[r.i]; return { k, ...r, name: r.i === 'x' ? 'Сверх плана' : bl ? bl.t : 'блок', label: fmtT(Date.now() - r.t) }; } } return null; };
 export function wirePlan() {
   document.querySelectorAll('[data-wd]').forEach(b => b.onclick = () => { sel = b.dataset.wd; rerender(); });
   document.querySelectorAll('[data-wk]').forEach(b => b.onclick = () => { const d = selDate(); d.setDate(d.getDate() + +b.dataset.wk); sel = iso(d); rerender(); });
@@ -73,8 +93,12 @@ export function wirePlan() {
     c.oninput = () => { const st = pstate(k); (st.mins || (st.mins = {}))[c.dataset.pm] = c.value === '' ? '' : num(c.value); save(); if (sum) sum.textContent = sum.textContent.replace(/^\d+/, factMin(k)); };
     c.onchange = () => { const st = pstate(k), i = c.dataset.pm; if (i !== 'x' && num(c.value) > 0 && !st.done[i]) { st.done[i] = true; save(); } rerender(); };
   });
+  document.querySelectorAll('[data-tm]').forEach(b => b.onclick = () => { const st = pstate(k), i = b.dataset.tm;
+    if (st.run && String(st.run.i) === i) stopTimer(k); else { if (st.run) stopTimer(k); st.run = { i, t: Date.now() }; save(); }
+    rerender(); });
+  tickTimer(k);
   const cl = document.getElementById('pclose');
-  if (cl) cl.onclick = () => { const st = pstate(k); if (!factMin(k) && !confirm('Минуты не записаны. Всё равно закрыть день с нулём?')) return; st.closed = Date.now(); save(); rerender(); };
+  if (cl) cl.onclick = () => { const st = pstate(k); if (st.run) stopTimer(k); if (!factMin(k) && !confirm('Минуты не записаны. Всё равно закрыть день с нулём?')) return; st.closed = Date.now(); save(); rerender(); };
   const ro = document.getElementById('preopen'); if (ro) ro.onclick = () => { delete pstate(k).closed; save(); rerender(); };
   const m = document.getElementById('pmin'); if (m) m.onclick = () => { const st = pstate(k); if (factMin(k) - num((st.mins || {}).x) > 0 && !confirm('Минуты по блокам сбросятся (кроме «сверх плана»). Переключить?')) return; st.min = !st.min; st.done = {}; st.mins = st.mins && st.mins.x ? { x: st.mins.x } : {}; save(); rerender(); };
 }
