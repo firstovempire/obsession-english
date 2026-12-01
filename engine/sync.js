@@ -27,7 +27,7 @@ const set = s => { status = s; listeners.forEach(f => { try { f(s); } catch (e) 
 
 /* ---------- части состояния ---------- */
 function parts() {
-  const p = { tests: S.tests, srs: S.srs, srslog: S.srsLog || {}, plan: S.plan, retro: S.retro, books: S.books || {}, meta: { backupAt: S.backupAt || 0, created: S.created || 0 } };
+  const p = { tests: S.tests, srs: S.srs, srslog: S.srsLog || {}, words: S.words || {}, vtest: S.vtest || {}, whist: S.whist || {}, plan: S.plan, retro: S.retro, books: S.books || {}, meta: { backupAt: S.backupAt || 0, created: S.created || 0 } };
   for (const id in S.days) { const y = 'days-' + id.slice(0, 4); (p[y] || (p[y] = {}))[id] = S.days[id]; }
   return p;
 }

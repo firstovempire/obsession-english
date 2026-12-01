@@ -5,6 +5,7 @@ import { modScore, mastery, topicEntry, PASS, testRuns } from './grammar.js';
 import { planReport, factMin, readingNow } from './method.js';
 import { RETRO_Q } from '../content/method/guides.js';
 import { dynamicsHtml } from './dynamics.js';
+import { vocab, lastTest, wordsSince, snapshot } from './words.js';
 
 const TYPE = { regular: '', review: 'обзор недели', snapshot: 'срез месяца' };
 export const dayState = id => S.days[id];
@@ -119,6 +120,11 @@ function timeReport(d, s) {
   const name = k => /^tk\d+$/.test(k) ? '[' + ((d.tasks || [])[+k.slice(2)] || {}).block + ']' : SEC_T[k] || k;
   const tot = Object.values(T).reduce((a, x) => a + x, 0);
   return `--- Время на странице модуля (активное, авто) ---\nВсего: ${Math.round(tot / 60)} мин\n` + keys.map(k => `  ${name(k)}: ${Math.round(T[k] / 60)} мин`).join('\n');
+}
+/* слова: сколько знаю по повторению, тест словаря, что добавил сам с прошлого отчёта */
+function wordsReport(from) {
+  snapshot(); const v = vocab(), H = S.whist || {}, wk = Object.keys(H).filter(k => k <= iso(new Date(Date.now() - 7 * 864e5))).sort().pop(), lt = lastTest(), add = wordsSince(from), g = wk ? v.known.size - H[wk] : null;
+  return `--- Слова ---\nЗнаю из повторения: ${v.known.size}${g != null ? ` (за 7 дней ${g >= 0 ? '+' : ''}${g})` : ''}, учу: ${v.learning.size}\nТест словаря: ${lt ? `≈ ${lt.est} (${lt.date}, выдуманных отметил ${lt.fa}%)` : 'не проходил'}\nДобавил сам: ${add.length ? add.length + '\n' + add.map(x => '  ' + x).join('\n') : '0'}`;
 }
 /* начало периода для статистики повторения: последняя отправка отчёта за прошлые дни, иначе сутки назад */
 function prevCopy(id, s) {
@@ -247,7 +253,7 @@ async function dayPage(id, to) {
     const R = (S.retro || {})[weekKey(d.date)] || {}, retro = d.type === 'review' || d.retro ? `\n\n--- Самоанализ недели ---\n${RETRO_Q.map((q, i) => `${i + 1}. ${q}\n   ${(R[i] || '').trim() || '—'}`).join('\n')}` : '';
     const txt = `=== Модуль дня ${d.date} · ${d.title} ===\nМинут всего: ${minutes() || (ownMin() === 0 ? 0 : '?')}${ownMin() == null && factMin(d.date) ? ' (из плана)' : ''}\n` +
       (d.warmup && d.warmup.length ? `\n--- Разминка ---\n${trReport(d.warmup, s.wu)}\n` : '') +
-      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
+      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${wordsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
     copyText(txt, document.getElementById('copied'));
   };
 }

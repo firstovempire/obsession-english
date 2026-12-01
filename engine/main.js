@@ -6,6 +6,7 @@ import * as days from './days.js';
 import * as method from './method.js';
 import * as progress from './progress.js';
 import * as search from './search.js';
+import * as words from './words.js';
 import { cloudStart, cloudLogin, cloudLogout, cloudSyncNow, cloudAfterImport, cloudUser, cloudStatus, cloudLastSync, cloudEnabled, onCloud } from './sync.js';
 
 const BACKUP_DAYS = 7;
@@ -20,6 +21,7 @@ function todayPage() {
   <div class="list">
   ${last ? `<a class="row" href="#/day/${last.id}"><span class="num">☀</span><span><b>${dayName(last.date)} · ${esc(last.title)}</b><small>${esc(last.focus)}</small></span>${days.badge(last.id)}</a>` : ''}
   <a class="row" href="#/review"><span class="num">↻</span><span><b>Повторение фраз</b><small>Каждый день первым делом</small></span><span class="badge ${due ? '' : 'ok'}">${due ? 'к повтору: ' + due : 'всё повторено'}</span></a>
+  <a class="row" href="#/words"><span class="num">Aa</span><span><b>Мои слова</b><small>Счётчик словаря, свои слова, тест раз в месяц</small></span><span class="badge">${(() => { const lt = words.lastTest(); return lt ? '≈ ' + lt.est + ' слов' : 'тест не пройден'; })()}</span></a>
   <a class="row" href="#/progress"><span class="num">↗</span><span><b>Мой прогресс</b><small>Ошибки, точность перевода, фразы, срезы</small></span><span class="badge ${errs ? '' : 'ok'}">активных ошибок: ${errs}</span></a>
   </div>`, '');
   method.wirePlan();
@@ -75,7 +77,7 @@ offlineSetup();
     document.getElementById('app').innerHTML = `<h1>Сайт не загрузился</h1><p>Не удалось прочитать <code>content/catalog.json</code>. Если открываешь файл с диска, открой сайт по ссылке GitHub Pages: модули работают только через сервер.</p>`; return;
   }
   srs.enrollDecks();
-  [grammar, srs, days, method, progress, search].forEach(m => m.register());
+  [grammar, srs, days, method, progress, search, words].forEach(m => m.register());
   route(/^$/, todayPage);
   route(/^settings$/, settings);
   // старые ссылки вида #/to-be/need/test → #/g/to-be/need/test

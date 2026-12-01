@@ -265,3 +265,12 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 /* повторение: 4 оценки */
 .btns.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.btns.g4 .btn{padding-left:6px;padding-right:6px}
 @media(max-width:560px){.btns.g4{grid-template-columns:repeat(2,1fr)}}
+/* мои слова */
+.kpi .pbar{margin-top:6px}
+.wadd{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px}
+@media(max-width:720px){.wadd{grid-template-columns:1fr}}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:14px 0}
+.vw{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px}
+.vw:has(input:checked){border-color:var(--ok);color:var(--ok)}.vw input{margin:0;accent-color:var(--ok)}
+.wlist{line-height:1.9;font-size:14px;color:var(--mute)}.wlist .k{color:var(--ok);font-weight:600}
+.rule.warn{border-color:var(--bad)}
