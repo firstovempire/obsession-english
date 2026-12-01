@@ -6,12 +6,12 @@ import { cardMap, active, LEARNED, srsStats, hardCards } from './srs.js';
 import { mastery, modScore, PASS, topicEntry } from './grammar.js';
 import { isDone } from './days.js';
 import { timeChart, factMin } from './method.js';
-import { errState as errAt, reportRows, tiles, trend, pct, TARGET_TR, PLAN_MIN, liveErrors, errorCards, dotsLegend } from './dynamics.js';
+import { errState as errAt, reportRows, stats, headline, trend, pct, TARGET_TR, PLAN_MIN, liveErrors, errorList, dotsLegend } from './dynamics.js';
 
 const errState = e => errAt(e) || ['активна', 'bad', 0];
 export const activeErrors = () => ERRORS.filter(e => errState(e)[2] === 0).length;
 
-const fig = (cap, note, svg) => `<figure class="cfig"><figcaption>${cap}${note ? `<small class="mute"> · ${note}</small>` : ''}</figcaption>${svg}</figure>`;
+const fig = (cap, note, svg) => `<figure class="cfig"><figcaption>${cap}${note ? ` <small class="mute">${note}</small>` : ''}</figcaption>${svg}</figure>`;
 
 function progress() {
   const rows = reportRows('9999', factMin), cur = rows[rows.length - 1];
@@ -21,33 +21,29 @@ function progress() {
   const live = cur ? liveErrors(cur.date) : [], dates = rows.slice(-10).map(r => r.date), byS = k => live.filter(x => x.st[2] === k);
   const train = tid => topicEntry(tid);
 
-  /* вывод одной строкой: что сейчас главное */
-  const trs = rows.map(r => pct(r.tr)).filter(v => v != null), trAvg = trs.length ? Math.round(trs.reduce((a, b) => a + b, 0) / trs.length) : null;
-  const wk = rows.slice(-7), full = wk.filter(r => r.min != null && r.min >= PLAN_MIN).length;
-  const verdict = cur ? `<div class="verdict"><b>Главное сейчас:</b> перевод с первой попытки в среднем <b>${trAvg ?? '—'}%</b> при цели ${TARGET_TR}%. Тесты ${cur.tests ?? '—'}%: правила ты знаешь, а в своих предложениях ошибаешься. Последние ${wk.length} отчётов: полный план (${PLAN_MIN}+ мин) в <b>${full}</b>.</div>` : '';
 
   const notes = (NOTES || []).slice().sort((a, b) => a.date < b.date ? 1 : -1), note = notes[0];
   const words = note ? `<section class="words"><h2>Отчёт словами <small class="mute">· ${dayName(note.date)} · ${esc(note.title)}</small></h2>${note.html}
     ${notes.length > 1 ? `<details><summary>Прошлые отчёты (${notes.length - 1})</summary>${notes.slice(1).map(n => `<h3>${dayName(n.date)} · ${esc(n.title)}</h3>${n.html}`).join('')}</details>` : ''}</section>` : '';
-  const col = (k, t, empty) => { const l = byS(k); return `<div class="ecol"><h3><span class="pill ${['bad', 'mid', 'ok'][k]}">${t}</span> <span class="mute">${l.length}</span></h3>${l.length ? errorCards(l, dates, train) : `<p class="mute">${empty}</p>`}</div>`; };
+  const col = (k, t, empty) => { const l = byS(k); return `<div class="ecol"><h3>${t} <span class="mute">${l.length}</span></h3>${l.length ? errorList(l, dates, train) : `<p class="mute">${empty}</p>`}</div>`; };
 
   show(`<h1>Мой прогресс</h1>
   ${words}
-  <h2>Цифры</h2>
-  ${rows.length ? verdict + tiles(rows) : '<p class="mute">Цифры появятся после первого отчёта.</p>'}
+  <h2>Последний отчёт</h2>
+  ${rows.length ? headline(rows) + stats(rows, true) : '<p class="mute">Цифры появятся после первого отчёта.</p>'}
 
   ${rows.length ? `<h2>Динамика по отчётам</h2>
   <div class="charts2">
-    ${fig('Перевод с первой попытки, %', 'выше = лучше', trend(rows, { v: r => pct(r.tr), unit: '%', max: 100, ref: TARGET_TR, refLabel: 'цель ' + TARGET_TR + '%', title: 'Перевод с первой попытки', extra: r => r.tr[0] + ' из ' + r.tr[1] }))}
-    ${fig('Минут за день', 'выше = лучше', trend(rows, { kind: 'bar', v: r => r.min, step: 30, ref: PLAN_MIN, refLabel: 'план ' + PLAN_MIN, title: 'Минут за день' }))}
-    ${fig('Слов в письме Mr. X', 'длиннее = лучше', trend(rows, { kind: 'bar', v: r => r.letter, step: 50, title: 'Слов в письме' }))}
-    ${fig('Видео: не узнал на слух', 'ниже = лучше', trend(rows, { v: r => r.ear, step: 10, title: 'Промахи на слух', extra: r => r.word != null ? 'не знал слов: ' + r.word : '' }))}
+    ${fig('Перевод с первой попытки, %', 'выше = лучше', trend(rows, { w: 360, v: r => pct(r.tr), unit: '%', max: 100, ref: TARGET_TR, refLabel: 'цель ' + TARGET_TR + '%', title: 'Перевод с первой попытки', extra: r => r.tr[0] + ' из ' + r.tr[1] }))}
+    ${fig('Минут за день', 'выше = лучше', trend(rows, { w: 360, kind: 'bar', v: r => r.min, step: 30, ref: PLAN_MIN, refLabel: 'план ' + PLAN_MIN, title: 'Минут за день' }))}
+    ${fig('Слов в письме Mr. X', 'длиннее = лучше', trend(rows, { w: 360, kind: 'bar', v: r => r.letter, step: 50, title: 'Слов в письме' }))}
+    ${fig('Видео: не узнал на слух', 'ниже = лучше', trend(rows, { w: 360, v: r => r.ear, step: 10, title: 'Промахи на слух', extra: r => r.word != null ? 'не знал слов: ' + r.word : '' }))}
   </div>` : ''}
 
   <h2>Ошибки</h2>
   <p class="mute">Веду я после каждого отчёта. Уходит = после последней ошибки был хотя бы один чистый отчёт. Побеждена = три чистых подряд.</p>
   <div class="ecols">${col(0, 'активны', 'Активных нет. Так держать.')}${col(1, 'уходят', 'Пока ни одна.')}</div>
-  ${byS(2).length ? `<details><summary>Побеждённые (${byS(2).length})</summary><div class="ecards">${errorCards(byS(2), dates, train)}</div></details>` : ''}
+  ${byS(2).length ? `<details class="won"><summary>Побеждённые (${byS(2).length})</summary>${errorList(byS(2), dates, train)}</details>` : ''}
   ${dotsLegend}
 
   <h2>Грамматика и фразы</h2>
