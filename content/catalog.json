@@ -1,5 +1,5 @@
 {
- "built": "2026-12-01T16:24:48.178Z",
+ "built": "2026-12-02T00:39:04.282Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -543,6 +543,22 @@
    "file": "content/days/2026/12/01.js",
    "nTr": 8,
    "nPh": 8,
+   "hasLetter": true,
+   "hasTasks": true
+  },
+  {
+   "id": "2026-12-02",
+   "date": "2026-12-02",
+   "type": "regular",
+   "title": "Один глагол, свой предлог",
+   "focus": "is + глагол не бывает · тире = is, без it · listen to, wait for · What do you think? · Can you…? · this is / these are",
+   "related": [
+    "demonstratives/agreement",
+    "to-be/or-verb"
+   ],
+   "file": "content/days/2026/12/02.js",
+   "nTr": 8,
+   "nPh": 6,
    "hasLetter": true,
    "hasTasks": true
   }
@@ -1177,6 +1193,48 @@
    "note": "enjoy + -ing, всегда",
    "src": "1 декабря · Walks, likes reading, is walking",
    "day": "2026-12-01"
+  },
+  {
+   "en": "I'm up to my ears in work.",
+   "ru": "Я по уши в работе.",
+   "note": "up to my ears = по уши, с to be: I'm",
+   "src": "2 декабря · Один глагол, свой предлог",
+   "day": "2026-12-02"
+  },
+  {
+   "en": "What's your opinion?",
+   "ru": "Каково твоё мнение?",
+   "note": "what's = what is; с opinion нужен is, а с think нужен do",
+   "src": "2 декабря · Один глагол, свой предлог",
+   "day": "2026-12-02"
+  },
+  {
+   "en": "Could you tell me more about it?",
+   "ru": "Можешь рассказать об этом подробнее?",
+   "note": "could you вежливая просьба; may you не бывает",
+   "src": "2 декабря · Один глагол, свой предлог",
+   "day": "2026-12-02"
+  },
+  {
+   "en": "I usually listen to music when I work.",
+   "ru": "Обычно я слушаю музыку, когда работаю.",
+   "note": "listen to; music без a",
+   "src": "2 декабря · Один глагол, свой предлог",
+   "day": "2026-12-02"
+  },
+  {
+   "en": "Take your time.",
+   "ru": "Не торопись.",
+   "note": "не «отнимает время»",
+   "src": "2 декабря · Один глагол, свой предлог",
+   "day": "2026-12-02"
+  },
+  {
+   "en": "I don't know what she looks like.",
+   "ru": "Я не знаю, как она выглядит.",
+   "note": "на слух: «ай доно вотч-ши лукс лайк»",
+   "src": "2 декабря · Один глагол, свой предлог",
+   "day": "2026-12-02"
   }
  ]
 }
