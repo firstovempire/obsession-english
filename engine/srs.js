@@ -60,9 +60,58 @@ export function srsReport(from) {
 Трудные за всё время (не вспомнил + частично ≥ 3): ${hard.slice(0, 10).map(x => `${x.k} (${x.r.l || 0}+${x.r.p || 0})`).join(' | ')}` : '');
 }
 
+/* ---------- таблица перед повторением ----------
+   Ученик просил (01.12): сначала спокойно увидеть, какие фразы и конструкции будут, особенно те, что мы ещё не проходили,
+   и только потом повторять. Конструкцию определяем по словам фразы; taught = тема уже была в модулях. */
+const CONSTR = [
+  { re: /\b(won't|will|'ll)\b/, name: 'Будущее: will / won\'t', ex: 'will + голый глагол = «сделаю, будет». won\'t = will not = «не будет».', taught: false },
+  { re: /\b(gonna|going to)\b/, name: 'gonna = going to', ex: '«Собираюсь (что-то сделать)». Gonna это разговорное сокращение going to: I\'m gonna work = я собираюсь работать.', taught: false },
+  { re: /\b(didn't|did)\b/, name: 'Прошедшее: did / didn\'t', ex: 'did not + голый глагол = «не сделал». Вопрос: Did you…? = «Ты сделал…?»', taught: false },
+  { re: /\b(was|were|wasn't|weren't)\b/, name: 'Прошедшее to be: was / were', ex: 'was = был (I, he, she, it), were = были (you, we, they).', taught: false },
+  { re: /\b('ve|have|has|'s) got to\b|\bgotta\b/, name: 'have got to = надо', ex: 'Разговорное «обязан, надо»: You\'ve got to see it = ты обязан это увидеть. Это не прошедшее время.', taught: false },
+  { re: /\b(?!(?:tired|called|closed|interested|bored|used|excited|scared|married|named|need|indeed|speed|bed|red|feed|seed|shed)\b)[a-z]+ed\b/, name: 'Прошедшее время: -ed', ex: 'Обычный глагол + -ed = прошедшее: slip → slipped, work → worked. Тема впереди, пока учи фразу целиком.', taught: false },
+  { re: /\b(found|went|came|said|told|knew|saw|made|thought|left|felt)\b|(?<!('ve|have|has|'s) )\bgot\b(?! to)/, name: 'Прошедшее время (неправильный глагол)', ex: 'Особая форма прошедшего: find → found, go → went. Пока учи фразу целиком.', taught: false },
+  { re: /\b(have to|has to|had to)\b/, name: 'have to = надо', ex: '«Должен, приходится»: I have to work = мне надо работать. После to голый глагол.', taught: false },
+  { re: /\b(can|can't|cannot|could|couldn't)\b/, name: 'can / can\'t + глагол', ex: '«Мочь». После can глагол голый: без to и без -s (he can swim). Тема впереди, разбор был 2 декабря.', taught: false },
+  { re: /\b(put up with|find out|found out|look like|looks like|give up|figure out|pick up|come on|be into|are you into|i'm into|take your time)\b/, name: 'Фразовое выражение', ex: 'Глагол + маленькое слово дают новый смысл, который не выводится из слов по отдельности. Учи целиком, как одно слово.', taught: false },
+  { re: /\bthere (is|are|'s)\b|\bthere's\b/, name: 'there is / there are', ex: '«Есть, находится»: There is a cat on the sofa = на диване (есть) кот. Тема впереди.', taught: false },
+  { re: /\b(is|are|am|'s|'re|'m) called\b|\bcalled\b/, name: 'is called = называется', ex: 'What\'s that called? = Как это называется? Called не глагол-действие, а «названный».', taught: false },
+  { re: /\b(am|is|are|'m|'s|'re)( not)? \w+ing\b/, name: 'am / is / are + -ing', ex: '«Прямо сейчас» или «в эти дни». Без am / is / are -ing не работает как время.', taught: true },
+  { re: /\b(like|likes|love|loves|enjoy|enjoys|hate|hates|into|keep|keeps|practice|practise|stop|finish|mind)\s+\w+ing\b|^ ?\w+ing\b/, name: '-ing после глагола', ex: 'Reading = «чтение», learning = «изучение». После like / love / enjoy / keep / practice второй глагол с -ing. Это не Continuous.', taught: true },
+  { re: /\b(this|that|these|those)\b/, name: 'this / that / these / those', ex: 'Рядом → this / these, далеко или реакция на слова → that / those. These / those только с are.', taught: true },
+  { re: /\b(do|does|don't|doesn't)\b/, name: 'do / does: вопрос и отрицание', ex: 'Для глагола-действия: Do you…? He doesn\'t… После does / doesn\'t глагол без -s.', taught: true },
+  { re: /\b(am|is|are|isn't|aren't|'m|'s|'re)\b/, name: 'to be: am / is / are', ex: 'Перед состоянием, местом, профессией: I\'m sure, It\'s over, He\'s an outcast.', taught: true },
+];
+export const constrOf = en => { const s = ' ' + String(en).toLowerCase().replace(/[’]/g, "'") + ' ';
+  const all = CONSTR.filter(c => c.re.test(s)); const nw = all.filter(c => !c.taught);
+  return (nw.length ? nw.slice(0, 2) : all.slice(0, 1)); };
+
+function previewTable(start) {
+  const due = dueList(), m = cardMap();
+  const rows = due.map(c => ({ c, k: constrOf(c.en), isNew: !(S.srs[c.en] || {}).n }));
+  const untaught = r => r.k.some(k => !k.taught);
+  rows.sort((a, b) => untaught(b) - untaught(a) || (b.isNew - a.isNew));
+  const groups = new Map(); rows.forEach(r => r.k.forEach(k => { const g = groups.get(k.name) || { k, n: 0 }; g.n++; groups.set(k.name, g); }));
+  const gl = [...groups.values()].sort((a, b) => a.k.taught - b.k.taught || b.n - a.n);
+  const nUn = rows.filter(untaught).length;
+  return `<h1>Что сегодня в повторении</h1>
+  <p class="mute">${due.length} ${due.length % 10 === 1 && due.length % 100 !== 11 ? 'фраза' : 'фраз'} к повтору. Сначала просмотри таблицу спокойно, без спешки: что значит фраза и из чего она сделана. ${nUn ? `<b>${nUn}</b> из них с грамматикой, которую мы ещё не проходили: они сверху, учи их как готовые куски.` : 'Вся грамматика уже знакома.'}</p>
+  ${gl.length ? `<h2>Конструкции</h2><table class="ex">${gl.map(g => `<tr><td><b>${esc(g.k.name)}</b> <span class="pill ${g.k.taught ? 'ok' : 'mid'}">${g.k.taught ? 'проходили' : 'не проходили'}</span><small class="mute">${esc(g.k.ex)}</small></td><td style="width:1%;white-space:nowrap">${g.n} ${g.n % 10 === 1 && g.n % 100 !== 11 ? 'фраза' : 'фраз'}</td></tr>`).join('')}</table>` : ''}
+  <h2>Фразы</h2>
+  <table class="ex prevt">${rows.map(r => `<tr class="${untaught(r) ? 'un' : ''}"><td><b>${esc(r.c.en)}</b> ${sayBtns(r.c.en)}<small class="mute">${esc(r.c.ru)}</small>${r.isNew ? ' <span class="pill">новая</span>' : ''}</td>
+    <td>${r.k.map(k => `<b class="${k.taught ? '' : 'unk'}">${esc(k.name)}</b>`).join(' · ') || '<span class="mute">просто слова, грамматика знакомая</span>'}${r.c.note ? `<small class="mute">${r.c.note}</small>` : ''}</td></tr>`).join('')}</table>
+  ${start ? `<div class="btns"><button class="btn" id="go">Посмотрел — начать повторение</button></div>` : `<div class="btns"><a class="btn" href="#/review">К повторению</a></div>`}`;
+}
+function preview() {
+  if (!dueList().length) return review();
+  show(previewTable(true), crumbs(['#/', 'Главная'], 'Повторение'));
+  wireCommon(document.getElementById('app'));
+  document.getElementById('go').onclick = () => { S.srsPrev = today(); save(); review(); window.scrollTo(0, 0); };
+}
+
 function review() {
   const queue = dueList().sort(() => Math.random() - .5); let done = 0, again = 0, t0 = 0; const cnt = [0, 0, 0, 0];
-  const cr = crumbs(['#/', 'Главная'], 'Повторение');
+  const cr = crumbs(['#/', 'Главная'], 'Повторение') + ' · <a href="#/review/table">таблица фраз</a>';
   function next() {
     const c = queue.shift();
     if (!c) return show(`<h1>${done ? 'Повторение окончено' : 'Нечего повторять'}</h1><p class="mute">${done ? `Ответов: ${done}. Легко ${cnt[3]} · с трудом ${cnt[2]} · частично ${cnt[1]} · не вспомнил ${cnt[0]}. Повторить ещё раз пришлось: ${again}. Это попадёт в отчёт модуля дня.` : 'Все карточки повторены. Новые появятся завтра.'}</p><div class="btns"><a class="btn" href="#/">На главную</a></div>`, cr);
@@ -98,4 +147,9 @@ function list() {
   document.querySelectorAll('[data-on]').forEach(b => b.onclick = () => { delete S.srs[b.dataset.on].off; S.srs[b.dataset.on].due = today(); save(); list(); });
 }
 
-export function register() { route(/^review$/, review); route(/^review\/all$/, list); }
+export function register() {
+  route(/^review$/, () => (S.srsPrev === today() ? review() : preview())); // таблица один раз в день, перед первым повторением
+  route(/^review\/go$/, review);
+  route(/^review\/table$/, () => { show(previewTable(false), crumbs(['#/', 'Главная'], ['#/review', 'Повторение'], 'таблица фраз')); wireCommon(document.getElementById('app')); });
+  route(/^review\/all$/, list);
+}

@@ -347,3 +347,8 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .rc-xp .rc-last{margin-top:6px;font-weight:600;color:var(--ok)}.rc-xp .rc-last.neg{color:var(--bad)}
 @media(max-width:560px){.rankcard{grid-template-columns:auto minmax(0,1fr);gap:14px}.rc-xp{grid-column:2;justify-items:start;text-align:left;display:flex;gap:8px;align-items:baseline}.rc-xp .rc-last{margin:0}}
 .daynote{border-left:4px solid var(--a)}.daynote p{margin:6px 0}
+/* таблица перед повторением */
+.prevt tr.un td:first-child{box-shadow:inset 3px 0 0 var(--zero)}
+.prevt .unk{color:var(--zero)}
+.prevt td small{display:block;margin-top:2px}
+.prevt .ico{font-size:13px;padding:0 4px}
