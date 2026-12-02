@@ -27,12 +27,12 @@ const set = s => { status = s; listeners.forEach(f => { try { f(s); } catch (e) 
 
 /* ---------- части состояния ---------- */
 function parts() {
-  const p = { tests: S.tests, srs: S.srs, srslog: S.srsLog || {}, words: S.words || {}, vtest: S.vtest || {}, whist: S.whist || {}, plan: S.plan, retro: S.retro, books: S.books || {}, meta: { backupAt: S.backupAt || 0, created: S.created || 0 } };
+  const p = { tests: S.tests, srs: S.srs, srslog: S.srsLog || {}, words: S.words || {}, vtest: S.vtest || {}, whist: S.whist || {}, plan: S.plan, retro: S.retro, books: S.books || {}, meta: { backupAt: S.backupAt || 0, created: S.created || 0, rankSeen: S.rankSeen ?? null } };
   for (const id in S.days) { const y = 'days-' + id.slice(0, 4); (p[y] || (p[y] = {}))[id] = S.days[id]; }
   return p;
 }
 function setPart(name, data) {
-  if (name === 'meta') { S.backupAt = data.backupAt || 0; S.created = data.created || S.created; return; }
+  if (name === 'meta') { S.backupAt = data.backupAt || 0; S.created = data.created || S.created; if (data.rankSeen != null) S.rankSeen = data.rankSeen; return; }
   if (name.startsWith('days-')) { // объекты дней обновляем на месте: открытая страница модуля держит ссылку на них
     const y = name.slice(5);
     for (const id in S.days) if (id.startsWith(y) && !(id in data)) delete S.days[id];
@@ -54,7 +54,7 @@ function receive(name, r) { // r = {data, updated} из облака
   if (!dirty[name] && sent[name] !== undefined && localJson === sent[name]) setPart(name, remote); // локально не трогали
   else {
     const local = parts()[name] || {}, d = DEPTH[name] || 1, remoteWins = (r.updated || 0) >= (dirty[name] || 0);
-    if (name === 'meta') setPart(name, { backupAt: Math.max(local.backupAt || 0, remote.backupAt || 0), created: Math.min(local.created || Infinity, remote.created || Infinity) });
+    if (name === 'meta') setPart(name, { backupAt: Math.max(local.backupAt || 0, remote.backupAt || 0), created: Math.min(local.created || Infinity, remote.created || Infinity), rankSeen: (remoteWins ? remote.rankSeen : local.rankSeen) ?? local.rankSeen ?? remote.rankSeen ?? null });
     else setPart(name, remoteWins ? merge(local, remote, d) : merge(remote, local, d));
   }
   sent[name] = r.data;

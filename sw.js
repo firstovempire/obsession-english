@@ -4,7 +4,7 @@
    Чужие адреса (Firebase и т. п.) не трогаем. */
 const CACHE = 'english-v1', TIMEOUT = 4000;
 const CORE = ['./', 'index.html', 'engine/style.css', 'engine/main.js', 'engine/core.js', 'engine/grammar.js', 'engine/srs.js',
-  'engine/days.js', 'engine/method.js', 'engine/progress.js', 'engine/search.js', 'engine/sync.js', 'engine/dynamics.js', 'engine/words.js',
+  'engine/days.js', 'engine/method.js', 'engine/progress.js', 'engine/search.js', 'engine/sync.js', 'engine/dynamics.js', 'engine/words.js', 'engine/rank.js',
   'engine/firebase-config.js', 'content/method/week.js', 'content/method/guides.js', 'content/method/plan.js', 'content/method/books.js',
   'me/progress.js', 'content/catalog.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png'];
 

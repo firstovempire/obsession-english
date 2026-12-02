@@ -7,6 +7,7 @@ import * as method from './method.js';
 import * as progress from './progress.js';
 import * as search from './search.js';
 import * as words from './words.js';
+import * as rank from './rank.js';
 import { cloudStart, cloudLogin, cloudLogout, cloudSyncNow, cloudAfterImport, cloudUser, cloudStatus, cloudLastSync, cloudEnabled, onCloud } from './sync.js';
 
 const BACKUP_DAYS = 7;
@@ -17,7 +18,7 @@ function todayPage() {
   const every = cloudUser() ? 30 : BACKUP_DAYS; // с облаком файл — запасной вариант, раз в месяц
   const stale = hasData() && Date.now() - (S.backupAt || S.created || Date.now()) > every * DAY; // первые дни не напоминаем
   show(`${stale ? `<div class="trap warn"><b>Сделай бэкап прогресса.</b> ${S.backupAt ? 'Последний был ' + plural(Math.floor((Date.now() - S.backupAt) / DAY), 'день', 'дня', 'дней') + ' назад.' : 'Ты ещё ни разу его не делал.'} ${cloudUser() ? 'Облако сохраняет прогресс, файл — запасная копия.' : 'Прогресс хранится только в этом браузере.'} <a href="#/settings">Скачать прогресс →</a></div>` : ''}
-  <h1>Сегодня</h1>${progress.goalsHtml()}${method.planWidget()}
+  <h1>Сегодня</h1>${rank.rankLine()}${progress.goalsHtml()}${method.planWidget()}
   <div class="list">
   ${last ? `<a class="row" href="#/day/${last.id}"><span class="num">☀</span><span><b>${dayName(last.date)} · ${esc(last.title)}</b><small>${esc(last.focus)}</small></span>${days.badge(last.id)}</a>` : ''}
   <a class="row" href="#/review"><span class="num">↻</span><span><b>Повторение фраз</b><small>Каждый день первым делом</small></span><span class="badge ${due ? '' : 'ok'}">${due ? 'к повтору: ' + due : 'всё повторено'}</span></a>
@@ -77,7 +78,7 @@ offlineSetup();
     document.getElementById('app').innerHTML = `<h1>Сайт не загрузился</h1><p>Не удалось прочитать <code>content/catalog.json</code>. Если открываешь файл с диска, открой сайт по ссылке GitHub Pages: модули работают только через сервер.</p>`; return;
   }
   srs.enrollDecks();
-  [grammar, srs, days, method, progress, search, words].forEach(m => m.register());
+  [grammar, srs, days, method, progress, search, words, rank].forEach(m => m.register());
   route(/^$/, todayPage);
   route(/^settings$/, settings);
   // старые ссылки вида #/to-be/need/test → #/g/to-be/need/test
