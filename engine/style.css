@@ -330,3 +330,20 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .rstars2 i{font-style:normal;color:var(--line);font-size:13px}.rstars2 i.on{color:var(--c)}
 .lep.secret .lrow{border-bottom:3px double var(--line)}
 .xpd summary{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+
+/* карточка звания на главной */
+.rankcard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:18px 0 8px;text-decoration:none;color:var(--ink)}
+.rankcard:hover{border-color:var(--c)}
+.rankcard .medal{box-shadow:0 0 0 3px var(--c),0 0 0 6px var(--card),0 0 0 7px color-mix(in srgb,var(--c) 45%,transparent);margin:6px}
+.rc-mid{display:grid;gap:3px;min-width:0}
+.rc-ep{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.rc-name{font-size:22px;font-weight:700;line-height:1.2}
+.rc-st{color:var(--c);font-size:15px;letter-spacing:.12em;margin-left:10px;vertical-align:2px}
+.rc-bar{display:block;height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:6px 0 2px}.rc-bar i{display:block;height:100%;border-radius:3px;background:var(--c)}
+.rc-sub{font-size:14px;color:var(--mute)}
+.rc-xp{display:grid;justify-items:end;text-align:right;gap:0}
+.rc-xp b{font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
+.rc-xp>span{font-size:13px;color:var(--mute)}
+.rc-xp .rc-last{margin-top:6px;font-weight:600;color:var(--ok)}.rc-xp .rc-last.neg{color:var(--bad)}
+@media(max-width:560px){.rankcard{grid-template-columns:auto minmax(0,1fr);gap:14px}.rc-xp{grid-column:2;justify-items:start;text-align:left;display:flex;gap:8px;align-items:baseline}.rc-xp .rc-last{margin:0}}
+.daynote{border-left:4px solid var(--a)}.daynote p{margin:6px 0}

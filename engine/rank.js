@@ -77,9 +77,11 @@ export function rankLine() {
   const next = k >= 24 ? null : k === 23 ? XP_SECRET : STEPS[k + 1], from = k >= 24 ? XP_SECRET : STEPS[k];
   const p = next ? Math.max(2, Math.min(100, (xp - from) / (next - from) * 100)) : 100;
   setTimeout(ceremony, 0);
-  return `<a class="rankline" href="#/rank">${medal(i, 52)}<span class="rl-t"><b>${esc(i.r.name)}</b>${stars(i.stars)}<small class="mute">${i.ep.lv} · ${esc(i.ep.name)}${held ? ' · ждёт подтверждения уровня' : ''}</small>
-    <span class="rl-bar"><i style="width:${held ? 100 : p.toFixed(0)}%;background:${i.ep.c}"></i></span>
-    <small class="mute">${xp.toLocaleString('ru-RU')}${next && !held ? ' из ' + next.toLocaleString('ru-RU') : ''} опыта${last ? ` · ${signed(sum(last))} за ${dayName(last.date)}` : ''}</small></span></a>`;
+  return `<a class="rankcard" href="#/rank" style="--c:${i.ep.c}">${medal(i, 68)}
+    <span class="rc-mid"><span class="rc-ep">${i.ep.lv} · ${esc(i.ep.name)}</span><span class="rc-name">${esc(i.r.name)}${i.stars ? `<span class="rc-st">${'✦'.repeat(i.stars)}</span>` : ''}</span>
+      <span class="rc-bar"><i style="width:${held ? 100 : p.toFixed(0)}%"></i></span>
+      <span class="rc-sub">${held ? 'дальше нужен срез, подтверждающий уровень' : next ? `до следующей ступени ${(next - xp).toLocaleString('ru-RU')}` : 'вершина'}</span></span>
+    <span class="rc-xp"><b>${xp.toLocaleString('ru-RU')}</b><span>опыта</span>${last ? `<span class="rc-last ${sum(last) < 0 ? 'neg' : ''}">${signed(sum(last))} за ${dayName(last.date)}</span>` : ''}</span></a>`;
 }
 
 /* посвящение и лишение */
