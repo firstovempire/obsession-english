@@ -6,19 +6,41 @@ import PLAN from '../content/method/plan.js';
 import BOOKS, { RULES, WHERE } from '../content/method/books.js';
 import { latest } from './days.js';
 import { CAT } from './core.js';
+import { FIXES } from '../me/progress.js';
+
+/* правки состояния по просьбе ученика (me/progress.js → FIXES): закрыть день задним числом, отметить книгу.
+   Каждая правка применяется один раз: метка fx в дне плана / в книге, синхронизируется вместе с ними. */
+function applyFixes() {
+  let ch = false;
+  (FIXES || []).forEach(f => {
+    if (f.plan) { const st = S.plan[f.plan] || (S.plan[f.plan] = { done: {}, min: false });
+      if (st.fx !== f.id) { st.fx = f.id; if (f.mins) { const m = st.mins || (st.mins = {}); for (const i in f.mins) if (!m[i]) m[i] = f.mins[i]; }
+        if (f.done) f.done.forEach(i => st.done[i] = true); if (f.close && !st.closed) st.closed = Date.now(); ch = true; } }
+    if (f.books) { const B = S.books || (S.books = {});
+      for (const id in f.books) { const b = B[id]; if (!b || (b.fx !== f.id && b.s !== f.books[id])) { B[id] = { s: f.books[id], at: f.date || iso(new Date()), fx: f.id }; ch = true; } } }
+  });
+  if (ch) save();
+}
 
 const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
 const monday = (d = new Date()) => { const x = new Date(d); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
-/* ссылка блока плана для конкретного дня k: модуль этого дня, его экзамен, задания блоков */
-const fixHref = (h, k) => {
-  const d = CAT.days.find(x => x.id === k), mod = d || latest();
-  if (h === '#/day') return mod ? '#/day/' + mod.id : '#/days';
+/* ссылка блока плана для дня k: ведёт ровно туда, где это делается.
+   Тренажёр → сразу тренажёр темы модуля; блок с заданием в модуле (то же название) → это задание;
+   '#/day/let' → раздел модуля (next = первый несделанный); '#/exam' → экзамен темы. */
+const fixHref = (h, k, t) => {
+  const d = CAT.days.find(x => x.id === k), mod = d || latest(), topics = (mod ? mod.related : []).map(r => r.split('/')[0]);
+  if (h === '#/drill') { const id = topics.find(x => CAT.grammar.some(g => g.id === x && g.ready)); return id ? '#/g/' + id + '/drill' : '#/grammar'; }
+  const ti = d && d.tasks ? d.tasks.indexOf(t) : -1;
+  if (ti >= 0) return '#/day/' + d.id + '/tk' + ti;
+  if (h && h.startsWith('#/day')) return mod ? '#/day/' + mod.id + h.slice(5) : '#/days';
   if (h === '#/exam') { const r = d && d.related.find(x => x.endsWith('/exam')); return r ? '#/g/' + r.replace('/exam', '') + '/exam' : '#/grammar'; }
   if (!h) return d && d.hasTasks ? '#/day/' + d.id + '/tk' : '';
   return h;
 };
 const pstate = k => S.plan[k] || (S.plan[k] = { done: {}, min: false });
-const blocksFor = (d, st) => st.min ? MIN_DAY : (WEEK[d.getDay()] || { blocks: [] }).blocks;
+/* день недели по расписанию; модуль дня может заменить план своим (plan: {theme, note, blocks}), например короткий день */
+const weekOf = d => { const w = WEEK[d.getDay()] || { name: "", theme: "", note: "", blocks: [] }, m = CAT.days.find(x => x.id === iso(d)); return m && m.plan ? Object.assign({}, w, m.plan) : w; };
+const blocksFor = (d, st) => st.min ? MIN_DAY : weekOf(d).blocks;
 /* полный план: обычный (не минимальный) день, отмечены все блоки */
 export const fullDay = k => { const st = S.plan[k]; if (!st || st.min) return false; const d = new Date(k + 'T12:00'), b = blocksFor(d, st); return b.length > 0 && b.every((_, i) => st.done[i]); };
 const ratio = d => { const st = S.plan[iso(d)]; if (!st) return 0; const b = blocksFor(d, st); return b.length ? b.filter((_, i) => st.done[i]).length / b.length : 0; };
@@ -43,10 +65,11 @@ const studyDay = () => { const t = new Date(), k = iso(t), y = new Date(t); y.se
   if (!(S.plan[k] || {}).closed) return t; const n = new Date(t); n.setDate(t.getDate() + 1); return hasModule(iso(n)) ? n : t; };
 const selDate = () => sel ? new Date(sel + 'T12:00') : studyDay();
 export function planWidget() {
+  applyFixes();
   const today = studyDay(), tk = iso(today); if (sel === tk) sel = null;
-  const now = selDate(), k = iso(now), isToday = k === tk, future = k > tk && !hasModule(k), ahead = k > tk && !future, st = S.plan[k] || { done: {}, min: false }, w = WEEK[now.getDay()], mins = st.mins || {}, closed = !!st.closed;
+  const now = selDate(), k = iso(now), isToday = k === tk, future = k > tk && !hasModule(k), ahead = k > tk && !future, st = S.plan[k] || { done: {}, min: false }, w = weekOf(now), mins = st.mins || {}, closed = !!st.closed;
   const lock = closed || future, bl = blocksFor(now, st), tot = bl.reduce((a, b) => a + b.min, 0), fact = factMin(k), mon = monday(now);
-  const strip = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const r = ratio(d), wk = WEEK[d.getDay()], cur = iso(d) === tk, past = iso(d) < tk && iso(d) >= startDate(), f = factMin(iso(d)), on = iso(d) === k;
+  const strip = Array.from({ length: 7 }, (_, i) => { const d = new Date(mon); d.setDate(mon.getDate() + i); const r = ratio(d), wk = weekOf(d), cur = iso(d) === tk, past = iso(d) < tk && iso(d) >= startDate(), f = factMin(iso(d)), on = iso(d) === k;
     return `<button type="button" class="wd ${cur ? 'cur' : ''} ${on ? 'sel' : ''} ${r === 1 ? 'full' : r > 0 ? 'part' : past ? 'miss' : ''}" data-wd="${iso(d)}" aria-pressed="${on}" title="${esc(dayName(iso(d)))}: показать план"><b>${WD[d.getDay()]}${f ? ` <em>${f}′</em>` : ''}</b><small>${esc(wk.theme)}</small><i style="width:${r * 100}%"></i></button>`; }).join('');
   const val = key => mins[key] != null && mins[key] !== '' ? num(mins[key]) : '';
   const run = st.run, tm = key => lock ? '' : `<button type="button" class="tmr ${run && String(run.i) === String(key) ? 'on' : ''}" data-tm="${key}" title="${run && String(run.i) === String(key) ? 'Остановить и записать минуты' : 'Запустить таймер блока'}" aria-label="Таймер блока">${run && String(run.i) === String(key) ? '■ <span class="tmv"></span>' : '▶'}</button>`;
@@ -55,7 +78,7 @@ export function planWidget() {
     ${isToday ? '' : `<div class="pw-other"><span>${future ? 'Это план на будущий день: смотреть можно, отмечать нельзя.' : ahead ? 'По календарю этот день ещё впереди, но модуль на него уже есть: отмечай блоки и минуты здесь.' : 'Ты смотришь прошедший день. Можно дописать минуты задним числом и закрыть его.'}</span><button class="lnk" id="ptoday">← к сегодня</button></div>`}
     <div class="pw-head"><div><b>${isToday ? '' : esc(dayName(k)) + ', '}${esc(w.name)} · ${esc(st.min ? 'Минимум (тяжёлый день)' : w.theme)}</b><small class="mute">${st.min ? 'Пропуск хуже короткого дня. Сделай хотя бы это.' : esc(w.note)}</small></div><span class="badge ${fact >= tot ? 'ok' : ''}" id="pwsum">${fact} / ${tot} мин</span></div>
     ${lock ? '' : '<p class="mute pw-hint">Отмечай блок галочкой и пиши справа, сколько минут <b>на самом деле</b> ушло. В конце нажми «Закончить день», даже если успел не всё.</p>'}
-    <div class="pw-list">${bl.map((b, i) => `<div class="pb ${st.done[i] ? 'on' : ''}"><label><input type="checkbox" data-pb="${i}" ${st.done[i] ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="pm">${b.min}′</span><span><b>${esc(b.t)}</b>${b.d ? `<small>${esc(b.d)}</small>` : ''}</span></label>${inp(i, b.min)}<span class="pa">${fixHref(b.href, k) ? `<a class="ico" href="${fixHref(b.href, k)}" title="Открыть">→</a>` : ''}${b.g ? `<button class="ico" data-guide="${b.g}" title="Как делать правильно">?</button>` : ''}</span></div>`).join('')}
+    <div class="pw-list">${bl.map((b, i) => `<div class="pb ${st.done[i] ? 'on' : ''}"><label><input type="checkbox" data-pb="${i}" ${st.done[i] ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="pm">${b.min}′</span><span><b>${esc(b.t)}</b>${b.d ? `<small>${esc(b.d)}</small>` : ''}</span></label>${inp(i, b.min)}<span class="pa">${fixHref(b.href, k, b.t) ? `<a class="ico" href="${fixHref(b.href, k, b.t)}" title="Открыть">→</a>` : ''}${b.g ? `<button class="ico" data-guide="${b.g}" title="Как делать правильно">?</button>` : ''}</span></div>`).join('')}
     ${readingNow().length ? `<div class="pb rd"><span class="pm">📖</span><span><small>Сейчас читаешь</small><b>${readingNow().map(b => esc(b.title)).join(', ')}</b></span><span class="pa"><a class="ico" href="#/method/books" title="Что читать">→</a></span></div>` : ''}
     <div class="pb extra"><label><span class="pm">+</span><span><b>Сверх плана</b><small>Книга, сериал, разговор: всё на английском помимо блоков.</small></span></label>${inp('x', 0)}<span class="pa"></span></div></div>
     ${closed ? `<div class="pw-done"><b>✓ День закрыт: ${fmtMin(fact)}</b> <span class="mute">из ${tot} мин по плану · блоков ${bl.filter((_, i) => st.done[i]).length} из ${bl.length}</span><br><button class="lnk" id="preopen">исправить</button> · <a class="lnk" href="#/progress">график времени</a></div>`

@@ -43,7 +43,8 @@ export const DAILY = [
 {date:'2026-11-28', tr:[8,12], wu:[3,5], typos:1, tests:100, letter:91, speak:146, min:105},
 {date:'2026-11-29', tr:null, wu:null, typos:null, tests:98, letter:null, speak:null, min:48},
 {date:'2026-11-30', tr:[3,8], wu:[1,5], typos:1, tests:100, letter:144, speak:67, min:113, ear:23, word:18},
-{date:'2026-12-01', tr:[5,8], wu:[0,5], typos:2, tests:88, letter:152, speak:65, min:100}
+{date:'2026-12-01', tr:[5,8], wu:[0,5], typos:2, tests:88, letter:152, speak:65, min:100},
+{date:'2026-12-02', tr:null, wu:null, typos:null, tests:null, letter:null, speak:null, min:30}
 ];
 
 export const SNAPSHOTS = [
@@ -104,5 +105,16 @@ export const XP = [
   [20, 'План дня закрыт: 100 минут из 90'],
   [90, 'Уходят три ошибки: глагол после like (verb-verb), пропуск подлежащего, ложные друзья'],
   [-30, 'Три отчёта подряд те же ошибки: пропуск is / are, -s у he / she / it, is + -ing для привычки'],
+]},
+{date:'2026-12-02', lines:[
+  [40, 'Дочитал The Elephant Man: первая книга на английском целиком'],
+  [10, '30 минут чтения в день, когда сил не было: не ноль'],
+  [-25, 'Среда без модуля: тренажёр, письмо, перевод и видео не сделаны'],
 ]}
+];
+
+/* FIXES: правки состояния по просьбе ученика, сайт применяет их сам один раз (engine/method.js → applyFixes).
+   plan: дата дня плана · mins: минуты по блокам ('x' = сверх плана) · done: отмеченные блоки · close: закрыть день · books: {id: 'done'|'reading'|'want'} */
+export const FIXES = [
+{id:'2026-12-02-close', date:'2026-12-03', plan:'2026-12-02', mins:{x:30}, close:true, books:{'elephant-man':'done'}},
 ];

@@ -352,3 +352,4 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .prevt .unk{color:var(--zero)}
 .prevt td small{display:block;margin-top:2px}
 .prevt .ico{font-size:13px;padding:0 4px}
+.rule.tkb{scroll-margin-top:70px;transition:border-color .4s}.rule.tkb.hl{border-color:var(--acc,#c9a227)}

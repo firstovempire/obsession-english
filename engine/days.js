@@ -1,6 +1,6 @@
 /* Модули дня: архив год → месяц → число, страница модуля, отчёт для Claude. */
 import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, norm, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso, redirect } from './core.js';
-import { enrollDay, dueList, srsReport } from './srs.js';
+import { enrollDay, todayList, srsReport } from './srs.js';
 import { modScore, mastery, topicEntry, PASS, testRuns } from './grammar.js';
 import { planReport, factMin, readingNow } from './method.js';
 import { RETRO_Q } from '../content/method/guides.js';
@@ -216,13 +216,13 @@ async function dayPage(id, to) {
   /* раздел: шапка с отметкой «сделано»; сделанный раздел сворачивается до шапки (s.sec[key] = true) */
   const marks = s.sec || (s.sec = {});
   const sec = (key, title, tagT, body) => { const mk = key !== 'rep'; parts.push({ key, title, mk, html: `<section class="sec" id="s-${key}"><h2><span class="sn">${++n}</span><button type="button" class="st" disabled>${title}</button><span class="tag">${tagT}</span>${mk ? `<button type="button" class="secdone" data-sd="${key}" aria-pressed="false">Готово</button>` : ''}</h2><div class="secb">${body}</div></section>` }); };
-  const due = dueList().length;
+  const due = todayList().length;
   if (!s.t0) { s.t0 = Date.now(); save(); }
   sec('dyn', 'Итоги и динамика', 'посмотреть', dynamicsHtml(d.date, factMin));
   if (d._eod) { const e = d._eod[0];
     sec('eo', 'Ошибка дня', 'исправить', `<p class="mute">Твоё неверное предложение из ${esc(e.from)}. Найди ошибку сам и напиши предложение правильно. Не подглядывай в разбор, 30 секунд.</p>
     <p class="eod">Тогда ты написал: <s>${esc(e.bad)}</s></p>${trHtml(d._eod, 'eo', s, d.checklist !== false)}`); }
-  if (d.tasks && d.tasks.length) sec('tk', 'Задания для блоков плана', 'план', `<p class="mute">Что именно делать в блоках сегодняшнего плана, кроме модуля. Темы и материал подобраны под тебя.</p><div class="steps">${d.tasks.map((t, i) => `<div class="rule"><b>${t.min ? t.min + '′ · ' : ''}${esc(t.block)}</b><br>${t.d}${t.field ? `<textarea class="ta" data-tk="${i}" rows="${t.rows || 5}" style="margin-top:10px" placeholder="${esc(t.field)}">${esc((s.tk || {})[i] || '')}</textarea>` : ''}</div>`).join('')}</div>`);
+  if (d.tasks && d.tasks.length) sec('tk', 'Задания для блоков плана', 'план', `<p class="mute">Что именно делать в блоках сегодняшнего плана, кроме модуля. Темы и материал подобраны под тебя.</p><div class="steps">${d.tasks.map((t, i) => `<div class="rule tkb" id="tk-${i}"><b>${t.min ? t.min + '′ · ' : ''}${esc(t.block)}</b><br>${t.d}${t.field ? `<textarea class="ta" data-tk="${i}" rows="${t.rows || 5}" style="margin-top:10px" placeholder="${esc(t.field)}">${esc((s.tk || {})[i] || '')}</textarea>` : ''}</div>`).join('')}</div>`);
   sec('rev', 'Повторение фраз', 'вспомнить', `${G('srs')}<p>${due ? `Сегодня к повтору <b>${due}</b>. Сделай их первыми, пока свежая голова.` : 'На сегодня всё повторено.'}</p><div class="btns sm"><a class="btn ${due ? '' : 'alt'}" href="#/review">Открыть повторение</a></div>`);
   if ((d.warmup && d.warmup.length) || d._rep) sec('wu', 'Разминка: старые темы', 'вспомнить', `${d.warmup && d.warmup.length ? `<p class="mute">Темы прошлых дней на новых предложениях. Если ошибся, сначала открой тему и повтори её, потом иди дальше.</p>${trHtml(d.warmup, 'wu', s, d.checklist !== false)}` : ''}${d._rep ? `<h3 class="rph">Твои ошибки 3+ дня назад</h3><p class="mute">Эти предложения ты тогда перевёл неверно. Исправишь с первой попытки, и они больше не вернутся. Ошибёшься, вернутся снова через несколько дней.</p>${d._rep.map((e, i) => `<p class="mute rpbad">${i + 1}. ${esc(e.from)}: тогда <s>${esc(e.bad)}</s></p>`).join('')}${trHtml(d._rep, 'rp', s, d.checklist !== false)}` : ''}`);
   if (d.review) sec('err', 'Разбор твоих ошибок', 'понять', d.review);
@@ -317,7 +317,11 @@ async function dayPage(id, to) {
   paintMiss();
   wireTr(d, s, () => { autoMark(); paintMiss(); });
   if (d.quiz && d.quiz.length) wireQuiz(d, s, () => { if (!marks.qz && d.quiz.every((_, i) => s.qz[i])) { document.getElementById('s-qz').classList.add('open'); setMark('qz', true); } paintMiss(); });
-  if (to) go(to);
+  /* сразу к месту: #/day/id/tk2 = задание блока №2, #/day/id/next = первый несделанный раздел, иначе раздел по ключу */
+  if (to) { const m = /^tk(\d+)$/.exec(to);
+    if (to === 'next') { const nx = mk.find(p => !marks[p.key]); go(nx ? nx.key : 'rep'); }
+    else if (m) { go('tk'); const el = document.getElementById('tk-' + m[1]); if (el) { el.classList.add('hl'); setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); setTimeout(() => el.classList.remove('hl'), 2500); } }
+    else go(to); }
   trackTime(id, s);
   document.getElementById('done').onclick = e => { s.done = !s.done; save(); e.target.textContent = s.done ? '✓ Модуль сделан' : 'Отметить модуль сделанным'; };
   document.getElementById('copy').onclick = () => {

@@ -14,6 +14,13 @@ export const enrollDecks = () => enroll(CAT.cards.filter(c => !c.day), today());
 export const enrollDay = id => enroll(CAT.cards.filter(c => c.day === id), today() + DAY);
 export const active = () => Object.keys(S.srs).filter(k => cardMap().has(k) && !S.srs[k].off);
 export const dueList = () => { const t = today(); return active().filter(k => S.srs[k].due <= t).map(k => cardMap().get(k)); };
+/* норма на день: ~12 карточек ≈ 10 минут (замер 01.12: 30 карточек = 26 минут). Остальные к повтору ждут завтра.
+   Сначала давно просроченные и забытые, новые в конце. «Ещё» добавляет порцию сверх нормы только в этой сессии. */
+export const CAP = 12;
+let extra = 0;
+const doneToday = () => { const t = today(), L = S.srsLog || {}, set = new Set(); for (const k in L) if (+k >= t) set.add(L[k].e); return set; };
+export const todayList = () => { const left = Math.max(0, CAP + extra - doneToday().size), t = today();
+  return active().filter(k => S.srs[k].due <= t).sort((a, b) => !S.srs[a].n - !S.srs[b].n || S.srs[a].due - S.srs[b].due).slice(0, left).map(k => cardMap().get(k)); };
 /* оценки: 0 не вспомнил · 1 частично · 2 с трудом · 3 легко.
    Не вспомнил: ступень с нуля, карточка вернётся в этой же сессии. Частично: ступень на шаг назад, завтра снова, и ещё раз в конце сессии.
    С трудом: ступень та же. Легко: ступень выше. */
@@ -87,7 +94,7 @@ export const constrOf = en => { const s = ' ' + String(en).toLowerCase().replace
   return (nw.length ? nw.slice(0, 2) : all.slice(0, 1)); };
 
 function previewTable(start) {
-  const due = dueList(), m = cardMap();
+  const due = todayList(), m = cardMap();
   const rows = due.map(c => ({ c, k: constrOf(c.en), isNew: !(S.srs[c.en] || {}).n }));
   const untaught = r => r.k.some(k => !k.taught);
   rows.sort((a, b) => untaught(b) - untaught(a) || (b.isNew - a.isNew));
@@ -95,7 +102,7 @@ function previewTable(start) {
   const gl = [...groups.values()].sort((a, b) => a.k.taught - b.k.taught || b.n - a.n);
   const nUn = rows.filter(untaught).length;
   return `<h1>Что сегодня в повторении</h1>
-  <p class="mute">${due.length} ${due.length % 10 === 1 && due.length % 100 !== 11 ? 'фраза' : 'фраз'} к повтору. Сначала просмотри таблицу спокойно, без спешки: что значит фраза и из чего она сделана. ${nUn ? `<b>${nUn}</b> из них с грамматикой, которую мы ещё не проходили: они сверху, учи их как готовые куски.` : 'Вся грамматика уже знакома.'}</p>
+  <p class="mute">${due.length} ${due.length % 10 === 1 && due.length % 100 !== 11 ? 'фраза' : 'фраз'} на сегодня (норма ${CAP}, около 10 минут${dueList().length > due.length ? `; ещё ${dueList().length - due.length} подождут до завтра` : ''}). Сначала просмотри таблицу спокойно, без спешки: что значит фраза и из чего она сделана. ${nUn ? `<b>${nUn}</b> из них с грамматикой, которую мы ещё не проходили: они сверху, учи их как готовые куски.` : 'Вся грамматика уже знакома.'}</p>
   ${gl.length ? `<h2>Конструкции</h2><table class="ex">${gl.map(g => `<tr><td><b>${esc(g.k.name)}</b> <span class="pill ${g.k.taught ? 'ok' : 'mid'}">${g.k.taught ? 'проходили' : 'не проходили'}</span><small class="mute">${esc(g.k.ex)}</small></td><td style="width:1%;white-space:nowrap">${g.n} ${g.n % 10 === 1 && g.n % 100 !== 11 ? 'фраза' : 'фраз'}</td></tr>`).join('')}</table>` : ''}
   <h2>Фразы</h2>
   <table class="ex prevt">${rows.map(r => `<tr class="${untaught(r) ? 'un' : ''}"><td><b>${esc(r.c.en)}</b> ${sayBtns(r.c.en)}<small class="mute">${esc(r.c.ru)}</small>${r.isNew ? ' <span class="pill">новая</span>' : ''}</td>
@@ -103,18 +110,20 @@ function previewTable(start) {
   ${start ? `<div class="btns"><button class="btn" id="go">Посмотрел — начать повторение</button></div>` : `<div class="btns"><a class="btn" href="#/review">К повторению</a></div>`}`;
 }
 function preview() {
-  if (!dueList().length) return review();
+  if (!todayList().length) return review();
   show(previewTable(true), crumbs(['#/', 'Главная'], 'Повторение'));
   wireCommon(document.getElementById('app'));
   document.getElementById('go').onclick = () => { S.srsPrev = today(); save(); review(); window.scrollTo(0, 0); };
 }
 
 function review() {
-  const queue = dueList().sort(() => Math.random() - .5); let done = 0, again = 0, t0 = 0; const cnt = [0, 0, 0, 0];
+  const queue = todayList().sort(() => Math.random() - .5); let done = 0, again = 0, t0 = 0; const cnt = [0, 0, 0, 0];
   const cr = crumbs(['#/', 'Главная'], 'Повторение') + ' · <a href="#/review/table">таблица фраз</a>';
   function next() {
     const c = queue.shift();
-    if (!c) return show(`<h1>${done ? 'Повторение окончено' : 'Нечего повторять'}</h1><p class="mute">${done ? `Ответов: ${done}. Легко ${cnt[3]} · с трудом ${cnt[2]} · частично ${cnt[1]} · не вспомнил ${cnt[0]}. Повторить ещё раз пришлось: ${again}. Это попадёт в отчёт модуля дня.` : 'Все карточки повторены. Новые появятся завтра.'}</p><div class="btns"><a class="btn" href="#/">На главную</a></div>`, cr);
+    if (!c) { const rest = dueList().length;
+      show(`<h1>${done ? 'Норма на сегодня сделана' : 'На сегодня всё'}</h1><p class="mute">${done ? `Ответов: ${done}. Легко ${cnt[3]} · с трудом ${cnt[2]} · частично ${cnt[1]} · не вспомнил ${cnt[0]}. Повторить ещё раз пришлось: ${again}. Это попадёт в отчёт модуля дня.` : `Дневная норма (${CAP} фраз) уже пройдена.`} ${rest ? `Ещё ${rest} к повтору подождут до завтра: так и задумано, больше ${CAP} в день не нужно.` : 'Новые появятся завтра.'}</p><div class="btns"><a class="btn" href="#/">На главную</a>${rest ? `<button class="btn alt" id="more">Есть силы: ещё ${Math.min(6, rest)}</button>` : ''}</div>`, cr);
+      const mb = document.getElementById('more'); if (mb) mb.onclick = () => { extra += 6; review(); }; return; }
     show(`<div class="meta"><span>Осталось: ${queue.length + 1}</span><span>${c.day ? `<a href="#/day/${c.day}">${esc(c.src)}</a>` : esc(c.src)}</span></div><div class="bar"><i style="width:${done / (done + queue.length + 1) * 100}%"></i></div>
       <p class="mute">Скажи вслух по-английски, потом напиши:</p><p class="q">${esc(c.ru)}</p>
       <div class="trrow"><input class="inp" id="ri" autocomplete="off" spellcheck="false" placeholder="Enter = показать ответ"><button class="btn" id="rv">Показать</button></div><div id="rfb"></div>`, cr);
