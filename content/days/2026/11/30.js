@@ -55,13 +55,13 @@ theory: `
 <p class="mute">Ответ на чужие слова почти всегда <b>that</b>: That's right. That's true. That sounds great. Ты услышал фразу, она уже «там», у собеседника.</p>`,
 
 phrases: [
-{en:"What's that called in English?", ru:'Как это называется по-английски?', note:'самая нужная фраза для разговора с носителем'},
-{en:"That's a good question.", ru:'Хороший вопрос.'},
-{en:"That's right.", ru:'Верно. Да, именно так.'},
-{en:"That sounds great!", ru:'Звучит отлично!'},
-{en:'This is my friend Erich.', ru:'Это мой друг Эрих.', note:'так знакомят'},
-{en:'Is this seat free?', ru:'Это место свободно?'},
-{en:'How much is this?', ru:'Сколько это стоит?'},
+{ctx:'показываешь на предмет в стороне, слова не знаешь → that', en:"What's that called in English?", ru:'Как это называется по-английски?', note:'самая нужная фраза для разговора с носителем'},
+{ctx:'ответ на вопрос собеседника → that', en:"That's a good question.", ru:'Хороший вопрос.'},
+{ctx:'согласен с тем, что сказал собеседник → that', en:"That's right.", ru:'Верно. Да, именно так.'},
+{ctx:'друг предложил план, отвечаешь на его слова → that', en:"That sounds great!", ru:'Звучит отлично!'},
+{ctx:'знакомишь, друг стоит рядом → this', en:'This is my friend Erich.', ru:'Это мой друг Эрих.', note:'так знакомят'},
+{ctx:'место прямо рядом с тобой → this', en:'Is this seat free?', ru:'Это место свободно?'},
+{ctx:'держишь вещь в руке → this', en:'How much is this?', ru:'Сколько это стоит?'},
 {en:"These days I'm reading a lot.", ru:'В последнее время я много читаю.', note:'these days = в последнее время'}
 ],
 

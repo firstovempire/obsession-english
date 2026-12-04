@@ -27,6 +27,8 @@ export const normStart = (now = Date.now()) => { let last = 0;
 const doneToday = () => { const t = normStart(), L = S.srsLog || {}, set = new Set(); for (const k in L) if (+k >= t) set.add(L[k].e); return set; };
 export const todayList = () => { const left = Math.max(0, CAP + extra - doneToday().size), t = today();
   return active().filter(k => S.srs[k].due <= t).sort((a, b) => !S.srs[a].n - !S.srs[b].n || S.srs[a].due - S.srs[b].due).slice(0, left).map(k => cardMap().get(k)); };
+/* ctx у карточки: ситуация, чтобы было ясно, какое «это» (it / this / that). До ответа видна часть до « → »,
+   после ответа видна целиком (с самим словом). */
 /* оценки: 0 не вспомнил · 1 частично · 2 с трудом · 3 легко.
    Не вспомнил: ступень с нуля, карточка вернётся в этой же сессии. Частично: ступень на шаг назад, завтра снова, и ещё раз в конце сессии.
    С трудом: ступень та же. Легко: ступень выше. */
@@ -111,7 +113,7 @@ function previewTable(start) {
   <p class="mute">${due.length} ${due.length % 10 === 1 && due.length % 100 !== 11 ? 'фраза' : 'фраз'} на сегодня (норма ${CAP}, около 10 минут${dueList().length > due.length ? `; ещё ${dueList().length - due.length} подождут до завтра` : ''}). Сначала просмотри таблицу спокойно, без спешки: что значит фраза и из чего она сделана. ${nUn ? `<b>${nUn}</b> из них с грамматикой, которую мы ещё не проходили: они сверху, учи их как готовые куски.` : 'Вся грамматика уже знакома.'}</p>
   ${gl.length ? `<h2>Конструкции</h2><table class="ex">${gl.map(g => `<tr><td><b>${esc(g.k.name)}</b> <span class="pill ${g.k.taught ? 'ok' : 'mid'}">${g.k.taught ? 'проходили' : 'не проходили'}</span><small class="mute">${esc(g.k.ex)}</small></td><td style="width:1%;white-space:nowrap">${g.n} ${g.n % 10 === 1 && g.n % 100 !== 11 ? 'фраза' : 'фраз'}</td></tr>`).join('')}</table>` : ''}
   <h2>Фразы</h2>
-  <table class="ex prevt">${rows.map(r => `<tr class="${untaught(r) ? 'un' : ''}"><td><b>${esc(r.c.en)}</b> ${sayBtns(r.c.en)}<small class="mute">${esc(r.c.ru)}</small>${r.isNew ? ' <span class="pill">новая</span>' : ''}</td>
+  <table class="ex prevt">${rows.map(r => `<tr class="${untaught(r) ? 'un' : ''}"><td><b>${esc(r.c.en)}</b> ${sayBtns(r.c.en)}<small class="mute">${esc(r.c.ru)}</small>${r.c.ctx ? `<small class="mute">Ситуация: ${esc(r.c.ctx)}</small>` : ''}${r.isNew ? ' <span class="pill">новая</span>' : ''}</td>
     <td>${r.k.map(k => `<b class="${k.taught ? '' : 'unk'}">${esc(k.name)}</b>`).join(' · ') || '<span class="mute">просто слова, грамматика знакомая</span>'}${r.c.note ? `<small class="mute">${r.c.note}</small>` : ''}</td></tr>`).join('')}</table>
   ${start ? `<div class="btns"><button class="btn" id="go">Посмотрел — начать повторение</button></div>` : `<div class="btns"><a class="btn" href="#/review">К повторению</a></div>`}`;
 }
@@ -131,13 +133,13 @@ function review() {
       show(`<h1>${done ? 'Норма на сегодня сделана' : 'На сегодня всё'}</h1><p class="mute">${done ? `Ответов: ${done}. Легко ${cnt[3]} · с трудом ${cnt[2]} · частично ${cnt[1]} · не вспомнил ${cnt[0]}. Повторить ещё раз пришлось: ${again}. Это попадёт в отчёт модуля дня.` : `Дневная норма (${CAP} фраз) уже пройдена.`} ${rest ? `Ещё ${rest} к повтору подождут до завтра: так и задумано, больше ${CAP} в день не нужно.` : 'Новые появятся завтра.'}</p><div class="btns"><a class="btn" href="#/">На главную</a>${rest ? `<button class="btn alt" id="more">Есть силы: ещё ${Math.min(6, rest)}</button>` : ''}</div>`, cr);
       const mb = document.getElementById('more'); if (mb) mb.onclick = () => { extra += 6; review(); }; return; }
     show(`<div class="meta"><span>Осталось: ${queue.length + 1}</span><span>${c.day ? `<a href="#/day/${c.day}">${esc(c.src)}</a>` : esc(c.src)}</span></div><div class="bar"><i style="width:${done / (done + queue.length + 1) * 100}%"></i></div>
-      <p class="mute">Скажи вслух по-английски, потом напиши:</p><p class="q">${esc(c.ru)}</p>
+      <p class="mute">Скажи вслух по-английски, потом напиши:</p><p class="q">${esc(c.ru)}</p>${c.ctx ? `<p class="mute ctx">Ситуация: ${esc(c.ctx.split(' → ')[0])}</p>` : ''}
       <div class="trrow"><input class="inp" id="ri" autocomplete="off" spellcheck="false" placeholder="Enter = показать ответ"><button class="btn" id="rv">Показать</button></div><div id="rfb"></div>`, cr);
     const inp = document.getElementById('ri'), fb = document.getElementById('rfb'); inp.focus(); t0 = Date.now();
     const reveal = () => {
       const v = inp.value.trim(), ok = v && norm(v) === norm(c.en);
       inp.disabled = true; document.getElementById('rv').remove(); say(c.en);
-      fb.innerHTML = `<div class="why ${ok ? 'ok' : ''}"><b class="h">${ok ? 'Точно' : 'Ответ'}</b><p class="df">${v && !ok ? diff(v, c.en) : esc(c.en)}</p>${c.note ? `<p class="mute">${c.note}</p>` : ''}${sayBtns(c.en)}</div>
+      fb.innerHTML = `<div class="why ${ok ? 'ok' : ''}"><b class="h">${ok ? 'Точно' : 'Ответ'}</b><p class="df">${v && !ok ? diff(v, c.en) : esc(c.en)}</p>${c.ctx && c.ctx.includes(' → ') ? `<p class="mute">«Это»: ${esc(c.ctx)}</p>` : ''}${c.note ? `<p class="mute">${c.note}</p>` : ''}${sayBtns(c.en)}</div>
         <p class="mute">Как вспомнил? Клавиши 1–4. <b>Частично</b> = вспомнил смысл или половину фразы, но не всю (не то слово, нет предлога).</p><div class="btns g4"><button class="btn alt g" data-g="0">1 · Не вспомнил</button><button class="btn alt g" data-g="1">2 · Частично</button><button class="btn alt g" data-g="2">3 · С трудом</button><button class="btn g" data-g="3">4 · Легко</button></div>
         <p><button class="lnk" id="off">Знаю намертво или фраза не нужна → убрать из повторения</button></p>`;
       wireCommon(fb);

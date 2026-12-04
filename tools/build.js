@@ -68,7 +68,7 @@ const addCard = (c, src, where, day) => {
   if (!c.en || !c.ru) return err(where, 'карточка без en или ru');
   const k = norm(c.en);
   if (seenCards.has(k)) return warn(where, `фраза уже есть (${seenCards.get(k)}): «${c.en}»`);
-  seenCards.set(k, where); cards.push({ en: c.en, ru: c.ru, note: c.note || '', src, day: day || '' });
+  seenCards.set(k, where); cards.push({ en: c.en, ru: c.ru, note: c.note || '', ...(c.ctx ? { ctx: c.ctx } : {}), src, day: day || '' });
 };
 for (const f of walk(C('decks'))) { const where = rel(f), deck = (await load(f)).default || []; const name = (await load(f)).title || 'Из твоих отчётов'; deck.forEach(c => addCard(c, name, where)); }
 const MONG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];

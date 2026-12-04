@@ -91,7 +91,7 @@ phrases: [
 {en:'in my free time', ru:'в свободное время'},
 {en:"I'm into video games.", ru:'Я увлекаюсь видеоиграми.'},
 {en:'Maybe.', ru:'Может быть.', note:'одним словом'},
-{en:'What do you think about it?', ru:'Что ты об этом думаешь?'}
+{ctx:'фильм или идея уже названы → it', en:'What do you think about it?', ru:'Что ты об этом думаешь?'}
 ],
 
 translate: [

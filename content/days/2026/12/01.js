@@ -243,13 +243,13 @@ quiz: [
 ],
 
 phrases: [
-{en:"That's all.", ru:'Это всё. Больше ничего.', note:'на слух «зэтс-ол», почти слитно'},
+{ctx:'закончил говорить, про всё сказанное → that', en:"That's all.", ru:'Это всё. Больше ничего.', note:'на слух «зэтс-ол», почти слитно'},
 {en:"I'm into philosophy.", ru:'Я увлекаюсь философией.', note:'be into = увлекаться, очень разговорное'},
-{en:"I'm not really into it.", ru:'Мне это не особо интересно.'},
+{ctx:'занятие уже названо (футбол, игра) → it', en:"I'm not really into it.", ru:'Мне это не особо интересно.'},
 {en:'What do you mean?', ru:'Что ты имеешь в виду?', note:'для разговора с носителем: когда не понял мысль'},
 {en:'I agree with you.', ru:'Я с тобой согласен.', note:'без am: не I am agree'},
 {en:"I don't agree.", ru:'Я не согласен.', note:"agree это глагол → don't, не I'm not agree"},
-{en:"What's it about?", ru:'О чём это (фильм, книга)?', note:'it: фильм уже назван'},
+{ctx:'фильм или книга уже названы → it', en:"What's it about?", ru:'О чём это (фильм, книга)?', note:'it: фильм уже назван'},
 {en:'I enjoy talking about life.', ru:'Мне нравится говорить о жизни.', note:'enjoy + -ing, всегда'}
 ],
 

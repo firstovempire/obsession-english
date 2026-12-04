@@ -270,7 +270,7 @@ quiz: [
 phrases: [
 {en:"I'm up to my ears in work.", ru:'Я по уши в работе.', note:'up to my ears = по уши, с to be: I\'m'},
 {en:"What's your opinion?", ru:'Каково твоё мнение?', note:"what's = what is; с opinion нужен is, а с think нужен do"},
-{en:'Could you tell me more about it?', ru:'Можешь рассказать об этом подробнее?', note:'could you вежливая просьба; may you не бывает'},
+{ctx:'тема уже названа → it', en:'Could you tell me more about it?', ru:'Можешь рассказать об этом подробнее?', note:'could you вежливая просьба; may you не бывает'},
 {en:'I usually listen to music when I work.', ru:'Обычно я слушаю музыку, когда работаю.', note:'listen to; music без a'},
 {en:'Take your time.', ru:'Не торопись.', note:'не «отнимает время»'},
 {en:"I don't know what she looks like.", ru:'Я не знаю, как она выглядит.', note:'на слух: «ай доно вотч-ши лукс лайк»'}

@@ -50,9 +50,10 @@ function refRow(r, n) {
 }
 
 /* ---------- перевод (общий для разминки и перевода дня) ---------- */
-/* чек-лист против спешки: «Проверить» работает только когда отмечены все три пункта (в модуле можно выключить: checklist: false) */
-const CL = [['есть глагол', 'В английском предложении всегда есть глагол: обычный (work, likes) или am / is / are.'], ['он один', 'Главный глагол один. Не «is works», не «are work», не «likes reads».'], ['-s и is / are по подлежащему', 'He / she / it / одна вещь → works, is. Много → work, are.']];
-const clHtml = on => on ? `<div class="chkl" role="group" aria-label="Проверь себя перед проверкой">${CL.map((c, j) => `<label title="${esc(c[1])}"><input type="checkbox" data-cl="${j}"> ${c[0]}</label>`).join('')}</div>` : '';
+/* чек-лист против спешки: подсказка под полем, «Проверить» не блокирует (04.12 ученик: «пока все не выделю, не могу проверить — странно»).
+   В модуле можно выключить: checklist: false */
+const CL = [['глагол есть?', 'Есть слово-действие (works, like) или am / is / are.'], ['на одно действие один глагол?', 'Перед глаголом-действием нет is: «is lives» нельзя, «lives» можно. Два действия через and можно: lives and works.'], ['-s и is / are по подлежащему?', 'He / she / it / одна вещь → works, is. Много → work, are.'], ['«это» = it / this / that?', 'Отвечаешь на чужие слова → that. Показываешь рядом или происходит сейчас → this. Вещь уже названа → it.']];
+const clHtml = on => on ? `<div class="chkl" role="note" aria-label="Проверь себя перед проверкой"><span>Перед проверкой:</span>${CL.map(c => `<span class="ck" title="${esc(c[1])}">${c[0]}</span>`).join('')}</div>` : '';
 const trHtml = (items, key, s, cl) => items.map((t, i) => `<div class="tr" data-k="${key}" data-i="${i}"><p class="trq"><span class="mute">${i + 1}.</span> ${esc(t.ru)}</p><div class="trrow"><input class="inp" autocomplete="off" spellcheck="false" value="${esc(((s[key] || {})[i] || {}).v || '')}"><button class="btn alt chk">Проверить</button></div>${clHtml(cl)}<div class="trfb"></div></div>`).join('');
 function wireTr(d, s, onChange = () => {}) {
   document.querySelectorAll('.tr').forEach(box => {

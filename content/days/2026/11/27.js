@@ -69,13 +69,13 @@ phrases: [
 {en:'I automate business processes.', ru:'Я автоматизирую бизнес-процессы.', note:'так можно объяснить workflow'},
 {en:'I usually get up at seven.', ru:'Я обычно встаю в семь.', note:'usually стоит перед глаголом'},
 {en:"I don't have much free time.", ru:'У меня мало свободного времени.'},
-{en:"It's hard, but it's worth it.", ru:'Тяжело, но оно того стоит.'},
+{ctx:'про учёбу, она уже названа → it', en:"It's hard, but it's worth it.", ru:'Тяжело, но оно того стоит.'},
 {en:"Studying every day isn't easy.", ru:'Заниматься каждый день непросто.', note:'действие как подлежащее = -ing'},
 {en:'Learning a language takes time.', ru:'Изучение языка требует времени.', note:'takes с -s: подлежащее одно действие'},
 {en:'I watch TV series in English.', ru:'Я смотрю сериалы на английском.', note:'series, не serials'},
-{en:"I'm not sure about that.", ru:'Я в этом не уверен.'},
+{ctx:'про то, что сказал собеседник → that', en:"I'm not sure about that.", ru:'Я в этом не уверен.'},
 {en:'What does your day look like?', ru:'Как выглядит твой день?'},
-{en:'It depends.', ru:'Смотря как. Зависит от обстоятельств.'},
+{ctx:'ответ «смотря как»: it без конкретной вещи', en:'It depends.', ru:'Смотря как. Зависит от обстоятельств.'},
 {en:'Me too. / Me neither.', ru:'Я тоже. / Я тоже нет.', note:'Me neither: ответ на отрицание (I don\'t like it. Me neither.)'}
 ],
 

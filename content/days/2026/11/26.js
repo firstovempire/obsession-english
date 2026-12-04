@@ -54,8 +54,8 @@ phrases: [
 {en:'I want to read Aristotle in English.', ru:'Я хочу читать Аристотеля на английском.'},
 {en:'What are you into?', ru:'Чем ты увлекаешься?', note:'разговорное'},
 {en:'How about you?', ru:'А ты? А как насчёт тебя?', note:'возвращаешь вопрос собеседнику'},
-{en:"That's a good question. Let me think.", ru:'Хороший вопрос. Дай подумать.', note:'выигрываешь время, чтобы собрать фразу'},
-{en:'Could you say that again, please?', ru:'Не могли бы вы повторить, пожалуйста?'},
+{ctx:'тебе задали вопрос, отвечаешь на чужие слова → that', en:"That's a good question. Let me think.", ru:'Хороший вопрос. Дай подумать.', note:'выигрываешь время, чтобы собрать фразу'},
+{ctx:'про то, что сейчас сказал собеседник → that', en:'Could you say that again, please?', ru:'Не могли бы вы повторить, пожалуйста?'},
 {en:'Could you speak more slowly, please?', ru:'Не могли бы вы говорить помедленнее?'}
 ],
 

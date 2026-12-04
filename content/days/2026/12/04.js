@@ -171,9 +171,9 @@ quiz: [
 ],
 
 phrases: [
-{en:"That's not a bad idea.", ru:'Неплохая идея.', note:'that = «это» в ответ на слова собеседника'},
-{en:'This one or that one?', ru:'Этот или тот?', note:'one заменяет предмет, чтобы не повторять слово'},
-{en:'These are my favorites.', ru:'Это мои любимые.', note:'these + are: много, рядом; favorites здесь существительное, поэтому -s'}
+{ctx:'отвечаешь на чужое предложение → that', en:"That's not a bad idea.", ru:'Неплохая идея.', note:'that = «это» в ответ на слова собеседника'},
+{ctx:'один предмет рядом с тобой, другой дальше', en:'This one or that one?', ru:'Этот или тот?', note:'one заменяет предмет, чтобы не повторять слово'},
+{ctx:'показываешь на свои вещи рядом → these', en:'These are my favorites.', ru:'Это мои любимые.', note:'these + are: много, рядом; favorites здесь существительное, поэтому -s'}
 ],
 
 translate: [

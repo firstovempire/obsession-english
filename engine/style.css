@@ -266,6 +266,7 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 /* чек-лист перед «Проверить» */
 .chkl{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px;font-size:14px;color:var(--mute)}
 .chkl label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.chkl .ck{cursor:help;border-bottom:1px dotted var(--line)}
 .chkl label:has(input:checked){color:var(--ok);border-color:var(--ok)}
 .chkl input{margin:0;accent-color:var(--ok)}
 .tr.cl-done .chkl{display:none}
