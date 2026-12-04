@@ -8,12 +8,12 @@
    SNAPSHOTS: контрольные срезы (раз в месяц + стартовый). err100 = ошибок на 100 слов без опечаток. */
 export const ERRORS = [
 {id:'be-missing', title:'Пропуск am / is / are', bad:"I from Germany · what your favorite game? · it worth it", good:"I'm from Germany · What's your favorite game? · it's worth it", topic:'to-be', seen:['2026-11-26','2026-11-27','2026-11-28','2026-11-30', '2026-12-01'], clean:['2026-11-26.1']},
-{id:'do-be', title:'don\'t вместо am not, и наоборот', bad:"I don't sure · I'm not understand it · Where does your shop?", good:"I'm not sure · I don't understand it · Where is your shop?", topic:'to-be/or-verb', seen:['2026-11-26.1','2026-11-28','2026-11-30', '2026-12-01'], clean:['2026-11-27']},
+{id:'do-be', title:'don\'t вместо am not, и наоборот', bad:"I don't sure · I'm not understand it · Where does your shop?", good:"I'm not sure · I don't understand it · Where is your shop?", topic:'to-be/or-verb', seen:['2026-11-26.1','2026-11-28','2026-11-30', '2026-12-01'], clean:['2026-11-27', '2026-12-03']},
 {id:'ps-s', title:'Окончание -s в Present Simple', bad:'he studies math and watch TV · he lives and work', good:'he studies math and watches TV · he lives and works', topic:'present-simple/s', seen:['2026-11-26.1','2026-11-27','2026-11-28','2026-11-30', '2026-12-01'], clean:['2026-11-26.2']},
 {id:'article-a', title:'Пропуск a / an перед профессией и предметом', bad:'works for IT company · Workflow is app', good:'works for an IT company · Workflow is an app', topic:'articles-1/a-use', seen:['2026-11-26.1','2026-11-26.2','2026-11-27','2026-11-30', '2026-12-01'], clean:['2026-11-28']},
 {id:'prep', title:'Предлоги in / on / at / for', bad:'work on a hospital · works on a factory · on a weekend', good:'work in a hospital · works at a factory · on weekends', topic:'prepositions-1', seen:['2026-11-26.1','2026-11-27','2026-11-28', '2026-12-01'], clean:['2026-11-30']},
 {id:'false-friend', title:'Ложные друзья', bad:'fabric (завод) · mode / mood (режим) · fantastic world · serials', good:'factory · sleep schedule · fantasy world · TV series', topic:'', seen:['2026-11-26.1','2026-11-27','2026-11-28','2026-11-30'], clean:['2026-12-01']},
-{id:'no-subject', title:'Нет подлежащего (it, I)', bad:'hard, but is interesting · Then learn English', good:"hard, but it's interesting · Then I learn English", topic:'', seen:['2026-11-26.1','2026-11-27','2026-11-30'], clean:['2026-11-28', '2026-12-01']},
+{id:'no-subject', title:'Нет подлежащего (it, I)', bad:'hard, but is interesting · Then learn English', good:"hard, but it's interesting · Then I learn English", topic:'', seen:['2026-11-26.1','2026-11-27','2026-11-30'], clean:['2026-11-28', '2026-12-01', '2026-12-03']},
 {id:'ing-subject', title:'Действие как подлежащее без -ing', bad:'Learn something makes brain more clever', good:'Learning something makes your brain stronger', topic:'', seen:['2026-11-26.1'], clean:['2026-11-27']},
 {id:'verb-verb', title:'Глагол сразу после like / want без to или -ing', bad:'He likes play the guitar', good:'He likes playing the guitar / He likes to play the guitar', topic:'', seen:['2026-11-27','2026-11-28','2026-11-30'], clean:['2026-12-01']},
 {id:'cont-habit', title:'is walking вместо walks для привычки', bad:'every day he is walking · he is usually walking', good:'every night he walks · he usually walks', topic:'present-simple', seen:['2026-11-27','2026-11-28','2026-11-30', '2026-12-01'], clean:[]},
@@ -30,11 +30,12 @@ export const ERRORS = [
 ,
 {id:'article-name', title:'Артикль перед именем', bad:'My friend is an Erich', good:'My friend Erich · Erich is my friend', topic:'articles-1', seen:['2026-11-30'], clean:['2026-12-01']},
 {id:'adj-plural', title:'-s у прилагательного', bad:'My favorites TV series', good:'My favorite TV series', topic:'', seen:['2026-11-30'], clean:['2026-12-01']},
-{id:'be-verb', title:'am / is / are + обычный глагол', bad:'He is lives in Berlin · Erich is works · Those people are work', good:'He lives in Berlin · Erich works · Those people work', topic:'to-be/or-verb', seen:['2026-11-30','2026-12-01'], clean:[]},
-{id:'double-subject', title:'Лишнее it после подлежащего (русское тире)', bad:'My favourite TV series it is Breaking Bad', good:'My favourite TV series is Breaking Bad', topic:'to-be', seen:['2026-12-01'], clean:[]},
+{id:'be-verb', title:'am / is / are + обычный глагол', bad:'He is lives in Berlin · My friend is live in Vienna · Erich is works · Those people are work', good:'He lives in Berlin · Erich works · Those people work', topic:'to-be/or-verb', seen:['2026-11-30','2026-12-01', '2026-12-03'], clean:[]},
+{id:'double-subject', title:'Лишнее it после подлежащего (русское тире)', bad:'My favourite TV series it is Breaking Bad', good:'My favourite TV series is Breaking Bad', topic:'to-be', seen:['2026-12-01'], clean:['2026-12-03']},
 {id:'uncount-a', title:'a / an перед неисчисляемым', bad:'I am listening an ambient music', good:"I'm listening to ambient music", topic:'articles-1', seen:['2026-12-01'], clean:[]},
 {id:'verb-prep', title:'Глагол без своего предлога', bad:'listening an ambient music · watch about RDR2', good:'listening to ambient music · watch a video about RDR2', topic:'', seen:['2026-12-01'], clean:[]},
-{id:'question-form', title:'Форма вопроса и просьбы', bad:"What's do you think…? · May you write…?", good:'What do you think…? · Can you write…?', topic:'', seen:['2026-12-01'], clean:[]}
+{id:'question-form', title:'Форма вопроса и просьбы', bad:"What's do you think…? · May you write…?", good:'What do you think…? · Can you write…?', topic:'', seen:['2026-12-01'], clean:[]},
+{id:'this-that', title:'that вместо this («этот»)', bad:'That question is hard (про вопрос перед глазами)', good:'This question is hard', topic:'demonstratives', seen:['2026-12-03'], clean:[]}
 ];
 
 export const DAILY = [
@@ -44,7 +45,8 @@ export const DAILY = [
 {date:'2026-11-29', tr:null, wu:null, typos:null, tests:98, letter:null, speak:null, min:48},
 {date:'2026-11-30', tr:[3,8], wu:[1,5], typos:1, tests:100, letter:144, speak:67, min:113, ear:23, word:18},
 {date:'2026-12-01', tr:[5,8], wu:[0,5], typos:2, tests:88, letter:152, speak:65, min:100},
-{date:'2026-12-02', tr:null, wu:null, typos:null, tests:null, letter:null, speak:null, min:30}
+{date:'2026-12-02', tr:null, wu:null, typos:null, tests:null, letter:null, speak:null, min:30},
+{date:'2026-12-03', tr:null, wu:[2,5], typos:2, tests:100, letter:null, speak:null, min:22}
 ];
 
 export const SNAPSHOTS = [
@@ -110,6 +112,15 @@ export const XP = [
   [40, 'Дочитал The Elephant Man: первая книга на английском целиком'],
   [10, '30 минут чтения в день, когда сил не было: не ноль'],
   [-25, 'Среда без модуля: тренажёр, письмо, перевод и видео не сделаны'],
+]},
+{date:'2026-12-03', lines:[
+  [8, 'Разминка: 2 из 3 с первой попытки, «My favorite movie is…» без лишнего it'],
+  [10, 'Повтор ошибок 26 ноября: «it is interesting» и «I don’t understand it» теперь верно'],
+  [5, 'Тесты тем this / that и to be: 100%'],
+  [12, 'Повторение фраз: 12 карточек (вспомнил 50%, бонуса нет)'],
+  [10, 'Тренажёр автоматизма 12 минут (цифры не записаны)'],
+  [-10, '«My friend is live»: is + глагол-действие, третий отчёт подряд'],
+  [-20, '22 минуты из 55: перевод, тест дня, письмо, говорение и видео не сделаны'],
 ]}
 ];
 
