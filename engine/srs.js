@@ -18,7 +18,13 @@ export const dueList = () => { const t = today(); return active().filter(k => S.
    Сначала давно просроченные и забытые, новые в конце. «Ещё» добавляет порцию сверх нормы только в этой сессии. */
 export const CAP = 12;
 let extra = 0;
-const doneToday = () => { const t = today(), L = S.srsLog || {}, set = new Set(); for (const k in L) if (+k >= t) set.add(L[k].e); return set; };
+/* Норма считается по учебному дню, а не по календарю: ученик часто занимается после полуночи.
+   Начало дня = последнее «Закончить день» в плане, но не раньше чем GAP назад (если день забыли закрыть). */
+export const GAP = 18 * 3600e3;
+export const normStart = (now = Date.now()) => { let last = 0;
+  for (const k in S.plan || {}) { const c = (S.plan[k] || {}).closed; if (c && c <= now && c > last) last = c; }
+  return Math.max(last, now - GAP); };
+const doneToday = () => { const t = normStart(), L = S.srsLog || {}, set = new Set(); for (const k in L) if (+k >= t) set.add(L[k].e); return set; };
 export const todayList = () => { const left = Math.max(0, CAP + extra - doneToday().size), t = today();
   return active().filter(k => S.srs[k].due <= t).sort((a, b) => !S.srs[a].n - !S.srs[b].n || S.srs[a].due - S.srs[b].due).slice(0, left).map(k => cardMap().get(k)); };
 /* оценки: 0 не вспомнил · 1 частично · 2 с трудом · 3 легко.
