@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T03:11:33.391Z",
+ "built": "2026-12-07T22:57:33.828Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -226,7 +226,30 @@
    "level": "A1",
    "group": "Существительное и слова перед ним",
    "title": "Множественное число: -s, -es, people, children",
-   "ready": false
+   "desc": "Окончания, слова-исключения и что меняется рядом с множественным числом",
+   "file": "content/grammar/A1/plurals.js",
+   "ready": true,
+   "total": 30,
+   "modules": [
+    {
+     "id": "endings",
+     "title": "Окончания: -s, -es, -ies, -ves",
+     "desc": "Как пишется и как звучит",
+     "n": 10
+    },
+    {
+     "id": "irregular",
+     "title": "Без -s: people, children, men",
+     "desc": "Исключения и слова, которых всегда много",
+     "n": 10
+    },
+    {
+     "id": "around",
+     "title": "Что меняется рядом",
+     "desc": "a, is / are, прилагательные, news и money",
+     "n": 10
+    }
+   ]
   },
   {
    "id": "pronouns",
@@ -767,6 +790,27 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-08",
+   "date": "2026-12-08",
+   "type": "regular",
+   "title": "Много: -s, -es, people, children",
+   "focus": "множественное число · a только с одним · news / music / IT без a · my вместо the · сейчас = am + -ing",
+   "related": [
+    "plurals/endings",
+    "plurals/irregular",
+    "plurals/around"
+   ],
+   "file": "content/days/2026/12/08.js",
+   "nTr": 8,
+   "nPh": 3,
+   "hasLetter": true,
+   "hasTasks": true,
+   "tasks": [
+    "Чтение: интенсив + экстенсив",
+    "Shadowing"
+   ]
   }
  ],
  "cards": [
@@ -1445,6 +1489,27 @@
    "ctx": "показываешь гостю место в своей комнате → this",
    "src": "7 декабря · После выходных: «это» в деле",
    "day": "2026-12-07"
+  },
+  {
+   "en": "We're on the same team.",
+   "ru": "Мы в одной команде.",
+   "note": "из твоей сцены Infinity Train. On the team: «в команде»",
+   "src": "8 декабря · Много: -s, -es, people, children",
+   "day": "2026-12-08"
+  },
+  {
+   "en": "I'm not a morning person.",
+   "ru": "Я не жаворонок.",
+   "note": "person = один человек, people = много",
+   "src": "8 декабря · Много: -s, -es, people, children",
+   "day": "2026-12-08"
+  },
+  {
+   "en": "Good things take time.",
+   "ru": "Хорошее требует времени.",
+   "note": "things много → take без -s",
+   "src": "8 декабря · Много: -s, -es, people, children",
+   "day": "2026-12-08"
   }
  ]
 }
