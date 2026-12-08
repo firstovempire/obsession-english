@@ -74,5 +74,18 @@ export function session(items, need) {
   };
 }
 
+/* свайп карточки. dx = сдвиг пальца по горизонтали, px.
+   Меньше tap = касание (перевернуть). Оценка свайпом только у перевёрнутой карточки и дальше порога go:
+   вправо 'ok' (угадал), влево 'no' (не угадал). null = вернуть карточку на место. */
+export const SWIPE = { tap: 6, go: 90 };
+export function swipe(dx, flipped) {
+  const a = Math.abs(dx);
+  if (a < SWIPE.tap) return 'tap';
+  if (!flipped || a <= SWIPE.go) return null;
+  return dx > 0 ? 'ok' : 'no';
+}
+export const tilt = dx => dx / 22;                                    // наклон карточки, градусы
+export const glow = dx => Math.min(1, Math.abs(dx) / SWIPE.go);       // насколько проступает ✓ или ✗
+
 /* повтор слова в разных модулях: build.js отказывается собирать каталог */
 export function dupes(list) { const seen = new Map(), out = []; list.forEach(w => { const k = clean(w.en); if (seen.has(k)) out.push(`${w.en} (уже есть: ${seen.get(k)})`); else seen.set(k, w.day || w.src || '?'); }); return out; }

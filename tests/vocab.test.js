@@ -1,7 +1,7 @@
 // Тесты логики тренажёра слов (engine/vocab-core.js). Запуск: npm test (node --test, без зависимостей).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes } from '../engine/vocab-core.js';
+import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow } from '../engine/vocab-core.js';
 
 const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
 const day = i => D0 + i * DAY;
@@ -108,4 +108,17 @@ test('сессия: промах возвращает карточку, «гон
 test('повтор слова в разных модулях находится', () => {
   assert.deepEqual(dupes([{ en: 'crowd', day: '2026-12-09' }, { en: 'Lawyer' }, { en: 'a crowd', day: '2026-12-10' }]), ['a crowd (уже есть: 2026-12-09)']);
   assert.deepEqual(dupes([{ en: 'still' }, { en: 'steel' }]), []);
+});
+
+test('свайп: касание переворачивает, оценка только у перевёрнутой карточки и дальше порога', () => {
+  assert.equal(swipe(0, false), 'tap');
+  assert.equal(swipe(-5, true), 'tap');
+  assert.equal(swipe(SWIPE.tap, true), null);           // уже не касание, но и не оценка
+  assert.equal(swipe(SWIPE.go, true), null);            // ровно порог — карточка возвращается
+  assert.equal(swipe(SWIPE.go + 1, true), 'ok');
+  assert.equal(swipe(-(SWIPE.go + 1), true), 'no');
+  assert.equal(swipe(300, false), null);                // не перевёрнута — оценки нет
+  assert.equal(tilt(44), 2);
+  assert.equal(glow(SWIPE.go / 2), 0.5);
+  assert.equal(glow(-3 * SWIPE.go), 1);
 });
