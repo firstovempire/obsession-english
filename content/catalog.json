@@ -1,5 +1,5 @@
 {
- "built": "2026-12-07T22:57:33.828Z",
+ "built": "2026-12-08T15:43:13.794Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -811,6 +811,28 @@
     "Чтение: интенсив + экстенсив",
     "Shadowing"
    ]
+  },
+  {
+   "id": "2026-12-09",
+   "date": "2026-12-09",
+   "type": "regular",
+   "title": "Герои, полки и контент",
+   "focus": "heroes, shelves, teeth · content и information без -s · one of my friends works · you need (без are) · there is, а не I have",
+   "related": [
+    "plurals/irregular",
+    "plurals/around",
+    "plurals/endings"
+   ],
+   "file": "content/days/2026/12/09.js",
+   "nTr": 8,
+   "nPh": 3,
+   "hasLetter": true,
+   "hasTasks": true,
+   "tasks": [
+    "Тренажёр автоматизма",
+    "5 своих предложений",
+    "Видео: охота на грамматику"
+   ]
   }
  ],
  "cards": [
@@ -1510,6 +1532,27 @@
    "note": "things много → take без -s",
    "src": "8 декабря · Много: -s, -es, people, children",
    "day": "2026-12-08"
+  },
+  {
+   "en": "Sit tight.",
+   "ru": "Сиди спокойно и жди.",
+   "note": "из Infinity Train: «Sit tight, and I'll…»",
+   "src": "9 декабря · Герои, полки и контент",
+   "day": "2026-12-09"
+  },
+  {
+   "en": "The more, the better.",
+   "ru": "Чем больше, тем лучше.",
+   "note": "рамка the more…, the more: The more people know you, the more clients you have",
+   "src": "9 декабря · Герои, полки и контент",
+   "day": "2026-12-09"
+  },
+  {
+   "en": "I don't like crowds.",
+   "ru": "Я не люблю толпы.",
+   "note": "crowd → crowds: про толпы вообще",
+   "src": "9 декабря · Герои, полки и контент",
+   "day": "2026-12-09"
   }
  ]
 }
