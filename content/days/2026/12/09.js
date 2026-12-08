@@ -250,6 +250,19 @@ phrases: [
 {en:"I don't like crowds.", ru:'Я не люблю толпы.', note:'crowd → crowds: про толпы вообще'}
 ],
 
+vocab: [
+{en:'lawyer', ru:'адвокат, юрист', src:'письмо Mr. X', ex:'In the North End he needs a good lawyer.'},
+{en:'freedom', ru:'свобода', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
+{en:'guilt', ru:'чувство вины', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
+{en:'choice', ru:'выбор', src:'письмо Mr. X', ex:'Can they change your choice?'},
+{en:'decide', ru:'решать, принимать решение', src:'письмо Mr. X', ex:'Who decides which ideas stay in your mind?'},
+{en:'everywhere', ru:'везде', src:'письмо Mr. X', ex:"Other people's opinions are everywhere."},
+{en:'still', ru:'всё ещё', src:'письмо Mr. X', ex:'Do you still use it?'},
+{en:'crowd', ru:'толпа', src:'твоя диктовка', ex:"I don't like crowds."},
+{en:'enough', ru:'достаточно', src:'частотные', ex:"I don't have enough time."},
+{en:'already', ru:'уже', src:'частотные', ex:'I like him already.'}
+],
+
 translate: [
 {ru:'Мой проект создаёт контент и публикует его.', a:['My project creates content and posts it.', 'My project creates content and publishes it.', 'My project makes content and posts it.', 'My project makes content and publishes it.', 'My project creates content and then posts it.', 'My project creates content and shares it.'], note:'It (проект) → -s у обоих глаголов. Content без a и без -s.'},
 {ru:'Нам нужны герои.', a:['We need heroes.', 'We need heroes!'], note:'Hero → heroes. Need сам глагол, без are.'},

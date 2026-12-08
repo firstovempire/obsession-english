@@ -275,6 +275,7 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 @media(prefers-reduced-motion:reduce){.tr.cl-need .chkl label{animation:none}}
 .tr .chk:disabled{opacity:.45;cursor:not-allowed}
 /* повторение: 4 оценки */
+.btns.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .btns.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.btns.g4 .btn{padding-left:6px;padding-right:6px}
 @media(max-width:560px){.btns.g4{grid-template-columns:repeat(2,1fr)}}
 /* мои слова */

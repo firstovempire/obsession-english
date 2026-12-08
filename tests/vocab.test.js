@@ -1,0 +1,111 @@
+// Тесты логики тренажёра слов (engine/vocab-core.js). Запуск: npm test (node --test, без зависимостей).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes } from '../engine/vocab-core.js';
+
+const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
+const day = i => D0 + i * DAY;
+// ответить «легко» в дни i, i+gap… пока запись не уйдёт на отдых
+const easyOn = (r, i) => grade(r, true, day(i) + 1000, day(i));
+
+test('три «легко» подряд в разные дни → отдых 14 дней, потом 45, потом выучено', () => {
+  const r = fresh(D0);
+  assert.equal(easyOn(r, 0).up, 0); assert.equal(r.k, 1); assert.equal(r.due, day(1));
+  assert.equal(easyOn(r, 1).up, 0); assert.equal(r.k, 2); assert.equal(r.due, day(3));
+  assert.equal(easyOn(r, 3).up, 1); assert.equal(r.lv, 1); assert.equal(r.due, day(3 + REST[0]));
+  assert.equal(easyOn(r, 17).up, 1); assert.equal(r.lv, 2); assert.equal(r.due, day(17 + REST[1]));
+  assert.equal(easyOn(r, 62).up, 1); assert.equal(r.lv, 3);
+  assert.equal(easyOn(r, 242).up, 0); assert.equal(r.lv, 3, 'выученное остаётся выученным');
+  assert.equal(STREAK, 3);
+});
+
+test('промах обнуляет серию и ступень, слово вернётся завтра', () => {
+  const r = fresh(D0); easyOn(r, 0); easyOn(r, 1); easyOn(r, 3);
+  assert.equal(r.lv, 1);
+  const g = grade(r, false, day(17) + 5, day(17));
+  assert.deepEqual(g, { counted: true, up: 0 });
+  assert.equal(r.lv, 0); assert.equal(r.k, 0); assert.equal(r.l, 1); assert.equal(r.due, day(18));
+  // промах посреди серии: две «легко» сгорают
+  const q = fresh(D0); easyOn(q, 0); easyOn(q, 1); assert.equal(q.k, 2);
+  grade(q, false, day(3) + 5, day(3));
+  assert.equal(q.k, 0);
+  easyOn(q, 4); easyOn(q, 5); assert.equal(q.lv, 0, 'после промаха снова нужны три «легко» подряд');
+});
+
+test('засчитывается только первый ответ за день: повторы в сессии сроки не двигают', () => {
+  const r = fresh(D0);
+  grade(r, false, day(0) + 10, day(0));
+  const again = grade(r, true, day(0) + 20, day(0));
+  assert.equal(again.counted, false);
+  assert.equal(r.k, 0); assert.equal(r.l, 1); assert.equal(r.n, 1);
+  assert.equal(easyOn(r, 1).counted, true); assert.equal(r.k, 1);
+});
+
+test('«пишу по-английски» закрыт до первого «легко» в «узнаю»', () => {
+  const e = { er: fresh(D0) };
+  assert.equal(unlockRe(e, D0), false);
+  grade(e.er, false, D0 + 1, D0);
+  assert.equal(unlockRe(e, D0), false); assert.equal(e.re, undefined);
+  easyOn(e.er, 1);
+  assert.equal(unlockRe(e, day(1)), true); assert.equal(e.re.due, day(2));
+  assert.equal(unlockRe(e, day(1)), false, 'второй раз не пересоздаёт');
+});
+
+test('сверка: регистр, пробелы, a / the / to не важны, опечатка важна', () => {
+  const w = { en: 'decide', alt: ['make a decision'] };
+  assert.equal(check('  Decide ', w), true);
+  assert.equal(check('to decide', w), true);
+  assert.equal(check('Make a  decision.', w), true);
+  assert.equal(check('decied', w), false);
+  assert.equal(check('', w), false);
+  assert.equal(check('a crowd', { en: 'crowd' }), true);
+  assert.equal(check('crowds', { en: 'crowd' }), false);
+});
+
+test('очередь дня: сначала просроченные, новых не больше нормы, отвеченные сегодня не повторяются', () => {
+  const V = {};
+  for (let i = 0; i < NEW_DAY + 5; i++) V['w' + i] = { er: fresh(D0), t: i };
+  V.old = { er: { lv: 0, k: 1, due: day(-1), n: 1, l: 0 }, t: 100 };
+  V.done = { er: { lv: 0, k: 1, due: D0, n: 1, l: 0, last: D0 + 5 }, t: 101 };
+  const q = todayQueue(V, D0);
+  assert.deepEqual(q[0], { en: 'old', d: 'er' });
+  assert.equal(q.filter(x => x.en.startsWith('w')).length, NEW_DAY);
+  assert.ok(!q.some(x => x.en === 'done'));
+  // 5 новых уже начаты сегодня → новых осталось норма − 5
+  for (let i = 0; i < 5; i++) grade(V['w' + i].er, true, D0 + 9, D0);
+  assert.equal(todayQueue(V, D0).filter(x => x.en.startsWith('w')).length, NEW_DAY - 5);
+});
+
+test('не угаданные и трудные', () => {
+  const V = {
+    a: { er: { lv: 0, k: 0, due: D0, n: 2, l: 1, miss: 5 } },
+    b: { er: { lv: 1, k: 0, due: D0, n: 5, l: 1, miss: 1 } },
+    c: { er: { lv: 0, k: 1, due: D0, n: 4, l: 3, miss: 9 }, re: { lv: 0, k: 0, due: D0, n: 1, l: 0 } },
+  };
+  assert.deepEqual(missedList(V), [{ en: 'c', d: 'er' }, { en: 'a', d: 'er' }]);
+  assert.deepEqual(hardList(V), [{ en: 'c', d: 'er' }]);
+});
+
+test('статус слова и «знаю»', () => {
+  assert.equal(status({ er: fresh(D0) }), 'new');
+  assert.equal(status({ er: { lv: 1, n: 3 } }), 'learning', 'без «пишу» слово не на отдыхе');
+  assert.equal(status({ er: { lv: 2, n: 5 }, re: { lv: 1, n: 3 } }), 'rest');
+  assert.equal(status({ er: { lv: 3, n: 7 }, re: { lv: 3, n: 7 } }), 'learned');
+  assert.equal(isKnown({ er: { lv: 2 }, re: { lv: 0 } }), false);
+  assert.equal(isKnown({ er: { lv: 2 }, re: { lv: 1 } }), true);
+});
+
+test('сессия: промах возвращает карточку, «гонять» требует 2 раза подряд', () => {
+  const s1 = session([{ en: 'a' }, { en: 'b' }], 1);
+  s1.answer(false); assert.equal(s1.left(), 2); assert.equal(s1.next().en, 'b');
+  s1.answer(true); s1.answer(true); assert.equal(s1.left(), 0); assert.equal(s1.answers(), 3);
+  const s2 = session([{ en: 'a' }], 2);
+  s2.answer(true); assert.equal(s2.left(), 1);
+  s2.answer(false); s2.answer(true); assert.equal(s2.left(), 1, 'промах обнуляет серию в сессии');
+  s2.answer(true); assert.equal(s2.left(), 0);
+});
+
+test('повтор слова в разных модулях находится', () => {
+  assert.deepEqual(dupes([{ en: 'crowd', day: '2026-12-09' }, { en: 'Lawyer' }, { en: 'a crowd', day: '2026-12-10' }]), ['a crowd (уже есть: 2026-12-09)']);
+  assert.deepEqual(dupes([{ en: 'still' }, { en: 'steel' }]), []);
+});

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T15:43:13.794Z",
+ "built": "2026-12-08T16:50:06.819Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -1553,6 +1553,78 @@
    "note": "crowd → crowds: про толпы вообще",
    "src": "9 декабря · Герои, полки и контент",
    "day": "2026-12-09"
+  }
+ ],
+ "words": [
+  {
+   "en": "lawyer",
+   "ru": "адвокат, юрист",
+   "src": "письмо Mr. X",
+   "day": "2026-12-09",
+   "ex": "In the North End he needs a good lawyer."
+  },
+  {
+   "en": "freedom",
+   "ru": "свобода",
+   "src": "письмо Mr. X",
+   "day": "2026-12-09",
+   "ex": "Very big questions: God, freedom, guilt."
+  },
+  {
+   "en": "guilt",
+   "ru": "чувство вины",
+   "src": "письмо Mr. X",
+   "day": "2026-12-09",
+   "ex": "Very big questions: God, freedom, guilt."
+  },
+  {
+   "en": "choice",
+   "ru": "выбор",
+   "src": "письмо Mr. X",
+   "day": "2026-12-09",
+   "ex": "Can they change your choice?"
+  },
+  {
+   "en": "decide",
+   "ru": "решать, принимать решение",
+   "src": "письмо Mr. X",
+   "day": "2026-12-09",
+   "ex": "Who decides which ideas stay in your mind?"
+  },
+  {
+   "en": "everywhere",
+   "ru": "везде",
+   "src": "письмо Mr. X",
+   "day": "2026-12-09",
+   "ex": "Other people's opinions are everywhere."
+  },
+  {
+   "en": "still",
+   "ru": "всё ещё",
+   "src": "письмо Mr. X",
+   "day": "2026-12-09",
+   "ex": "Do you still use it?"
+  },
+  {
+   "en": "crowd",
+   "ru": "толпа",
+   "src": "твоя диктовка",
+   "day": "2026-12-09",
+   "ex": "I don't like crowds."
+  },
+  {
+   "en": "enough",
+   "ru": "достаточно",
+   "src": "частотные",
+   "day": "2026-12-09",
+   "ex": "I don't have enough time."
+  },
+  {
+   "en": "already",
+   "ru": "уже",
+   "src": "частотные",
+   "day": "2026-12-09",
+   "ex": "I like him already."
   }
  ]
 }

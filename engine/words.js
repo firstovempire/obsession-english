@@ -1,13 +1,16 @@
 /* Мои слова: счётчик словаря.
    1) Слова из повторения: все слова из карточек (фразы дня, колоды, свои слова), приведённые к простой форме.
       «Знаю» = слово есть хотя бы в одной карточке, которая держится неделю и дольше (ступень LEARNED+).
-   2) Свои слова: ученик добавляет слово с переводом и местом, где встретил. Оно сразу становится карточкой повторения.
+   2) Свои слова: ученик добавляет слово с переводом и местом, где встретил. Оно идёт в тренажёр слов (vocab.js).
+   3) Слова тренажёра: «знаю», когда слово держится в направлении «пишу» (ступень 1+).
       Хранятся в S.words[en] = {ru, src, t, day}.
-   3) Тест словарного запаса раз в месяц: метод «да / нет» с несуществующими словами (Meara).
+   4) Тест словарного запаса раз в месяц: метод «да / нет» с несуществующими словами (Meara).
       6 частотных полос по ~1000 слов, по 20 слов в каждой, плюс 24 выдуманных слова для поправки на угадывание.
       Результат в S.vtest[дата] = {est, bands, fa}. Оценка примерная, ±500. */
 import { S, save, CAT, route, show, crumbs, esc, today, DAY, dayName, iso } from './core.js';
-import { cardMap, resetCards, active, LEARNED, enroll } from './srs.js';
+import { cardMap, active, LEARNED } from './srs.js';
+import { wordMap, enrollWords, knownWords, learningWords } from './vocab.js';
+import { status } from './vocab-core.js';
 
 export const GOAL = 4000, GOAL_DATE = '2027-11-30';
 
@@ -40,6 +43,8 @@ export function vocab() {
   const m = cardMap(), known = new Set(), seen = new Set();
   active().forEach(k => { const r = S.srs[k], c = m.get(k); if (!c) return; const ws = wordsOf(c.en);
     ws.forEach(w => { seen.add(w); if (r.b >= LEARNED) known.add(w); }); });
+  knownWords().forEach(en => wordsOf(en).forEach(w => { seen.add(w); known.add(w); }));
+  learningWords().forEach(en => wordsOf(en).forEach(w => seen.add(w)));
   const learning = new Set([...seen].filter(w => !known.has(w)));
   return { known, learning, all: seen };
 }
@@ -53,9 +58,9 @@ export function snapshot() {
 /* ---------- свои слова ---------- */
 export function addWord(en, ru, src, day) {
   en = en.trim().replace(/\s+/g, ' '); ru = ru.trim(); if (!en || !ru) return 'Нужно и слово, и перевод.';
-  if (cardMap().has(en)) return 'Такая карточка уже есть в повторении.';
+  if (wordMap().has(en)) return 'Это слово уже есть в тренажёре.';
   (S.words || (S.words = {}))[en] = { ru, src: (src || '').trim(), t: Date.now(), day: day || iso(new Date()) };
-  resetCards(); enroll([{ en }], today() + DAY); save(); return '';
+  save(); enrollWords(); return '';
 }
 export const wordsSince = from => Object.entries(S.words || {}).filter(([, w]) => w.t > from).map(([en, w]) => `${en} — ${w.ru}${w.src ? ' (' + w.src + ')' : ''}`);
 
@@ -95,7 +100,7 @@ function testPage() {
 }
 
 /* ---------- страница ---------- */
-const STATUS = r => !r ? ['нет', ''] : r.off ? ['убрана', 'mid'] : !r.n ? ['новая', ''] : r.b >= LEARNED ? ['знаю', 'ok'] : ['учу', 'mid'];
+const STATUS = e => ({ new: ['новое', ''], learning: ['учу', 'mid'], rest: ['на отдыхе', 'ok'], learned: ['выучено', 'ok'] })[status(e)] || ['нет', ''];
 function page() {
   const v = vocab(), n = snapshot(), lt = lastTest(), H = S.whist || {}, hk = Object.keys(H).sort();
   const wk = hk.filter(k => k <= iso(new Date(Date.now() - 7 * DAY))).pop(), grow = wk != null ? n - H[wk] : null;
@@ -115,11 +120,11 @@ function page() {
     ${stale ? '<br><b>Пора пройти.</b>' : ''} <a class="btn sm ${stale ? '' : 'alt'}" href="#/words/test" style="margin-left:6px">Пройти тест</a></div>
 
   <h2>Добавить слово</h2>
-  <p class="mute">Встретил незнакомое слово в мультике, книге или письме? Добавь: оно станет карточкой повторения с завтрашнего дня. Перевод бери из словаря, я проверю его по отчёту. Лучше добавлять с куском фразы: не <i>palate</i>, а <i>a gross palate</i>.</p>
+  <p class="mute">Встретил незнакомое слово в мультике, книге или письме? Добавь: оно сразу попадёт в <a href="#/vocab">тренажёр слов</a>. Перевод бери из словаря, я проверю его по отчёту. Лучше добавлять с куском фразы: не <i>palate</i>, а <i>a gross palate</i>.</p>
   <div class="wadd"><input class="inp" id="wen" placeholder="по-английски: a gross palate" autocomplete="off" spellcheck="false"><input class="inp" id="wru" placeholder="перевод: отвратительный вкус" autocomplete="off"><input class="inp" id="wsrc" placeholder="где встретил: Infinity Train, 2 серия" autocomplete="off"><button class="btn" id="wgo">Добавить</button></div>
   <p class="mute" id="wmsg" aria-live="polite"></p>
 
-  ${own.length ? `<h2>Мои добавленные (${own.length})</h2><table class="ex">${own.map(([en, w]) => { const [t, c] = STATUS(S.srs[en]); return `<tr><td><b>${esc(en)}</b><small class="mute">${esc(w.ru)}${w.src ? ' · ' + esc(w.src) : ''}</small></td><td style="width:1%;white-space:nowrap"><span class="pill ${c}">${t}</span> <button class="ico" data-del="${esc(en)}" title="Удалить слово">✕</button></td></tr>`; }).join('')}</table>` : ''}
+  ${own.length ? `<h2>Мои добавленные (${own.length})</h2><table class="ex">${own.map(([en, w]) => { const [t, c] = STATUS((S.vocab || {})[en]); return `<tr><td><b>${esc(en)}</b><small class="mute">${esc(w.ru)}${w.src ? ' · ' + esc(w.src) : ''}</small></td><td style="width:1%;white-space:nowrap"><span class="pill ${c}">${t}</span> <button class="ico" data-del="${esc(en)}" title="Удалить слово">✕</button></td></tr>`; }).join('')}</table>` : ''}
 
   <details><summary>Как считается</summary><p><b>Знаю из повторения</b>: все слова из карточек (фразы дня, колоды, свои слова), приведённые к простой форме (likes, liked → like). Слово знаю, если оно есть хотя бы в одной карточке, которая держится неделю и дольше. Служебные слова (the, is, to) тоже считаются, это часть словаря.</p>
   <p><b>Тест</b>: 120 слов из 6 частотных полос (самые частые 1000, следующие 1000 и т. д.) и 24 выдуманных. Доля знакомых в каждой полосе × 1000 с поправкой на угаданные выдуманные. Оценка примерная, ±500, но рост от месяца к месяцу она показывает честно.</p></details>
@@ -129,6 +134,6 @@ function page() {
   const go = () => { const e = addWord(en.value, ru.value, src.value); if (e) { msg.textContent = e; return; } const w = en.value.trim(); en.value = ru.value = ''; page(); document.getElementById('wmsg').textContent = `Добавлено: ${w}. Источник остаётся заполненным для следующего слова.`; document.getElementById('wsrc').value = src.value; document.getElementById('wen').focus(); };
   document.getElementById('wgo').onclick = go;
   [en, ru, src].forEach(x => x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
-  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const k = b.dataset.del; if (!confirm(`Удалить «${k}» из своих слов и из повторения?`)) return; delete S.words[k]; delete S.srs[k]; resetCards(); save(); page(); });
+  document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const k = b.dataset.del; if (!confirm(`Удалить «${k}» из своих слов и из повторения?`)) return; delete S.words[k]; if (S.vocab) delete S.vocab[k]; save(); page(); });
 }
 export function register() { route(/^words$/, page); route(/^words\/test$/, testPage); }

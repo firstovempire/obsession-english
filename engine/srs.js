@@ -3,12 +3,10 @@
 import { S, save, CAT, DAY, today, route, show, crumbs, esc, norm, diff, say, sayBtns, wireCommon } from './core.js';
 
 export const STEPS = [1, 3, 7, 16, 35, 90], LEARNED = 3;
-/* карточки = контент (CAT.cards) + свои слова ученика (S.words, страница «Мои слова»). Контент важнее при совпадении.
-   Кэш пересобирается, когда меняется число своих слов (в том числе после синхронизации). */
-let map = null, mapN = -1;
+/* карточки = контент (CAT.cards). Свои слова ученика (S.words) с 09.12 идут в тренажёр слов (vocab.js), а не сюда. */
+let map = null;
 export const resetCards = () => { map = null; };
-const own = () => Object.entries(S.words || {}).map(([en, w]) => ({ en, ru: w.ru, src: 'Мои слова', note: w.src ? 'встретил: ' + esc(w.src) : '', own: 1 }));
-export const cardMap = () => { const n = Object.keys(S.words || {}).length; if (!map || n !== mapN) { mapN = n; map = new Map([...own(), ...CAT.cards].map(c => [c.en, c])); } return map; };
+export const cardMap = () => { if (!map) map = new Map(CAT.cards.map(c => [c.en, c])); return map; };
 export function enroll(cards, when) { let ch = false; cards.forEach(c => { if (!S.srs[c.en]) { S.srs[c.en] = { b: 0, due: when, l: 0, n: 0 }; ch = true; } }); if (ch) save(); }
 export const enrollDecks = () => enroll(CAT.cards.filter(c => !c.day), today());
 export const enrollDay = id => enroll(CAT.cards.filter(c => c.day === id), today() + DAY);

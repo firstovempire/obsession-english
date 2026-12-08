@@ -1,0 +1,78 @@
+/* Тренажёр слов: чистая логика без DOM и без хранилища, её проверяют тесты tests/vocab.test.js.
+   У слова два направления: er (видишь английское, вспоминаешь перевод) и re (видишь русское, пишешь английское).
+   Запись направления: {lv, k, due, n, l, last, miss, first}
+     lv: 0 учу · 1 на отдыхе 14 дней · 2 на отдыхе 45 дней · 3 выучено (проверка раз в полгода)
+     k: «легко» подряд, считается только первый ответ за день
+     due: с какого дня (полночь, мс) направление снова к повтору · n: засчитанных ответов · l: промахов всего
+     last: время последнего засчитанного ответа · miss: время последнего промаха · first: время первого ответа */
+export const DAY = 864e5;
+export const STREAK = 3;                 // столько «легко» подряд (в разные дни) → слово уходит на отдых
+export const LEARN_GAP = [0, 1, 2];      // пока учишь: после k-го «легко» подряд слово вернётся через LEARN_GAP[k] дней
+export const REST = [14, 45, 180];       // отдых после ступеней 1, 2, 3
+export const NEW_DAY = 12;               // новых слов в день, не больше
+export const DIRS = ['er', 're'];
+
+export const fresh = due => ({ lv: 0, k: 0, due, n: 0, l: 0 });
+
+/* Оценка ответа. Засчитывается только первый ответ направления за день (dayStart = полночь учебного дня):
+   повторные ответы в тот же день (возврат в сессии, «гонять не угаданные») сроки не двигают.
+   Возвращает {counted, up}: up = 1, если слово перешло на следующую ступень (ушло на отдых или выучено). */
+export function grade(rec, easy, now, dayStart) {
+  if (rec.last >= dayStart) return { counted: false, up: 0 };
+  rec.n = (rec.n || 0) + 1; rec.last = now; if (!rec.first) rec.first = now;
+  if (!easy) { rec.l = (rec.l || 0) + 1; rec.miss = now; rec.lv = 0; rec.k = 0; rec.due = dayStart + DAY; return { counted: true, up: 0 }; }
+  if (rec.lv === 0) {
+    rec.k = (rec.k || 0) + 1;
+    if (rec.k < STREAK) { rec.due = dayStart + LEARN_GAP[rec.k] * DAY; return { counted: true, up: 0 }; }
+    rec.lv = 1; rec.k = 0; rec.due = dayStart + REST[0] * DAY; return { counted: true, up: 1 };
+  }
+  const was = rec.lv; rec.lv = Math.min(rec.lv + 1, 3); rec.due = dayStart + REST[rec.lv - 1] * DAY;
+  return { counted: true, up: rec.lv > was ? 1 : 0 };
+}
+
+/* «Пишу по-английски» открывается после первого «легко» в «узнаю»: сначала узнать слово, потом вспомнить самому */
+export function unlockRe(entry, dayStart) { if (!entry.re && entry.er && entry.er.k + entry.er.lv > 0) { entry.re = fresh(dayStart + DAY); return true; } return false; }
+
+/* сверка написанного: регистр, пробелы, знаки и служебное начало (a, an, the, to) не важны, буквы важны */
+const clean = s => String(s).toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' -]+/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(a|an|the|to) /, '');
+export function check(input, word) { const v = clean(input); return !!v && [word.en, ...(word.alt || [])].some(x => clean(x) === v); }
+
+/* очереди. V = {en: {er, re, t}}, words = Map(en → слово). Элемент очереди: {en, d} */
+const recs = (V, f) => { const out = []; for (const en in V) for (const d of DIRS) { const r = V[en][d]; if (r && f(r, en)) out.push({ en, d, r }); } return out; };
+export const isNew = r => !r.n;
+/* на сегодня: все, у кого подошёл срок; новые (ещё ни разу не отвеченные) не больше NEW_DAY за день */
+export function todayQueue(V, dayStart) {
+  const due = recs(V, r => r.due <= dayStart && !isNew(r) && !(r.last >= dayStart)).sort((a, b) => a.r.due - b.r.due);
+  const introduced = recs(V, (r, en) => r.first >= dayStart && V[en].er === r).length;
+  const fresh = recs(V, r => isNew(r) && r.due <= dayStart).sort((a, b) => (V[a.en].t || 0) - (V[b.en].t || 0));
+  const newEr = fresh.filter(x => x.d === 'er').slice(0, Math.max(0, NEW_DAY - introduced)), newRe = fresh.filter(x => x.d === 're');
+  return [...due, ...newRe, ...newEr].map(({ en, d }) => ({ en, d }));
+}
+/* не угаданные: промахнулся и ещё не заработал отдых заново */
+export const missedList = V => recs(V, r => r.lv === 0 && r.l > 0).sort((a, b) => b.r.miss - a.r.miss).map(({ en, d }) => ({ en, d }));
+/* трудные: 3 промаха и больше за всё время */
+export const hardList = V => recs(V, r => r.l >= 3).sort((a, b) => b.r.l - a.r.l).map(({ en, d }) => ({ en, d }));
+/* статус слова целиком: знаю = вспоминаю сам (re) и это уже держится (ступень ≥ 1) */
+export function status(e) {
+  if (!e || !e.er || isNew(e.er)) return 'new';
+  const lv = Math.min(e.er.lv, e.re ? e.re.lv : 0);
+  return lv >= 3 ? 'learned' : lv >= 1 ? 'rest' : 'learning';
+}
+export const isKnown = e => !!(e && e.re && e.re.lv >= 1);
+
+/* сессия: ответил «легко» нужное число раз подряд → карточка уходит из сессии; промах → вернётся через 3 карточки.
+   need = 1 для дневной нормы, 2 для «гонять не угаданные». */
+export function session(items, need) {
+  const q = items.map(x => ({ ...x, s: 0 })); let answers = 0;
+  return {
+    next: () => q[0] || null,
+    left: () => q.length,
+    answers: () => answers,
+    answer(easy) { const c = q.shift(); if (!c) return; answers++;
+      if (easy) { c.s++; if (c.s < need) q.splice(Math.min(3, q.length), 0, c); }
+      else { c.s = 0; q.splice(Math.min(3, q.length), 0, c); } },
+  };
+}
+
+/* повтор слова в разных модулях: build.js отказывается собирать каталог */
+export function dupes(list) { const seen = new Map(), out = []; list.forEach(w => { const k = clean(w.en); if (seen.has(k)) out.push(`${w.en} (уже есть: ${seen.get(k)})`); else seen.set(k, w.day || w.src || '?'); }); return out; }

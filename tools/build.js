@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { dupes } from '../engine/vocab-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = p => path.join(ROOT, 'content', p);
@@ -63,7 +64,7 @@ const ordered = roadmap.map(r => topicIndex[r.id] || { ...r, ready: false })
 
 /* ---------- модули дня ---------- */
 const refOk = r => { const [tid, mid] = r.split('/'), t = topicIndex[tid]; return t && (!mid || mid === 'exam' || t.modules.some(m => m.id === mid)); };
-const days = [], cards = [], seenCards = new Map();
+const days = [], cards = [], seenCards = new Map(), words = [];
 const addCard = (c, src, where, day) => {
   if (!c.en || !c.ru) return err(where, 'карточка без en или ru');
   const k = norm(c.en);
@@ -101,13 +102,20 @@ for (const f of walk(C('days')).sort()) {
   });
   const label = `${+m[3]} ${MONG[+m[2] - 1]} · ${d.title}`;
   (d.phrases || []).forEach(p => addCard(p, label, where, date));
+  /* слова тренажёра: {en, ru, src?, ex?, alt?} */
+  (d.vocab || []).forEach((w, i) => {
+    if (!w.en || !w.ru) return err(where, `слово ${i + 1}: нужны en и ru`);
+    words.push({ en: w.en, ru: w.ru, src: w.src || label, day: date, ...(w.ex ? { ex: w.ex } : {}), ...(w.alt ? { alt: w.alt } : {}) });
+  });
   days.push({ id: date, date, type: d.type, title: d.title, focus: d.focus || '', related: d.related || [], file: where,
     nTr: (d.translate || []).length, nPh: (d.phrases || []).length, hasLetter: !!d.letter, hasTasks: !!(d.tasks && d.tasks.length), tasks: (d.tasks || []).map(t => t.block), ...(d.plan ? { plan: d.plan } : {}) });
 }
 
+dupes(words).forEach(x => err('слова', 'слово уже было в другом модуле: ' + x));
+
 /* ---------- итог ---------- */
 warns.forEach(w => console.log(w));
 if (errors.length) { errors.forEach(e => console.log(e)); console.log(`\nОшибок: ${errors.length}. Каталог НЕ обновлён.`); process.exit(1); }
-const catalog = { built: new Date().toISOString(), groups: GROUPS, levels: LV, grammar: ordered, days, cards };
+const catalog = { built: new Date().toISOString(), groups: GROUPS, levels: LV, grammar: ordered, days, cards, words };
 fs.writeFileSync(C('catalog.json'), JSON.stringify(catalog, null, 1) + '\n');
-console.log(`✓ Каталог собран: тем ${grammar.length} готово из ${ordered.length}, вопросов ${grammar.reduce((a, g) => a + g.total, 0)}, дней ${days.length}, карточек ${cards.length}.`);
+console.log(`✓ Каталог собран: тем ${grammar.length} готово из ${ordered.length}, вопросов ${grammar.reduce((a, g) => a + g.total, 0)}, дней ${days.length}, карточек ${cards.length}, слов ${words.length}.`);

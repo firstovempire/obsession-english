@@ -5,7 +5,8 @@ import { modScore, mastery, topicEntry, PASS, testRuns } from './grammar.js';
 import { planReport, factMin, readingNow } from './method.js';
 import { RETRO_Q } from '../content/method/guides.js';
 import { dynamicsHtml } from './dynamics.js';
-import { vocab, lastTest, wordsSince, snapshot } from './words.js';
+import { vocab, lastTest, wordsSince, snapshot, addWord } from './words.js';
+import { enrollWords, dueCount, vocabReport } from './vocab.js';
 
 const TYPE = { regular: '', review: 'обзор недели', snapshot: 'срез месяца' };
 export const dayState = id => S.days[id];
@@ -143,7 +144,7 @@ function trackTime(id, s) {
     if (++n % 6 === 0) save();
   }, 5000);
 }
-const SEC_T = { dyn: 'Итоги и динамика', tk: 'Задания блоков (без поля)', rev: 'Повторение (раздел)', wu: 'Разминка', err: 'Разбор ошибок', th: 'Грамматика дня', qz: 'Тест дня', ph: 'Фразы', tr: 'Перевод', let: 'Письмо Mr. X (чтение)', wr: 'Письмо (ответ)', sp: 'Говорение', th2: 'Думать на английском', rep: 'Отчёт' };
+const SEC_T = { dyn: 'Итоги и динамика', tk: 'Задания блоков (без поля)', rev: 'Повторение (раздел)', wu: 'Разминка', err: 'Разбор ошибок', th: 'Грамматика дня', qz: 'Тест дня', ph: 'Фразы', vw: 'Слова дня', tr: 'Перевод', let: 'Письмо Mr. X (чтение)', wr: 'Письмо (ответ)', sp: 'Говорение', th2: 'Думать на английском', rep: 'Отчёт' };
 function timeReport(d, s) {
   const T = s.ts || {}, keys = Object.keys(T).filter(k => T[k] >= 30).sort((a, b) => T[b] - T[a]);
   if (!keys.length) return 'Время по разделам: нет данных';
@@ -209,7 +210,7 @@ async function dayPage(id, to) {
   const meta = CAT.days.find(x => x.id === id); if (!meta) return archive();
   loading(); const d = (await loadModule(meta.file)).default;
   const s = S.days[id] || (S.days[id] = { tr: {}, wu: {}, speak: '', write: '', hard: '', min: '' }); save();
-  enrollDay(id);
+  enrollDay(id); enrollWords();
   d._eod = await pickEod(d, s);
   d._rep = await pickRetries(d, s, 'rpSrc', 2, 3, d._eod ? d._eod.map(x => x.src) : []);
   const G = g => `<button class="ico gbtn" data-guide="${g}">? как делать</button>`;
@@ -232,6 +233,13 @@ async function dayPage(id, to) {
   if (d.quiz && d.quiz.length) sec('qz', 'Тест дня', 'проверить', `<p class="mute">Вопросы новые и собраны по твоим ошибкам. В каждом много вариантов, порядок меняется. Засчитывается первый клик: сначала найди главный глагол и подумай, потом жми.</p>${d.quiz.map((q, i) => `<div class="qz" data-i="${i}"><p class="trq"><span class="mute">${i + 1}.</span> ${qzText(q)}</p>${q.hint ? `<p class="mute">${q.hint}</p>` : ''}<div class="opts ${qzLong(q) ? 'long' : ''}"></div><div class="trfb"></div></div>`).join('')}`);
   if (d.phrases) sec('ph', 'Фразы дня', 'выучить', `<p class="mute">Послушай каждую, повтори вслух 3 раза с той же интонацией. Специально не зубри: с завтрашнего дня они будут приходить в повторение.</p><table class="ex ph">` +
     d.phrases.map(p => `<tr><td><b>${esc(p.en)}</b>${p.note ? `<small class="mute">${p.note}</small>` : ''}</td><td>${esc(p.ru)}</td><td class="say">${sayBtns(p.en)}</td></tr>`).join('') + '</table>');
+  /* слова дня: из письма Mr. X и частотные; сразу в тренажёре. Своё слово из книги или видео добавляется здесь же */
+  const own = Object.entries(S.words || {}).filter(([, w]) => w.day === id);
+  if (d.vocab || d.date >= '2026-12-09') sec('vw', 'Слова дня', 'выучить', `<p class="mute">Новые слова попадают в <a href="#/vocab">тренажёр слов</a> сами: сначала «узнаю», потом «пишу». Прочитай их вслух один раз, зубрить не надо.</p>${(d.vocab || []).length ? `<table class="ex ph">${d.vocab.map(w => `<tr><td><b>${esc(w.en)}</b>${w.ex ? `<small class="mute">${esc(w.ex)}</small>` : ''}</td><td>${esc(w.ru)}<small class="mute">${esc(w.src || '')}</small></td><td class="say">${sayBtns(w.en)}</td></tr>`).join('')}</table>` : ''}
+    <h3>Своё слово из книги, видео или письма</h3><p class="mute">Незнакомое слово, которое хочешь знать. Лучше с куском фразы: не <i>tight</i>, а <i>sit tight</i>. Перевод я проверю по отчёту.</p>
+    <div class="wadd"><input class="inp" id="ven" placeholder="по-английски" autocomplete="off" spellcheck="false"><input class="inp" id="vru" placeholder="перевод" autocomplete="off"><input class="inp" id="vsrc" placeholder="где встретил: Phantom, глава 2" autocomplete="off"><button class="btn" id="vgo">Добавить</button></div><p class="mute" id="vmsg" aria-live="polite"></p>
+    ${own.length ? `<p class="mute">Добавил сегодня: ${own.map(([en, w]) => esc(en) + ' — ' + esc(w.ru)).join(' · ')}</p>` : ''}
+    <div class="btns sm"><a class="btn" href="#/vocab">Открыть тренажёр${dueCount() ? ': ' + dueCount() : ''}</a></div>`);
   if (d.translate) sec('tr', 'Переведи сам', 'применить', `<p class="mute">Предложения новые, их не было ни в теории, ни во фразах. Пиши по-английски без подсказок. Enter = проверить. Если написал по-другому, но уверен, что верно, отметь это, а я проверю в отчёте.</p>${trHtml(d.translate, 'tr', s, d.checklist !== false)}`);
   if (d.letter) sec('let', 'Письмо от ' + esc(d.letter.from), 'читать', `<p class="mute">Mr. X это вымышленный собеседник, с которым ты переписываешься. Прочитай письмо вслух. Сначала попробуй понять без словарика.</p>
     <div class="letter"><p>${esc(d.letter.text).replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br>')}</p><div class="btns sm">${sayBtns(d.letter.text)}</div></div>
@@ -284,6 +292,9 @@ async function dayPage(id, to) {
   /* свёрнутый раздел раскрывается кликом по шапке */
   document.querySelectorAll('.sec > h2 .st').forEach(t => t.onclick = () => { const el = t.closest('.sec'); if (!el.classList.contains('dn')) return; el.classList.toggle('open'); t.setAttribute('aria-expanded', el.classList.contains('open')); });
   paintMarks();
+  { const en = document.getElementById('ven'), ru = document.getElementById('vru'), src = document.getElementById('vsrc'), msg = document.getElementById('vmsg');
+    const add = () => { const e = addWord(en.value, ru.value, src.value, id); if (e) { msg.textContent = e; return; } msg.textContent = `Добавлено: ${en.value.trim()}. Уже в тренажёре.`; en.value = ru.value = ''; en.focus(); };
+    if (en) { document.getElementById('vgo').onclick = add; [en, ru, src].forEach(x => x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }); } }
   /* разминка и перевод отмечаются сами, когда проверено каждое предложение */
   const autoMark = () => ['wu', 'tr', 'eo'].forEach(key => { const items = key === 'wu' ? (d.warmup || []).concat(d._rep || []) : key === 'eo' ? d._eod : d.translate; const bb = key === 'wu' ? Object.assign({}, s.wu, ...Object.entries(s.rp || {}).map(([j, v]) => ({ [(d.warmup || []).length + +j]: v }))) : null; if (!items || !items.length || marks[key]) return; const b = bb || s[key] || {}; if (items.every((_, i) => b[i] && b[i].ok != null)) { const el = document.getElementById('s-' + key); el.classList.add('open'); setMark(key, true); } });
   const ownMin = () => { const n = parseInt(s.min); return isNaN(n) ? null : n; }, minutes = () => ownMin() ?? factMin(d.date);
@@ -341,7 +352,7 @@ async function dayPage(id, to) {
       (d._eod ? `\n--- Ошибка дня (из ${d._eod[0].from}) ---\nТогда: ${d._eod[0].bad}\n${trReport(d._eod, s.eo)}\n` : '') +
       (d.warmup && d.warmup.length ? `\n--- Разминка ---\n${trReport(d.warmup, s.wu)}\n` : '') +
       (d._rep ? `\n--- Повтор своих ошибок (3+ дня) ---\n${d._rep.map((e, i) => `${i + 1}) ${e.from}, тогда: ${e.bad}`).join('\n')}\n${trReport(d._rep, s.rp)}\n` : '') +
-      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + (d.quiz && d.quiz.length ? `\n--- Тест дня ---\n${qzReport(d.quiz, s.qz)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${wordsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
+      (d.translate && d.translate.length ? `\n--- Перевод ---\n${trReport(d.translate, s.tr)}\n` : '') + (d.quiz && d.quiz.length ? `\n--- Тест дня ---\n${qzReport(d.quiz, s.qz)}\n` : '') + `\n--- Тесты ---\n${tests || '—'}${d.write || s.write ? `\n\n--- Письмо${d.letter ? ' (ответ ' + d.letter.from + ')' : ''} ---\n${s.write || '—'}` : ''}${d.speak || s.speak ? `\n\n--- Говорение (диктовка) ---\n${s.speak || '—'}` : ''}${tk ? `\n\n--- Задания блоков ---\n${tk}` : ''}${vid}${read}${retro}\n\n--- Трудно / заметки ---\n${s.hard || '—'}\n\n${srsReport(prevCopy(id, s))}\n\n${vocabReport(prevCopy(id, s))}\n\n${wordsReport(prevCopy(id, s))}\n\n${timeReport(d, s)}` + (planReport(d.date) ? `\n\n${planReport(d.date)}` : '') + (miss.length ? `\n\nНе заполнено: ${miss.join('; ')}` : '');
     copyText(txt, document.getElementById('copied'));
   };
 }
