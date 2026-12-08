@@ -1,7 +1,7 @@
 // Тесты логики тренажёра слов (engine/vocab-core.js). Запуск: npm test (node --test, без зависимостей).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS } from '../engine/vocab-core.js';
+import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom } from '../engine/vocab-core.js';
 
 const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
 const day = i => D0 + i * DAY;
@@ -162,4 +162,16 @@ test('повтор месяца: первые 7 дней, только прош�
   assert.equal(monthReviewDue('2027-02-02', {}, m), null);          // в январе слов не было
   assert.equal(monthReviewDue('2026-12-05', {}, new Set(['2026-11'])), '2026-11');
   assert.ok(TAGS.length >= 8 && new Set(TAGS).size === TAGS.length);
+});
+
+test('случайная подборка: ровно n разных, не больше списка, ноль и мусор — пусто', () => {
+  const L = Array.from({ length: 30 }, (_, i) => 'w' + i);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const a = pickRandom(L, 20, rnd);
+  assert.equal(a.length, 20); assert.equal(new Set(a).size, 20); assert.ok(a.every(x => L.includes(x)));
+  assert.notDeepEqual(a, L.slice(0, 20));                         // перемешано, а не первые 20
+  assert.equal(pickRandom(L, 99, rnd).length, 30);
+  assert.deepEqual(pickRandom(L, 0, rnd), []); assert.deepEqual(pickRandom(L, 'abc', rnd), []); assert.deepEqual(pickRandom(L, -5, rnd), []);
+  assert.deepEqual(pickRandom(['x', 'y'], 2, () => 0.999).sort(), ['x', 'y']);   // край генератора
+  assert.deepEqual(L, Array.from({ length: 30 }, (_, i) => 'w' + i));            // исходный список не тронут
 });

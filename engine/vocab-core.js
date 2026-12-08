@@ -114,3 +114,10 @@ export function monthReviewDue(todayIso, done, months) {
 
 /* повтор слова в разных модулях: build.js отказывается собирать каталог */
 export function dupes(list) { const seen = new Map(), out = []; list.forEach(w => { const k = clean(w.en); if (seen.has(k)) out.push(`${w.en} (уже есть: ${seen.get(k)})`); else seen.set(k, w.day || w.src || '?'); }); return out; }
+
+/* случайная подборка: n разных элементов из list (Фишер — Йейтс). rnd — генератор [0, 1), в тестах подменяется */
+export function pickRandom(list, n, rnd = Math.random) {
+  const a = list.slice(), k = Math.max(0, Math.min(Math.floor(n) || 0, a.length));
+  for (let i = 0; i < k; i++) { const j = i + Math.floor(rnd() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, k);
+}

@@ -3,7 +3,7 @@
    Слова = CAT.words (поле vocab в модулях дня) + свои слова S.words (вкладка «Словарь», модуль дня).
    Прогресс: S.vocab[en] = {er, re, t}; журнал ответов S.vlog[время] = {e, d, g, c, up} (60 дней). */
 import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName } from './core.js';
-import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, NEW_DAY, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue } from './vocab-core.js';
+import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, NEW_DAY, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom } from './vocab-core.js';
 
 const V = () => S.vocab || (S.vocab = {});
 /* все слова: из модулей и свои. Свои с теми же en перекрываются словами модуля */
@@ -48,6 +48,7 @@ const KIND = {
   month: k => monName(k.slice(0, 4), k.slice(5, 7)),
   tag: k => 'Тема: ' + k,
   all: () => 'Все слова и фразы',
+  rand: k => 'Случайные: ' + k,
 };
 function setWords(kind, key) {
   const ws = enrolled(); if (kind === 'all') return ws.map(w => w.en);
@@ -66,8 +67,15 @@ function sets() {
   const block = (h, kind, n) => { const e = [...C[kind]].slice(0, n); return e.length ? `<h2>${h}</h2><div class="list">${e.map(([k, ens]) => row(kind, k, ens)).join('')}</div>` : ''; };
   show(`${vtabs('vocab/sets')}<h1>Коллекции</h1>${monthBanner()}
   <p class="mute">Гоняй любой набор карточками сколько хочешь: слово уходит из прогона после двух «угадал» подряд. Засчитывается первый ответ слова за день, как в тренировке. Раз в месяц, в первые 7 дней, прогони все слова прошлого месяца.</p>
-  ${ws.length ? `<div class="list">${row('all', 'все', ws.map(w => w.en))}</div>` : '<p>Пока пусто: слова появятся с модулем дня.</p>'}
+  ${ws.length ? `<div class="rule vrand"><b>Случайные.</b> Перемешать все слова и фразы и взять столько, сколько скажешь:
+    <span class="vrrow"><input class="inp" id="rn" type="number" min="1" max="${ws.length}" inputmode="numeric" value="${Math.min(S.vrand || 20, ws.length)}"><span class="mute">из ${ws.length}</span>${[10, 20, 30].map(n => `<button class="btn sm alt" data-rn="${n}">${n}</button>`).join('')}<button class="btn sm" id="rgo">Гонять</button></span></div>
+  <div class="list">${row('all', 'все', ws.map(w => w.en))}</div>` : '<p>Пока пусто: слова появятся с модулем дня.</p>'}
   ${block('Месяцы', 'month', 24)}${block('Недели', 'week', 8)}${block('Дни', 'day', 14)}${block('Темы', 'tag', 99)}`, cr('коллекции'));
+  const rn = document.getElementById('rn'); if (!rn) return;
+  const go = () => { const n = Math.max(1, Math.min(ws.length, Math.floor(+rn.value) || 20)); S.vrand = n; save(); location.hash = '#/vocab/set/rand/' + n; };
+  document.getElementById('rgo').onclick = go;
+  rn.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
+  document.querySelectorAll('[data-rn]').forEach(b => b.onclick = () => { rn.value = b.dataset.rn; go(); });
 }
 
 function counts() {
@@ -102,7 +110,8 @@ function run(mode, kind, key) {
   enrollWords(); const m = wordMap();
   if (mode === 'set') key = decodeURIComponent(key || '');
   const M = mode === 'set' ? { t: KIND[kind](key), need: 2, month: kind === 'month' ? key : null,
-    list: () => setWords(kind, key).flatMap(en => [{ en, d: 'er' }, ...(V()[en].re ? [{ en, d: 're' }] : [])]) } : MODE[mode];
+    list: () => kind === 'rand' ? pickRandom(enrolled().map(w => w.en), +key).map(en => ({ en, d: V()[en].re ? 're' : 'er' }))
+      : setWords(kind, key).flatMap(en => [{ en, d: 'er' }, ...(V()[en].re ? [{ en, d: 're' }] : [])]) } : MODE[mode];
   const items = live(M.list()).sort(() => Math.random() - .5), ses = session(items, M.need), tot = [0, 0], ups = [];
   if (!items.length) return mode === 'set' ? sets() : home();
   const firstTry = new Map(); // первый ответ карточки в этом прогоне — для итога повтора месяца
@@ -114,7 +123,8 @@ function run(mode, kind, key) {
       let mres = '';
       if (M.month) { const ok = [...firstTry.values()].filter(Boolean).length; (S.vmonth || (S.vmonth = {}))[M.month] = { t: Date.now(), ok, n: firstTry.size }; save(); mres = `<div class="why ok"><b class="h">Повтор месяца засчитан</b>С первого раза: ${ok} из ${firstTry.size}.</div>`; }
       show(`<h1>${M.t}: готово</h1>${mres}<p class="mute">Ответов: ${ses.answers()}. Угадал ${tot[1]} · не угадал ${tot[0]}.${ups.length ? ` Ушли на отдых или выучены: <b>${ups.map(esc).join(', ')}</b>.` : ''}</p>
-        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${mode === 'set' ? '<a class="btn alt" href="#/vocab/sets">К коллекциям</a>' : ''}${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные</a>` : ''}</div>`, crumb);
+        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${kind === 'rand' ? `<button class="btn alt" id="again">Ещё ${key} случайных</button>` : ''}${mode === 'set' ? '<a class="btn alt" href="#/vocab/sets">К коллекциям</a>' : ''}${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные</a>` : ''}</div>`, crumb);
+      const ag = document.getElementById('again'); if (ag) ag.onclick = () => run(mode, kind, key);
       return;
     }
     const w = m.get(c.en), re = c.d === 're';
@@ -232,5 +242,5 @@ export function register() {
   route(/^vocab\/(go|miss|hard)$/, run);
   route(/^vocab\/all$/, all);
   route(/^vocab\/sets$/, sets);
-  route(/^vocab\/set\/(day|week|month|tag|all)\/(.+)$/, (k, key) => run('set', k, key));
+  route(/^vocab\/set\/(day|week|month|tag|all|rand)\/(.+)$/, (k, key) => run('set', k, key));
 }
