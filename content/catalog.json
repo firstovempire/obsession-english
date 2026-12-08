@@ -1,5 +1,5 @@
 {
- "built": "2026-12-08T16:50:06.819Z",
+ "built": "2026-12-08T20:53:47.315Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -1557,10 +1557,35 @@
  ],
  "words": [
   {
+   "en": "Sit tight.",
+   "ru": "Сиди спокойно и жди.",
+   "src": "9 декабря · Герои, полки и контент",
+   "day": "2026-12-09",
+   "ph": 1,
+   "ex": "из Infinity Train: «Sit tight, and I'll…»"
+  },
+  {
+   "en": "The more, the better.",
+   "ru": "Чем больше, тем лучше.",
+   "src": "9 декабря · Герои, полки и контент",
+   "day": "2026-12-09",
+   "ph": 1,
+   "ex": "рамка the more…, the more: The more people know you, the more clients you have"
+  },
+  {
+   "en": "I don't like crowds.",
+   "ru": "Я не люблю толпы.",
+   "src": "9 декабря · Герои, полки и контент",
+   "day": "2026-12-09",
+   "ph": 1,
+   "ex": "crowd → crowds: про толпы вообще"
+  },
+  {
    "en": "lawyer",
    "ru": "адвокат, юрист",
    "src": "письмо Mr. X",
    "day": "2026-12-09",
+   "tag": "люди",
    "ex": "In the North End he needs a good lawyer."
   },
   {
@@ -1568,6 +1593,7 @@
    "ru": "свобода",
    "src": "письмо Mr. X",
    "day": "2026-12-09",
+   "tag": "мысль",
    "ex": "Very big questions: God, freedom, guilt."
   },
   {
@@ -1575,6 +1601,7 @@
    "ru": "чувство вины",
    "src": "письмо Mr. X",
    "day": "2026-12-09",
+   "tag": "чувства",
    "ex": "Very big questions: God, freedom, guilt."
   },
   {
@@ -1582,6 +1609,7 @@
    "ru": "выбор",
    "src": "письмо Mr. X",
    "day": "2026-12-09",
+   "tag": "мысль",
    "ex": "Can they change your choice?"
   },
   {
@@ -1589,6 +1617,7 @@
    "ru": "решать, принимать решение",
    "src": "письмо Mr. X",
    "day": "2026-12-09",
+   "tag": "действия",
    "ex": "Who decides which ideas stay in your mind?"
   },
   {
@@ -1596,6 +1625,7 @@
    "ru": "везде",
    "src": "письмо Mr. X",
    "day": "2026-12-09",
+   "tag": "место",
    "ex": "Other people's opinions are everywhere."
   },
   {
@@ -1603,6 +1633,7 @@
    "ru": "всё ещё",
    "src": "письмо Mr. X",
    "day": "2026-12-09",
+   "tag": "время",
    "ex": "Do you still use it?"
   },
   {
@@ -1610,6 +1641,7 @@
    "ru": "толпа",
    "src": "твоя диктовка",
    "day": "2026-12-09",
+   "tag": "люди",
    "ex": "I don't like crowds."
   },
   {
@@ -1617,6 +1649,7 @@
    "ru": "достаточно",
    "src": "частотные",
    "day": "2026-12-09",
+   "tag": "связки",
    "ex": "I don't have enough time."
   },
   {
@@ -1624,6 +1657,7 @@
    "ru": "уже",
    "src": "частотные",
    "day": "2026-12-09",
+   "tag": "время",
    "ex": "I like him already."
   }
  ]

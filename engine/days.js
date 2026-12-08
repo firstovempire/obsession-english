@@ -6,6 +6,7 @@ import { planReport, factMin, readingNow } from './method.js';
 import { RETRO_Q } from '../content/method/guides.js';
 import { dynamicsHtml } from './dynamics.js';
 import { vocab, lastTest, wordsSince, snapshot, addWord } from './words.js';
+import { TAGS } from './vocab-core.js';
 import { enrollWords, dueCount, vocabReport } from './vocab.js';
 
 const TYPE = { regular: '', review: 'обзор недели', snapshot: 'срез месяца' };
@@ -237,7 +238,7 @@ async function dayPage(id, to) {
   const own = Object.entries(S.words || {}).filter(([, w]) => w.day === id);
   if (d.vocab || d.date >= '2026-12-09') sec('vw', 'Слова дня', 'выучить', `<p class="mute">Новые слова попадают в <a href="#/vocab">тренажёр слов</a> сами: сначала «узнаю», потом «пишу». Прочитай их вслух один раз, зубрить не надо.</p>${(d.vocab || []).length ? `<table class="ex ph">${d.vocab.map(w => `<tr><td><b>${esc(w.en)}</b>${w.ex ? `<small class="mute">${esc(w.ex)}</small>` : ''}</td><td>${esc(w.ru)}<small class="mute">${esc(w.src || '')}</small></td><td class="say">${sayBtns(w.en)}</td></tr>`).join('')}</table>` : ''}
     <h3>Своё слово из книги, видео или письма</h3><p class="mute">Незнакомое слово, которое хочешь знать. Лучше с куском фразы: не <i>tight</i>, а <i>sit tight</i>. Перевод я проверю по отчёту.</p>
-    <div class="wadd"><input class="inp" id="ven" placeholder="по-английски" autocomplete="off" spellcheck="false"><input class="inp" id="vru" placeholder="перевод" autocomplete="off"><input class="inp" id="vsrc" placeholder="где встретил: Phantom, глава 2" autocomplete="off"><button class="btn" id="vgo">Добавить</button></div><p class="mute" id="vmsg" aria-live="polite"></p>
+    <div class="wadd"><input class="inp" id="ven" placeholder="по-английски" autocomplete="off" spellcheck="false"><input class="inp" id="vru" placeholder="перевод" autocomplete="off"><input class="inp" id="vsrc" placeholder="где встретил: Phantom, глава 2" autocomplete="off"><select class="inp" id="vtag" title="Тема"><option value="">тема</option>${TAGS.map(t => `<option>${t}</option>`).join('')}</select><button class="btn" id="vgo">Добавить</button></div><p class="mute" id="vmsg" aria-live="polite"></p>
     ${own.length ? `<p class="mute">Добавил сегодня: ${own.map(([en, w]) => esc(en) + ' — ' + esc(w.ru)).join(' · ')}</p>` : ''}
     <div class="btns sm"><a class="btn" href="#/vocab">Открыть тренажёр${dueCount() ? ': ' + dueCount() : ''}</a></div>`);
   if (d.translate) sec('tr', 'Переведи сам', 'применить', `<p class="mute">Предложения новые, их не было ни в теории, ни во фразах. Пиши по-английски без подсказок. Enter = проверить. Если написал по-другому, но уверен, что верно, отметь это, а я проверю в отчёте.</p>${trHtml(d.translate, 'tr', s, d.checklist !== false)}`);
@@ -293,7 +294,7 @@ async function dayPage(id, to) {
   document.querySelectorAll('.sec > h2 .st').forEach(t => t.onclick = () => { const el = t.closest('.sec'); if (!el.classList.contains('dn')) return; el.classList.toggle('open'); t.setAttribute('aria-expanded', el.classList.contains('open')); });
   paintMarks();
   { const en = document.getElementById('ven'), ru = document.getElementById('vru'), src = document.getElementById('vsrc'), msg = document.getElementById('vmsg');
-    const add = () => { const e = addWord(en.value, ru.value, src.value, id); if (e) { msg.textContent = e; return; } msg.textContent = `Добавлено: ${en.value.trim()}. Уже в тренажёре.`; en.value = ru.value = ''; en.focus(); };
+    const add = () => { const e = addWord(en.value, ru.value, src.value, id, document.getElementById('vtag').value); if (e) { msg.textContent = e; return; } msg.textContent = `Добавлено: ${en.value.trim()}. Уже в тренажёре.`; en.value = ru.value = ''; en.focus(); };
     if (en) { document.getElementById('vgo').onclick = add; [en, ru, src].forEach(x => x.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }); } }
   /* разминка и перевод отмечаются сами, когда проверено каждое предложение */
   const autoMark = () => ['wu', 'tr', 'eo'].forEach(key => { const items = key === 'wu' ? (d.warmup || []).concat(d._rep || []) : key === 'eo' ? d._eod : d.translate; const bb = key === 'wu' ? Object.assign({}, s.wu, ...Object.entries(s.rp || {}).map(([j, v]) => ({ [(d.warmup || []).length + +j]: v }))) : null; if (!items || !items.length || marks[key]) return; const b = bb || s[key] || {}; if (items.every((_, i) => b[i] && b[i].ok != null)) { const el = document.getElementById('s-' + key); el.classList.add('open'); setMark(key, true); } });

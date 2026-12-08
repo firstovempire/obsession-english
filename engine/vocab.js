@@ -1,22 +1,22 @@
 /* Тренажёр слов (#/vocab): два направления, «легко / не угадал», отдых для угаданных, «гонять» не угаданные.
    Логика сроков в vocab-core.js. Здесь: какие слова есть, хранилище, экраны, отчёт.
-   Слова = CAT.words (поле vocab в модулях дня) + свои слова S.words (страница «Мои слова», модуль дня).
+   Слова = CAT.words (поле vocab в модулях дня) + свои слова S.words (вкладка «Словарь», модуль дня).
    Прогресс: S.vocab[en] = {er, re, t}; журнал ответов S.vlog[время] = {e, d, g, c, up} (60 дней). */
-import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName } from './core.js';
-import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, NEW_DAY, STREAK, swipe, tilt, glow, SWIPE } from './vocab-core.js';
+import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName } from './core.js';
+import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, NEW_DAY, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue } from './vocab-core.js';
 
 const V = () => S.vocab || (S.vocab = {});
 /* все слова: из модулей и свои. Свои с теми же en перекрываются словами модуля */
 export function wordMap() {
   const m = new Map();
-  for (const [en, w] of Object.entries(S.words || {})) m.set(en, { en, ru: w.ru, src: w.src || 'Мои слова', day: w.day || '', own: 1 });
+  for (const [en, w] of Object.entries(S.words || {})) m.set(en, { en, ru: w.ru, src: w.src || 'Мои слова', day: w.day || '', own: 1, ...(w.tag ? { tag: w.tag } : {}) });
   for (const w of (CAT && CAT.words) || []) m.set(w.en, w);
   return m;
 }
 /* слово попадает в тренажёр, когда его день наступил или модуль этого дня уже открыт (учебный день часто впереди календаря) */
 export function enrollWords() {
   const t = iso(new Date()), v = V(); let ch = false;
-  for (const w of wordMap().values()) if (!v[w.en] && (w.own || !w.day || w.day <= t || S.days[w.day])) { v[w.en] = { er: fresh(today()), t: Date.now() }; ch = true; }
+  for (const w of wordMap().values()) if (!v[w.en] && (w.own || !w.day || w.day <= t || S.days[w.day])) { v[w.en] = { er: fresh(today()), t: Date.now(), ...(w.ph ? { p: 1 } : {}) }; ch = true; }
   if (ch) save();
 }
 const live = list => { const m = wordMap(); return list.filter(x => m.has(x.en)); };
@@ -36,14 +36,48 @@ function answer(en, d, easy) {
 /* ---------- экраны ---------- */
 const ST = { new: ['новое', ''], learning: ['учу', 'mid'], rest: ['на отдыхе', 'ok'], learned: ['выучено', 'ok'] };
 const cr = last => crumbs(['#/', 'Главная'], last ? ['#/vocab', 'Слова'] : 'Слова', ...(last ? [last] : []));
+/* ---------- вкладки раздела «Слова» ---------- */
+export const vtabs = on => `<nav class="vtabs">${[['vocab', 'Тренировка'], ['vocab/sets', 'Коллекции'], ['words', 'Словарь']].map(([h, t]) => `<a href="#/${h}" class="${on === h ? 'on' : ''}">${t}</a>`).join('')}</nav>`;
+
+/* ---------- коллекции: день, неделя, месяц, тема, всё ---------- */
+const enrolled = () => { const v = V(); return [...wordMap().values()].filter(w => v[w.en]); };
+const plus6 = k => new Date(Date.parse(k + 'T00:00:00Z') + 6 * DAY).toISOString().slice(0, 10);
+const KIND = {
+  day: k => 'День: ' + dayName(k),
+  week: k => `Неделя ${dayName(k)} – ${dayName(plus6(k))}`,
+  month: k => monName(k.slice(0, 4), k.slice(5, 7)),
+  tag: k => 'Тема: ' + k,
+  all: () => 'Все слова и фразы',
+};
+function setWords(kind, key) {
+  const ws = enrolled(); if (kind === 'all') return ws.map(w => w.en);
+  const C = collections(ws); return (C[kind] && C[kind].get(key)) || [];
+}
+/* повтор месяца: какой месяц пора повторить (первые 7 дней следующего), или null */
+export function monthDue() { const C = collections(enrolled()); return monthReviewDue(iso(new Date()), S.vmonth, new Set(C.month.keys())); }
+export function monthBanner() {
+  const k = monthDue(); if (!k) return '';
+  return `<div class="rule warn"><b>Повтор месяца: ${KIND.month(k)}</b>, ${plural(setWords('month', k).length, 'слово', 'слова', 'слов')}. Один раз прогони все слова и фразы месяца карточками. <a class="btn sm" href="#/vocab/set/month/${k}" style="margin-left:6px">Гонять</a></div>`;
+}
+function sets() {
+  enrollWords(); const v = V(), ws = enrolled(), C = collections(ws), ph = new Set(ws.filter(w => w.ph).map(w => w.en));
+  const row = (kind, key, ens, title) => { const hold = ens.filter(en => ['rest', 'learned'].includes(status(v[en]))).length, p = ens.filter(en => ph.has(en)).length;
+    return `<a class="row" href="#/vocab/set/${kind}/${encodeURIComponent(key)}"><span class="num">${ens.length}</span><span><b>${esc(title || KIND[kind](key))}</b><small>держится ${hold} из ${ens.length}${p ? ` · фраз ${p}` : ''}${kind === 'month' && (S.vmonth || {})[key] ? ` · повтор месяца сделан: ${S.vmonth[key].ok} из ${S.vmonth[key].n}` : ''}</small></span><span class="badge">Гонять →</span></a>`; };
+  const block = (h, kind, n) => { const e = [...C[kind]].slice(0, n); return e.length ? `<h2>${h}</h2><div class="list">${e.map(([k, ens]) => row(kind, k, ens)).join('')}</div>` : ''; };
+  show(`${vtabs('vocab/sets')}<h1>Коллекции</h1>${monthBanner()}
+  <p class="mute">Гоняй любой набор карточками сколько хочешь: слово уходит из прогона после двух «угадал» подряд. Засчитывается первый ответ слова за день, как в тренировке. Раз в месяц, в первые 7 дней, прогони все слова прошлого месяца.</p>
+  ${ws.length ? `<div class="list">${row('all', 'все', ws.map(w => w.en))}</div>` : '<p>Пока пусто: слова появятся с модулем дня.</p>'}
+  ${block('Месяцы', 'month', 24)}${block('Недели', 'week', 8)}${block('Дни', 'day', 14)}${block('Темы', 'tag', 99)}`, cr('коллекции'));
+}
+
 function counts() {
   const v = V(), all = Object.keys(v).filter(en => wordMap().has(en)), by = s => all.filter(en => status(v[en]) === s).length;
   return { all: all.length, due: live(todayQueue(v, today())).length, miss: live(missedList(v)).length, hard: live(hardList(v)).length, rest: by('rest'), learned: by('learned'), learning: by('learning'), fresh: by('new') };
 }
 function home() {
   enrollWords(); const c = counts();
-  show(`<h1>Слова</h1>
-  <p class="mute">Каждое слово в двух направлениях. <b>Узнаю</b>: видишь английское, вспоминаешь перевод. <b>Пишу</b>: видишь русское, пишешь английское; открывается после первого «легко» в «узнаю». ${STREAK} раза подряд «легко» в разные дни → слово уходит на отдых на 14 дней, потом на 45, потом считается выученным. Промах возвращает его в начало.</p>
+  show(`${vtabs('vocab')}<h1>Тренировка</h1>${monthBanner()}
+  <p class="mute">Каждое слово в двух направлениях. Фраза дня только в «узнаю». <b>Узнаю</b>: видишь английское, вспоминаешь перевод. <b>Пишу</b>: видишь русское, пишешь английское; открывается после первого «легко» в «узнаю». ${STREAK} раза подряд «легко» в разные дни → слово уходит на отдых на 14 дней, потом на 45, потом считается выученным. Промах возвращает его в начало.</p>
   <div class="kpis">
     <div class="kpi"><small class="mute">На сегодня</small><b>${c.due}</b><small class="mute">новых не больше ${NEW_DAY} в день</small></div>
     <div class="kpi"><small class="mute">Не угаданные</small><b>${c.miss}</b><small class="mute">гонять сколько хочешь</small></div>
@@ -51,8 +85,8 @@ function home() {
     <div class="kpi"><small class="mute">Выучено</small><b>${c.learned}</b><small class="mute">держится полгода</small></div>
   </div>
   <div class="btns">${c.due ? `<a class="btn" href="#/vocab/go">Начать: ${c.due}</a>` : '<span class="badge ok">норма на сегодня сделана</span>'}
-    ${c.miss ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные: ${c.miss}</a>` : ''}${c.hard ? `<a class="btn alt" href="#/vocab/hard">Трудные: ${c.hard}</a>` : ''}<a class="btn alt" href="#/vocab/all">Все слова</a></div>
-  <p class="mute">Засчитывается первый ответ слова за день. «Гонять» можно сколько угодно: до завтра сроки от этого не сдвинутся, но память закрепится. Своё слово из книги или видео добавь в модуле дня или на странице <a href="#/words">Мои слова</a>.</p>`, cr());
+    ${c.miss ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные: ${c.miss}</a>` : ''}${c.hard ? `<a class="btn alt" href="#/vocab/hard">Трудные: ${c.hard}</a>` : ''}<a class="btn alt" href="#/vocab/sets">Коллекции</a><a class="btn alt" href="#/vocab/all">Все слова</a></div>
+  <p class="mute">Засчитывается первый ответ слова за день. «Гонять» можно сколько угодно: до завтра сроки от этого не сдвинутся, но память закрепится. Своё слово из книги или видео добавь в модуле дня или во вкладке <a href="#/words">Словарь</a>.</p>`, cr());
 }
 
 const MODE = {
@@ -64,26 +98,32 @@ const MODE = {
    То же кнопками, стрелками ← → и клавишами 1 и 2. Логика жеста в vocab-core.js (swipe, tilt, glow). */
 const reduced = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 export const FLY_MS = 280;
-function run(mode) {
-  enrollWords(); const M = MODE[mode], m = wordMap();
+function run(mode, kind, key) {
+  enrollWords(); const m = wordMap();
+  if (mode === 'set') key = decodeURIComponent(key || '');
+  const M = mode === 'set' ? { t: KIND[kind](key), need: 2, month: kind === 'month' ? key : null,
+    list: () => setWords(kind, key).flatMap(en => [{ en, d: 'er' }, ...(V()[en].re ? [{ en, d: 're' }] : [])]) } : MODE[mode];
   const items = live(M.list()).sort(() => Math.random() - .5), ses = session(items, M.need), tot = [0, 0], ups = [];
-  if (!items.length) return home();
+  if (!items.length) return mode === 'set' ? sets() : home();
+  const firstTry = new Map(); // первый ответ карточки в этом прогоне — для итога повтора месяца
   const crumb = cr(M.t);
   function next() {
     document.onkeydown = null;
     const c = ses.next();
     if (!c) {
-      show(`<h1>${M.t}: готово</h1><p class="mute">Ответов: ${ses.answers()}. Угадал ${tot[1]} · не угадал ${tot[0]}.${ups.length ? ` Ушли на отдых или выучены: <b>${ups.map(esc).join(', ')}</b>.` : ''}</p>
-        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные</a>` : ''}</div>`, crumb);
+      let mres = '';
+      if (M.month) { const ok = [...firstTry.values()].filter(Boolean).length; (S.vmonth || (S.vmonth = {}))[M.month] = { t: Date.now(), ok, n: firstTry.size }; save(); mres = `<div class="why ok"><b class="h">Повтор месяца засчитан</b>С первого раза: ${ok} из ${firstTry.size}.</div>`; }
+      show(`<h1>${M.t}: готово</h1>${mres}<p class="mute">Ответов: ${ses.answers()}. Угадал ${tot[1]} · не угадал ${tot[0]}.${ups.length ? ` Ушли на отдых или выучены: <b>${ups.map(esc).join(', ')}</b>.` : ''}</p>
+        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${mode === 'set' ? '<a class="btn alt" href="#/vocab/sets">К коллекциям</a>' : ''}${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные</a>` : ''}</div>`, crumb);
       return;
     }
     const w = m.get(c.en), re = c.d === 're';
-    show(`<div class="meta"><span>Осталось: ${ses.left()}</span><span>${re ? 'Пишу по-английски' : 'Узнаю'}</span><span class="mute">${esc(w.src || '')}</span></div>
+    show(`<div class="meta"><span>Осталось: ${ses.left()}</span><span>${re ? 'Пишу по-английски' : w.ph ? 'Фраза' : 'Узнаю'}</span><span class="mute">${esc(w.src || '')}</span></div>
       <div class="bar"><i style="width:${ses.answers() / (ses.answers() + ses.left()) * 100}%"></i></div>
       <div class="vstage"><div class="vcard enter" id="vc">
         <div class="vin">
-          <div class="vf vfront"><small class="mute">${re ? 'Напиши по-английски' : 'Что значит? Вспомни про себя'}</small>
-            <p class="vword">${esc(re ? w.ru : w.en)}</p>${re ? `<input class="inp" id="vi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter = проверить">` : `<span>${sayBtns(w.en)}</span>`}
+          <div class="vf vfront"><small class="mute">${re ? 'Напиши по-английски' : w.ph ? 'Что значит фраза? Вспомни про себя' : 'Что значит? Вспомни про себя'}</small>
+            <p class="vword${w.ph && !re ? ' ph' : ''}">${esc(re ? w.ru : w.en)}</p>${re ? `<input class="inp" id="vi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter = проверить">` : `<span>${sayBtns(w.en)}</span>`}
             <small class="mute vtip">${re ? 'Enter: проверить и перевернуть' : 'Нажми на карточку, чтобы перевернуть'}</small></div>
           <div class="vf vback" id="vback"></div>
         </div>
@@ -103,7 +143,7 @@ function run(mode) {
       if (inp) { inp.disabled = true; inp.blur(); } if (re) say(w.en);
       back.className = `vf vback${re ? (ok ? ' ok' : ' bad') : ''}`;
       back.innerHTML = `<small class="mute">${re ? (ok ? 'Верно' : 'Ответ') : esc(w.en)}</small>
-        <p class="vword">${re ? (v && !ok ? diff(v, w.en) : esc(w.en)) : esc(w.ru)}</p>${re ? `<span>${sayBtns(w.en)}</span>` : ''}
+        <p class="vword${w.ph ? ' ph' : ''}">${re ? (v && !ok ? diff(v, w.en) : esc(w.en)) : esc(w.ru)}</p>${re ? `<span>${sayBtns(w.en)}</span>` : ''}
         ${w.ex ? `<p class="vex">${esc(w.ex)}</p>` : ''}
         <small class="mute vtip">${re && v && !ok ? 'Опечатка в одну букву, а слово знал? Тогда честно «угадал». ' : ''}→ угадал · ← не угадал</small>`;
       wireCommon(back);
@@ -114,7 +154,7 @@ function run(mode) {
     const commit = easy => {
       if (!flipped || committing) return; committing = true;
       document.onkeydown = null;
-      const r = answer(c.en, c.d, easy); tot[easy ? 1 : 0]++; if (r.up) ups.push(w.en); ses.answer(easy);
+      const r = answer(c.en, c.d, easy); tot[easy ? 1 : 0]++; const fk = c.en + '|' + c.d; if (!firstTry.has(fk)) firstTry.set(fk, easy); if (r.up) ups.push(w.en); ses.answer(easy);
       if (navigator.vibrate) try { navigator.vibrate(easy ? 12 : 20); } catch (e) { /* нет вибро */ }
       const ms = reduced() ? 0 : FLY_MS;
       card.classList.add('fly', easy ? 'go-ok' : 'go-no');
@@ -183,6 +223,7 @@ export function vocabReport(from) {
   const neu = Object.values(V()).filter(e => e.er.first > from).length;
   return `--- Тренажёр слов ---\nОтветов: ${ent.length} (засчитано ${first.length}), новых слов: ${neu}\nС первого раза: узнаю ${by('er')} · пишу ${by('re')}` +
     (miss.length ? `\nНе угадал: ${miss.join(' | ')}` : '') + (up.length ? `\nУшли на отдых или выучены: ${up.join(', ')}` : '') +
+    Object.entries(S.vmonth || {}).filter(([, x]) => x.t > from).map(([k, x]) => `\nПовтор месяца ${k}: с первого раза ${x.ok} из ${x.n}`).join('') +
     `\nСейчас: учу ${c.learning + c.fresh}, на отдыхе ${c.rest}, выучено ${c.learned}, не угаданных ${c.miss}`;
 }
 
@@ -190,4 +231,6 @@ export function register() {
   route(/^vocab$/, home);
   route(/^vocab\/(go|miss|hard)$/, run);
   route(/^vocab\/all$/, all);
+  route(/^vocab\/sets$/, sets);
+  route(/^vocab\/set\/(day|week|month|tag|all)\/(.+)$/, (k, key) => run('set', k, key));
 }

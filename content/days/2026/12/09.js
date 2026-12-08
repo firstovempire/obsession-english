@@ -251,16 +251,16 @@ phrases: [
 ],
 
 vocab: [
-{en:'lawyer', ru:'адвокат, юрист', src:'письмо Mr. X', ex:'In the North End he needs a good lawyer.'},
-{en:'freedom', ru:'свобода', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
-{en:'guilt', ru:'чувство вины', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
-{en:'choice', ru:'выбор', src:'письмо Mr. X', ex:'Can they change your choice?'},
-{en:'decide', ru:'решать, принимать решение', src:'письмо Mr. X', ex:'Who decides which ideas stay in your mind?'},
-{en:'everywhere', ru:'везде', src:'письмо Mr. X', ex:"Other people's opinions are everywhere."},
-{en:'still', ru:'всё ещё', src:'письмо Mr. X', ex:'Do you still use it?'},
-{en:'crowd', ru:'толпа', src:'твоя диктовка', ex:"I don't like crowds."},
-{en:'enough', ru:'достаточно', src:'частотные', ex:"I don't have enough time."},
-{en:'already', ru:'уже', src:'частотные', ex:'I like him already.'}
+{en:'lawyer', tag: 'люди', ru:'адвокат, юрист', src:'письмо Mr. X', ex:'In the North End he needs a good lawyer.'},
+{en:'freedom', tag: 'мысль', ru:'свобода', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
+{en:'guilt', tag: 'чувства', ru:'чувство вины', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
+{en:'choice', tag: 'мысль', ru:'выбор', src:'письмо Mr. X', ex:'Can they change your choice?'},
+{en:'decide', tag: 'действия', ru:'решать, принимать решение', src:'письмо Mr. X', ex:'Who decides which ideas stay in your mind?'},
+{en:'everywhere', tag: 'место', ru:'везде', src:'письмо Mr. X', ex:"Other people's opinions are everywhere."},
+{en:'still', tag: 'время', ru:'всё ещё', src:'письмо Mr. X', ex:'Do you still use it?'},
+{en:'crowd', tag: 'люди', ru:'толпа', src:'твоя диктовка', ex:"I don't like crowds."},
+{en:'enough', tag: 'связки', ru:'достаточно', src:'частотные', ex:"I don't have enough time."},
+{en:'already', tag: 'время', ru:'уже', src:'частотные', ex:'I like him already.'}
 ],
 
 translate: [

@@ -9,7 +9,7 @@ export const DAY = 864e5;
 export const STREAK = 3;                 // столько «легко» подряд (в разные дни) → слово уходит на отдых
 export const LEARN_GAP = [0, 1, 2];      // пока учишь: после k-го «легко» подряд слово вернётся через LEARN_GAP[k] дней
 export const REST = [14, 45, 180];       // отдых после ступеней 1, 2, 3
-export const NEW_DAY = 12;               // новых слов в день, не больше
+export const NEW_DAY = 15;               // новых слов и фраз в день, не больше (в модуле 11 слов + 3–4 фразы)
 export const DIRS = ['er', 're'];
 
 export const fresh = due => ({ lv: 0, k: 0, due, n: 0, l: 0 });
@@ -30,8 +30,9 @@ export function grade(rec, easy, now, dayStart) {
   return { counted: true, up: rec.lv > was ? 1 : 0 };
 }
 
-/* «Пишу по-английски» открывается после первого «легко» в «узнаю»: сначала узнать слово, потом вспомнить самому */
-export function unlockRe(entry, dayStart) { if (!entry.re && entry.er && entry.er.k + entry.er.lv > 0) { entry.re = fresh(dayStart + DAY); return true; } return false; }
+/* «Пишу по-английски» открывается после первого «легко» в «узнаю»: сначала узнать слово, потом вспомнить самому.
+   У фразы (entry.p) «пишу» нет: целую фразу буква в букву проверять бессмысленно */
+export function unlockRe(entry, dayStart) { if (!entry.p && !entry.re && entry.er && entry.er.k + entry.er.lv > 0) { entry.re = fresh(dayStart + DAY); return true; } return false; }
 
 /* сверка написанного: регистр, пробелы, знаки и служебное начало (a, an, the, to) не важны, буквы важны */
 const clean = s => String(s).toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z' -]+/g, ' ').replace(/-/g, ' ').replace(/\s+/g, ' ').trim().replace(/^(a|an|the|to) /, '');
@@ -86,6 +87,30 @@ export function swipe(dx, flipped) {
 }
 export const tilt = dx => dx / 22;                                    // наклон карточки, градусы
 export const glow = dx => Math.min(1, Math.abs(dx) / SWIPE.go);       // насколько проступает ✓ или ✗
+
+/* ---------- коллекции ---------- */
+/* темы слов. Поле tag у слова модуля обязательно и берётся только из этого списка (build.js проверяет) */
+export const TAGS = ['люди', 'чувства', 'мысль', 'действия', 'время', 'место', 'дом и город', 'книги и кино', 'работа и деньги', 'связки'];
+/* дата 'ГГГГ-ММ-ДД' → понедельник её недели и месяц 'ГГГГ-ММ'. Считаем в UTC, чтобы пояс не сдвигал день */
+export function weekOf(d) { const t = new Date(d + 'T00:00:00Z'), wd = (t.getUTCDay() + 6) % 7; return new Date(t - wd * DAY).toISOString().slice(0, 10); }
+export const monthOf = d => d.slice(0, 7);
+/* words: [{en, day, tag}] → {day, week, month, tag}: Map(ключ → [en]), свежие ключи первыми */
+export function collections(words) {
+  const C = { day: new Map(), week: new Map(), month: new Map(), tag: new Map() };
+  const put = (m, k, en) => { if (!k) return; if (!m.has(k)) m.set(k, []); m.get(k).push(en); };
+  for (const w of words) { if (w.day) { put(C.day, w.day, w.en); put(C.week, weekOf(w.day), w.en); put(C.month, monthOf(w.day), w.en); } put(C.tag, w.tag, w.en); }
+  for (const k of ['day', 'week', 'month']) C[k] = new Map([...C[k]].sort((a, b) => (a[0] < b[0] ? 1 : -1)));
+  C.tag = new Map([...C.tag].sort((a, b) => TAGS.indexOf(a[0]) - TAGS.indexOf(b[0])));
+  return C;
+}
+/* повтор месяца: первые 7 дней месяца напоминаем повторить прошлый месяц, если в нём есть слова и повтор не сделан.
+   done = {'ГГГГ-ММ': {t, ok, n}}. Возвращает месяц 'ГГГГ-ММ' или null */
+export const MONTH_WINDOW = 7;
+export function monthReviewDue(todayIso, done, months) {
+  if (+todayIso.slice(8, 10) > MONTH_WINDOW) return null;
+  const [y, m] = todayIso.split('-').map(Number), prev = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, '0')}`;
+  return months.has(prev) && !(done || {})[prev] ? prev : null;
+}
 
 /* повтор слова в разных модулях: build.js отказывается собирать каталог */
 export function dupes(list) { const seen = new Map(), out = []; list.forEach(w => { const k = clean(w.en); if (seen.has(k)) out.push(`${w.en} (уже есть: ${seen.get(k)})`); else seen.set(k, w.day || w.src || '?'); }); return out; }

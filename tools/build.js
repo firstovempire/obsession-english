@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { dupes } from '../engine/vocab-core.js';
+import { dupes, TAGS } from '../engine/vocab-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = p => path.join(ROOT, 'content', p);
@@ -65,6 +65,7 @@ const ordered = roadmap.map(r => topicIndex[r.id] || { ...r, ready: false })
 /* ---------- модули дня ---------- */
 const refOk = r => { const [tid, mid] = r.split('/'), t = topicIndex[tid]; return t && (!mid || mid === 'exam' || t.modules.some(m => m.id === mid)); };
 const days = [], cards = [], seenCards = new Map(), words = [];
+const PH_FROM = '2026-12-09'; // фразы дня в тренажёре слов — с этого модуля (старые уже в повторении фраз)
 const addCard = (c, src, where, day) => {
   if (!c.en || !c.ru) return err(where, 'карточка без en или ru');
   const k = norm(c.en);
@@ -101,11 +102,17 @@ for (const f of walk(C('days')).sort()) {
     if (full.split(' ').length >= 3 && known.has(norm(full))) err(where, `${qw}: «${full}» совпадает с теорией или фразами дня`);
   });
   const label = `${+m[3]} ${MONG[+m[2] - 1]} · ${d.title}`;
-  (d.phrases || []).forEach(p => addCard(p, label, where, date));
-  /* слова тренажёра: {en, ru, src?, ex?, alt?} */
+  /* фразы дня: в повторение (cards) и, с 09.12, в карточки тренажёра слов — только «узнаю» (ph: 1) */
+  (d.phrases || []).forEach(p => {
+    addCard(p, label, where, date);
+    if (p.tag && !TAGS.includes(p.tag)) err(where, `фраза «${p.en}»: тема '${p.tag}' не из списка: ${TAGS.join(', ')}`);
+    if (date >= PH_FROM && seenCards.get(norm(p.en)) === where) words.push({ en: p.en, ru: p.ru, src: label, day: date, ph: 1, ...(p.note ? { ex: p.note } : {}), ...(p.tag ? { tag: p.tag } : {}) });
+  });
+  /* слова тренажёра: {en, ru, tag, src?, ex?, alt?}. tag — тема из TAGS (vocab-core.js), обязательна */
   (d.vocab || []).forEach((w, i) => {
     if (!w.en || !w.ru) return err(where, `слово ${i + 1}: нужны en и ru`);
-    words.push({ en: w.en, ru: w.ru, src: w.src || label, day: date, ...(w.ex ? { ex: w.ex } : {}), ...(w.alt ? { alt: w.alt } : {}) });
+    if (!TAGS.includes(w.tag)) err(where, `слово «${w.en}»: нужна тема tag из списка: ${TAGS.join(', ')}`);
+    words.push({ en: w.en, ru: w.ru, src: w.src || label, day: date, tag: w.tag, ...(w.ex ? { ex: w.ex } : {}), ...(w.alt ? { alt: w.alt } : {}) });
   });
   days.push({ id: date, date, type: d.type, title: d.title, focus: d.focus || '', related: d.related || [], file: where,
     nTr: (d.translate || []).length, nPh: (d.phrases || []).length, hasLetter: !!d.letter, hasTasks: !!(d.tasks && d.tasks.length), tasks: (d.tasks || []).map(t => t.block), ...(d.plan ? { plan: d.plan } : {}) });
@@ -118,4 +125,4 @@ warns.forEach(w => console.log(w));
 if (errors.length) { errors.forEach(e => console.log(e)); console.log(`\nОшибок: ${errors.length}. Каталог НЕ обновлён.`); process.exit(1); }
 const catalog = { built: new Date().toISOString(), groups: GROUPS, levels: LV, grammar: ordered, days, cards, words };
 fs.writeFileSync(C('catalog.json'), JSON.stringify(catalog, null, 1) + '\n');
-console.log(`✓ Каталог собран: тем ${grammar.length} готово из ${ordered.length}, вопросов ${grammar.reduce((a, g) => a + g.total, 0)}, дней ${days.length}, карточек ${cards.length}, слов ${words.length}.`);
+console.log(`✓ Каталог собран: тем ${grammar.length} готово из ${ordered.length}, вопросов ${grammar.reduce((a, g) => a + g.total, 0)}, дней ${days.length}, карточек ${cards.length}, слов ${words.filter(w => !w.ph).length}, фраз в тренажёре ${words.filter(w => w.ph).length}.`);

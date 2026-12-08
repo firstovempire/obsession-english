@@ -280,7 +280,7 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 @media(max-width:560px){.btns.g4{grid-template-columns:repeat(2,1fr)}}
 /* мои слова */
 .kpi .pbar{margin-top:6px}
-.wadd{display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:8px}
+.wadd{display:grid;grid-template-columns:1.2fr 1fr 1fr .9fr auto;gap:8px}
 @media(max-width:720px){.wadd{grid-template-columns:1fr}}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin:14px 0}
 .vw{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px}
@@ -377,3 +377,8 @@ html:has(.vstage),body:has(.vstage){overflow-x:clip}
 .vbtns{margin-top:14px}.vbtns #vr{grid-column:span 2}
 @media(max-width:520px){.vcard{height:min(62vh,380px)}}
 @media(prefers-reduced-motion:reduce){.vcard,.vin{transition:none!important}}
+/* раздел «Слова»: вкладки Тренировка · Коллекции · Словарь; фраза на карточке мельче слова */
+.vtabs{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
+.vtabs a{padding:8px 14px 10px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.vtabs a.on{color:var(--ink);border-bottom-color:var(--a)}
+.vword.ph{font-size:clamp(22px,5vw,30px)}

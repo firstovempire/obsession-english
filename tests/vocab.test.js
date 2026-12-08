@@ -1,7 +1,7 @@
 // Тесты логики тренажёра слов (engine/vocab-core.js). Запуск: npm test (node --test, без зависимостей).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow } from '../engine/vocab-core.js';
+import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS } from '../engine/vocab-core.js';
 
 const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
 const day = i => D0 + i * DAY;
@@ -121,4 +121,45 @@ test('свайп: касание переворачивает, оценка то
   assert.equal(tilt(44), 2);
   assert.equal(glow(SWIPE.go / 2), 0.5);
   assert.equal(glow(-3 * SWIPE.go), 1);
+});
+
+test('фраза не получает «пишу», слово получает', () => {
+  const ph = { p: 1, er: fresh(D0), t: 1 }, wd = { er: fresh(D0), t: 1 };
+  easyOn(ph.er, 0); easyOn(wd.er, 0);
+  assert.equal(unlockRe(ph, D0), false); assert.equal(ph.re, undefined);
+  assert.equal(unlockRe(wd, D0), true); assert.ok(wd.re);
+});
+
+test('неделя с понедельника по воскресенье, месяц по дате', () => {
+  assert.equal(weekOf('2026-12-07'), '2026-12-07');      // понедельник
+  assert.equal(weekOf('2026-12-13'), '2026-12-07');      // воскресенье той же недели
+  assert.equal(weekOf('2026-12-14'), '2026-12-14');
+  assert.equal(weekOf('2027-01-01'), '2026-12-28');      // неделя через Новый год
+  assert.equal(monthOf('2026-12-31'), '2026-12');
+  assert.equal(monthOf('2027-01-01'), '2027-01');
+});
+
+test('коллекции: день, неделя, месяц, тема; свежие первыми, темы по списку', () => {
+  const C = collections([
+    { en: 'crowd', day: '2026-12-09', tag: 'люди' }, { en: 'guilt', day: '2026-12-09', tag: 'чувства' },
+    { en: 'lawyer', day: '2026-12-14', tag: 'люди' }, { en: 'snow', day: '2027-01-02' }, { en: 'own' },
+  ]);
+  assert.deepEqual(C.day.get('2026-12-09'), ['crowd', 'guilt']);
+  assert.deepEqual([...C.week.keys()], ['2026-12-28', '2026-12-14', '2026-12-07']);
+  assert.deepEqual(C.month.get('2026-12'), ['crowd', 'guilt', 'lawyer']);
+  assert.deepEqual([...C.month.keys()], ['2027-01', '2026-12']);
+  assert.deepEqual(C.tag.get('люди'), ['crowd', 'lawyer']);
+  assert.deepEqual([...C.tag.keys()], ['люди', 'чувства']);
+  assert.ok(!C.day.has(undefined) && !C.tag.has(undefined));
+});
+
+test('повтор месяца: первые 7 дней, только прошлый месяц со словами, пока не сделан', () => {
+  const m = new Set(['2026-12']);
+  assert.equal(monthReviewDue('2027-01-01', {}, m), '2026-12');   // через Новый год
+  assert.equal(monthReviewDue('2027-01-07', {}, m), '2026-12');
+  assert.equal(monthReviewDue('2027-01-08', {}, m), null);
+  assert.equal(monthReviewDue('2027-01-03', { '2026-12': { ok: 5, n: 9 } }, m), null);
+  assert.equal(monthReviewDue('2027-02-02', {}, m), null);          // в январе слов не было
+  assert.equal(monthReviewDue('2026-12-05', {}, new Set(['2026-11'])), '2026-11');
+  assert.ok(TAGS.length >= 8 && new Set(TAGS).size === TAGS.length);
 });

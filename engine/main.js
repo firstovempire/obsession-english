@@ -19,12 +19,11 @@ function todayPage() {
   const every = cloudUser() ? 30 : BACKUP_DAYS; // с облаком файл — запасной вариант, раз в месяц
   const stale = hasData() && Date.now() - (S.backupAt || S.created || Date.now()) > every * DAY; // первые дни не напоминаем
   show(`${stale ? `<div class="trap warn"><b>Сделай бэкап прогресса.</b> ${S.backupAt ? 'Последний был ' + plural(Math.floor((Date.now() - S.backupAt) / DAY), 'день', 'дня', 'дней') + ' назад.' : 'Ты ещё ни разу его не делал.'} ${cloudUser() ? 'Облако сохраняет прогресс, файл — запасная копия.' : 'Прогресс хранится только в этом браузере.'} <a href="#/settings">Скачать прогресс →</a></div>` : ''}
-  <h1>Сегодня</h1>${rank.rankLine()}${progress.goalsHtml()}${method.planWidget()}
+  <h1>Сегодня</h1>${rank.rankLine()}${vocab.monthBanner()}${progress.goalsHtml()}${method.planWidget()}
   <div class="list">
   ${last ? `<a class="row" href="#/day/${last.id}"><span class="num">☀</span><span><b>${dayName(last.date)} · ${esc(last.title)}</b><small>${esc(last.focus)}</small></span>${days.badge(last.id)}</a>` : ''}
   <a class="row" href="#/review"><span class="num">↻</span><span><b>Повторение фраз</b><small>Каждый день первым делом, до ${srs.CAP} фраз ≈ 10 минут</small></span><span class="badge ${due ? '' : 'ok'}">${due ? 'на сегодня: ' + due : 'норма сделана'}</span></a>
-  <a class="row" href="#/vocab"><span class="num">⇄</span><span><b>Тренажёр слов</b><small>Узнаю и пишу, ≈ 10 минут. Не угаданные можно гонять</small></span><span class="badge ${vdue ? '' : 'ok'}">${vdue ? 'на сегодня: ' + vdue : 'норма сделана'}</span></a>
-  <a class="row" href="#/words"><span class="num">Aa</span><span><b>Мои слова</b><small>Счётчик словаря, свои слова, тест раз в месяц</small></span><span class="badge">${(() => { const lt = words.lastTest(); return lt ? '≈ ' + lt.est + ' слов' : 'тест не пройден'; })()}</span></a>
+  <a class="row" href="#/vocab"><span class="num">⇄</span><span><b>Слова</b><small>Карточки со свайпом ≈ 10 минут · коллекции дня, недели, месяца, тем · словарь и тест</small></span><span class="badge ${vdue ? '' : 'ok'}">${vdue ? 'на сегодня: ' + vdue : 'норма сделана'}</span></a>
   <a class="row" href="#/progress"><span class="num">↗</span><span><b>Мой прогресс</b><small>Ошибки, точность перевода, фразы, срезы</small></span><span class="badge ${errs ? '' : 'ok'}">активных ошибок: ${errs}</span></a>
   </div>`, '');
   method.wirePlan();
@@ -60,11 +59,11 @@ function settings() {
 }
 
 /* ---------- меню ---------- */
-const NAV = [['', 'Сегодня'], ['days', 'Дни'], ['grammar', 'Грамматика'], ['review', 'Повторение'], ['progress', 'Прогресс'], ['method', 'Методика'], ['search', '🔍', 'Поиск'], ['settings', '⚙', 'Настройки и бэкап']];
+const NAV = [['', 'Сегодня'], ['days', 'Дни'], ['grammar', 'Грамматика'], ['review', 'Повторение'], ['vocab', 'Слова'], ['progress', 'Прогресс'], ['method', 'Методика'], ['search', '🔍', 'Поиск'], ['settings', '⚙', 'Настройки и бэкап']];
 function nav(path) {
-  const top = path.split('/')[0], sect = top === 'g' ? 'grammar' : top === 'day' ? 'days' : top;
-  const due = srs.todayList().length;
-  document.getElementById('nav').innerHTML = NAV.map(([h, t, title]) => `<a href="#/${h}" class="${sect === h ? 'on' : ''}" ${title ? `title="${title}" aria-label="${title}"` : ''}>${t}${h === 'review' && due ? `<span class="dot">${due}</span>` : ''}</a>`).join('');
+  const top = path.split('/')[0], sect = top === 'g' ? 'grammar' : top === 'day' ? 'days' : top === 'words' ? 'vocab' : top;
+  const due = srs.todayList().length, vdue = vocab.dueCount();
+  document.getElementById('nav').innerHTML = NAV.map(([h, t, title]) => `<a href="#/${h}" class="${sect === h ? 'on' : ''}" ${title ? `title="${title}" aria-label="${title}"` : ''}>${t}${h === 'review' && due ? `<span class="dot">${due}</span>` : ''}${h === 'vocab' && vdue ? `<span class="dot">${vdue}</span>` : ''}</a>`).join('');
 }
 
 /* офлайн и установка на телефон: манифест + service worker (sw.js в корне сайта) */
