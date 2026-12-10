@@ -1,19 +1,30 @@
-/* 9 декабря 2026, среда (день грамматики). Источник: отчёт за 08.12 (109 из 90 мин, день закрыт; перевод 5/8, разминка 0/3, тест дня 9/12, повторение 75%).
+/* 10 декабря 2026, четверг. Модуль и план среды (день грамматики) целиком перенесены на четверг по просьбе ученика: 09.12 сделаны только слова.
+   Источник: отчёт за 08.12 (109 из 90 мин, день закрыт; перевод 5/8, разминка 0/3, тест дня 9/12, повторение 75%).
    Ошибки: I have a small cafe (= there is), placeful, cooking a dinner, listens music, I live in Germany (= from), in a table,
    a calm music, He work, charactors, pair of headphones, five day a week; в письме: you are expert, you are need, it automate… and creates contents,
    Italian's eat tradition, Boethius's think, they don't take (= can't), Your mind always (нет is), try them edit, enjoy talking… and read.
    Диктовка чистая. Ученик сменил книгу: The Phantom of the Opera вместо Шерлока. Shadowing: Infinity Train. */
 export default {
 type: 'regular',
-id: '2026-12-09', date: '2026-12-09',
+id: '2026-12-10', date: '2026-12-10',
 related: ['plurals/irregular', 'plurals/around', 'plurals/endings'],
 title: 'Герои, полки и контент',
 focus: 'heroes, shelves, teeth · content и information без -s · one of my friends works · you need (без are) · there is, а не I have',
 
+plan: {theme: 'День грамматики (перенос со среды)', note: 'Полный план среды. Доводим тему до автоматизма и ищем её в живой речи.', blocks: [
+  {min:10, t:'Повторение фраз', d:'Все карточки к повтору: вслух, потом письменно. Честная оценка.', g:'srs', href:'#/review'},
+  {min:25, t:'Модуль дня', d:'Разбор ошибок → теория → тесты по ссылкам (85%) → фразы вслух → перевод.', g:'grammar', href:'#/day/next'},
+  {min:10, t:'Слова', d:'Тренажёр слов: новые слова дня и те, у кого подошёл срок. Остались силы: не угаданные.', href:'#/vocab'},
+  {min:15, t:'Mr. X: письмо + говорение', d:'Прочитать письмо вслух, ответить письменно, проверить по чек-листу. Потом ответ голосом через Win+H.', g:'writing', href:'#/day/let'},
+  {min:20, t:'Тренажёр автоматизма', d:'Текущая тема на время, пока «на автомате» не станет больше половины вопросов.', g:'grammar', href:'#/drill'},
+  {min:10, t:'5 своих предложений', d:'5 предложений о своей жизни на тему недели. Поле для них в заданиях модуля.', g:'grammar'},
+  {min:20, t:'Видео: охота на грамматику', d:'Серия мультика с английскими субтитрами. Выпиши 3 места, где встретилась тема недели.', g:'video'},
+]},
+
 fix: {ru:'Ты эксперт в психологии, и тебе нужно продвигать свою страницу в Instagram.', bad:'For example you are expert in psychology and you are need развивать your Instagram page', a:["You're an expert in psychology, and you need to grow your Instagram page.", "You're an expert in psychology and you need to grow your Instagram page.", "You are an expert in psychology, and you need to grow your Instagram page.", "You are an expert in psychology and you need to grow your Instagram page.", "You're an expert in psychology, and you need to promote your Instagram page.", "You're an expert in psychology and you need to promote your Instagram page.", "You are an expert in psychology and you need to promote your Instagram page.", "You're a psychology expert, and you need to grow your Instagram page.", "You're a psychology expert and you need to promote your Instagram page.", "You're an expert in psychology, and you need to develop your Instagram page.", "You're an expert in psychology and you need to develop your Instagram page."], note:'Две вещи. Expert = один человек, профессия → an (expert начинается с гласного звука). Need сам глагол → you need, без are. Дальше to + глагол: need to grow.', from:'письма 8 декабря'},
 
 tasks: [
-{block:'Тренажёр автоматизма', min:20, d:`Тема <b>Множественное число</b>, кнопка блока откроет тренажёр. Цель: «на автомате» больше половины вопросов. Не спеши: в тренажёре важна не скорость, а чтобы ответ приходил сам. Вчерашние промахи в темах: <b>a pair of</b> headphones и five <b>days</b> a week.`, field:'Сколько вопросов и сколько «на автомате»:\n\nНа чём споткнулся:', rows:4},
+{block:'Тренажёр автоматизма', min:20, d:`Тема <b>Множественное число</b>, кнопка блока откроет тренажёр. Цель: «на автомате» больше половины вопросов. Не спеши: в тренажёре важна не скорость, а чтобы ответ приходил сам. Промахи вторника в темах: <b>a pair of</b> headphones и five <b>days</b> a week.`, field:'Сколько вопросов и сколько «на автомате»:\n\nНа чём споткнулся:', rows:4},
 {block:'5 своих предложений', min:10, d:`Пять предложений о своей жизни, в каждом множественное число. 1) people, children, men или women. 2) Слово на -es: boxes, dishes, glasses, heroes. 3) -ies или -ves: cities, parties, shelves, wives. 4) Неисчисляемое без -s и без a: content, music, information, money. 5) <b>One of my …</b> + глагол с -s. Пиши без подсказок, проверю в разборе.`, field:'1.\n2.\n3.\n4.\n5.', rows:6},
 {block:'Видео: охота на грамматику', min:20, d:`Infinity Train, следующая серия, которую ещё не видел. Английские субтитры. Выпиши <b>3 места</b> с множественным числом, лучше необычным (heroes, people, children, -ies, -ves). И <b>1 место</b>, где слово без -s, хотя по-русски их много: money, stuff, news, information. Запиши время и фразу целиком.`, field:'Серия:\n\n1. (время) фраза:\n2.\n3.\n\nБез -s:', rows:7}
 ],
@@ -26,7 +37,8 @@ warmup: [
 
 review: `
 <div class="rule daynote"><p><b>Коротко о дне 8 декабря.</b> 109 минут из 90, все пять блоков, второй полный день подряд. Перевод 5 из 8 (накануне 3), people, children, women и mice сразу верно. Повторение 75%. Слабое место: разминка 0 из 3, и ошибка дня второй раз не совпала.</p>
-<p><b>Письмо тебе.</b> Диктовка про Цайль — твой лучший устный текст. 76 слов, there are шесть раз, shops, cafes, tourists, musicians, а people без -s. Тему ты выучил утром, а вечером она уже работала в речи. Так и должно быть. Теперь неприятное. В письме вернулось «you are need», а эта ошибка два отчёта была чистой. И «it automate… and creates»: одно it, два глагола, у одного -s есть, у другого нет. Так бывает, когда мысль сложнее английского: голова занята смыслом, рука пишет по-русски. Правило ты знаешь, значит, нужна проверка после письма: найди каждое it и he и посмотри на глагол после. По неделе: перевод 8 из 16, это 50%. Чтобы выйти на цель 70%, нужно 6–7 из 8 в каждый из оставшихся дней. Задача на сегодня одна: ошибка дня из твоего письма с первой попытки.</p></div>
+<p><b>Коротко о среде.</b> Только слова. Остальной план среды переехал на сегодня целиком.</p>
+<p><b>Письмо тебе.</b> Диктовка про Цайль — твой лучший устный текст. 76 слов, there are шесть раз, shops, cafes, tourists, musicians, а people без -s. Тему ты выучил утром, а вечером она уже работала в речи. Так и должно быть. Теперь неприятное. В письме вернулось «you are need», а эта ошибка два отчёта была чистой. И «it automate… and creates»: одно it, два глагола, у одного -s есть, у другого нет. Так бывает, когда мысль сложнее английского: голова занята смыслом, рука пишет по-русски. Правило ты знаешь, значит, нужна проверка после письма: найди каждое it и he и посмотри на глагол после. По неделе: перевод 8 из 16, это 50%. Среда выпала, дней с переводом осталось три. Чтобы выйти на цель 70%, нужно 7 из 8 в каждый из них. Задача на сегодня одна: ошибка дня из твоего письма с первой попытки.</p></div>
 
 <h2>Ошибка дня: «I have a small cafe» второй раз</h2>
 <div class="fix"><span><s>I have a small cafe on my street.</s> → <b>There's a small café on my street.</b></span><span class="mute">I have = «у меня есть, я владею». Звучит так, будто кафе твоё. Русское «у меня на улице есть» говорит про место, а не про владение. Если что-то где-то есть → there is. Хорошая новость: on my street уже без the, это ушло.</span></div>
@@ -312,6 +324,6 @@ plan: ['On my desk there are two…', 'I use my… every day.', 'I have a lot of
 },
 
 think: `
-<div class="rule"><b>Правило среды:</b> найди каждое it и he и посмотри на глагол после. Есть -s? Нет перед ним am / is / are? Две секунды на предложение.</div>
+<div class="rule"><b>Правило дня:</b> найди каждое it и he и посмотри на глагол после. Есть -s? Нет перед ним am / is / are? Две секунды на предложение.</div>
 <p class="mute">Сократ и софисты. Софисты учили спорить так, чтобы победить, а не чтобы найти правду. Сократ всю жизнь задавал им вопросы. Mr. X спрашивает о том же, что и Боэций: мысли извне приходят всегда, но кто решает, какие из них оставить?</p>`
 };
