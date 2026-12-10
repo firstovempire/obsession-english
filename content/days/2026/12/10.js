@@ -36,7 +36,7 @@ warmup: [
 ],
 
 review: `
-<div class="rule daynote"><p><b>Коротко о дне 8 декабря.</b> 109 минут из 90, все пять блоков, второй полный день подряд. Перевод 5 из 8 (накануне 3), people, children, women и mice сразу верно. Повторение 75%. Слабое место: разминка 0 из 3, и ошибка дня второй раз не совпала.</p>
+<div class="rule daynote"><p><b>Коротко о дне 8 декабря.</b> 109 минут из 90, все пять блоков, второй полный день подряд. Перевод 5 из 8 (накануне 3), people, children, women и mice сразу верно. Повторение 75%. Shadowing: 15 минут, 10 фрагментов, разбор ниже. Слабое место: разминка 0 из 3, и ошибка дня второй раз не совпала.</p>
 <p><b>Коротко о среде.</b> Только слова. Остальной план среды переехал на сегодня целиком.</p>
 <p><b>Письмо тебе.</b> Диктовка про Цайль — твой лучший устный текст. 76 слов, there are шесть раз, shops, cafes, tourists, musicians, а people без -s. Тему ты выучил утром, а вечером она уже работала в речи. Так и должно быть. Теперь неприятное. В письме вернулось «you are need», а эта ошибка два отчёта была чистой. И «it automate… and creates»: одно it, два глагола, у одного -s есть, у другого нет. Так бывает, когда мысль сложнее английского: голова занята смыслом, рука пишет по-русски. Правило ты знаешь, значит, нужна проверка после письма: найди каждое it и he и посмотри на глагол после. По неделе: перевод 8 из 16, это 50%. Среда выпала, дней с переводом осталось три. Чтобы выйти на цель 70%, нужно 7 из 8 в каждый из них. Задача на сегодня одна: ошибка дня из твоего письма с первой попытки.</p></div>
 
@@ -94,6 +94,7 @@ review: `
 <div class="fix"><span>✓ <b>Oh, a murder slipped my mind.</b> → лучше <b>the murder</b></span><span class="mute">Slipped my mind = «вылетело из головы», хорошая живая фраза. The: убийство конкретное, из книги.</span></div>
 
 <h2>Shadowing: Infinity Train</h2>
+<p class="mute">15 минут из 15, блок выполнен. 10 фрагментов, к каждому ты дал правильный вариант или отметку «верно».</p>
 <div class="fix"><span><b>I can't take you with me</b>: can't как «кэн»</span><span class="mute">В американском t в can't почти не звучит. Различай по гласной и ударению. Can в потоке слабое, «кн»: I can go = «ай кн гоу». Can't полное и под ударением: I can't go = «ай КЭН гоу».</span></div>
 <div class="fix"><span><b>You'll be with the Cat now</b></span><span class="mute">You will → you'll, «юл». Will сжимается до л. Это будущее время, тема позже, пока узнавай на слух.</span></div>
 <div class="fix"><span><b>Oh, if it helps you</b></span><span class="mute">If it сливается в «ифит». Help ты услышал верно, а if it пропал как одно слово.</span></div>
@@ -101,6 +102,7 @@ review: `
 <div class="fix"><span>5 и 6 — одна фраза: <b>Sit tight, and I'll have the Conductor sort out this whole mess.</b></span><span class="mute">Sit tight = «сиди спокойно и жди». I'll have the Conductor sort out = «я поручу Кондуктору разобраться». Have кого-то + глагол = «поручить», это B1, просто узнавай. Sort out = разобраться, уладить. Whole mess = «весь этот бардак». «Алзэ» = I'll have the: have сжимается до «в». Ты прав: не знал слов, поэтому не угадал. Sit tight ушло в повторение.</span></div>
 <div class="fix"><span><s>Mrs Tulip</s> → <b>Ms Tulip</b></span><span class="mute">Mrs «мисиз» = замужняя женщина. Ms «миз» = любая женщина, не важно, замужем ли. Сейчас чаще говорят Ms.</span></div>
 <div class="fix"><span><s>Hero, we need hero</s> → <b>Heroes, we need heroes.</b></span><span class="mute">Hero → heroes: -es после o, как potato → potatoes. Читается «хироуз», а z в конце тихий, поэтому ты слышал hero. Тема дня в живой речи.</span></div>
+<div class="fix"><span><s>How would you like a try an exciting…</s> → <b>How would you like to try an exciting…</b></span><span class="mute">Фрагмент 8 ты отметил как верный, но здесь должно быть to. После would like глагол идёт с to: like to try. В быстрой речи to сжимается до «тэ» или «дэ», поэтому ты услышал a. A перед глаголом try не ставится. Смысл фразы: «Как насчёт попробовать…?»</span></div>
 
 <h2>Повторение</h2>
 <p class="mute">75%, лучший результат за неделю. Не вспомнил «I'm learning English». Am learning = «учу сейчас, в этот период жизни». I learn English = «учу вообще, как привычка». Обе верны, но про свой год с английским говорят I'm learning.</p>`,
