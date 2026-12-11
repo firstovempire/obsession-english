@@ -1,5 +1,6 @@
 /* Модули дня: архив год → месяц → число, страница модуля, отчёт для Claude. */
-import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, norm, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso, redirect } from './core.js';
+import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso, redirect } from './core.js';
+import { compare } from './answer.js';
 import { enrollDay, todayList, srsReport } from './srs.js';
 import { modScore, mastery, topicEntry, PASS, testRuns } from './grammar.js';
 import { planReport, factMin, readingNow } from './method.js';
@@ -66,10 +67,10 @@ function wireTr(d, s, onChange = () => {}) {
     cl.forEach(c => c.onchange = () => { box.classList.remove('cl-need'); paintCl(); });
     const render = () => { paintCl();
       const r = bucket[i]; if (!r || r.ok == null) { fb.innerHTML = ''; return; }
-      const best = t.a[0];
+      const { best, rest } = compare(r.v, t.a), also = rest.map(esc).join(' / ');
       fb.innerHTML = r.ok === true
-        ? `<div class="why ok"><b class="h">${r.self ? 'Отмечено как верное: проверю в отчёте' : 'Верно'}</b>${esc(best)} ${sayBtns(best)}${t.note ? `<p class="mute">${t.note}</p>` : ''}</div>`
-        : `<div class="why bad"><b class="h">Сравни с образцом</b><p class="df">${diff(r.v, best)}</p>${t.a.length > 1 ? `<p class="mute">Тоже верно: ${t.a.slice(1).map(esc).join(' / ')}</p>` : ''}${t.note ? `<p>${t.note}</p>` : ''}${sayBtns(best)}
+        ? `<div class="why ok"><b class="h">${r.self ? 'Отмечено как верное: проверю в отчёте' : 'Верно'}</b>${esc(r.self ? r.v : best)} ${sayBtns(best)}${r.self ? `<p class="mute">Образец: ${esc(best)}</p>` : ''}${also ? `<details><summary>Тоже верно</summary><p class="mute">${also}</p></details>` : ''}${t.note ? `<p class="mute">${t.note}</p>` : ''}</div>`
+        : `<div class="why bad"><b class="h">Сравни с образцом</b><p class="df">${diff(r.v, best)}</p>${also ? `<p class="mute">Тоже верно: ${also}</p>` : ''}${t.note ? `<p>${t.note}</p>` : ''}${sayBtns(best)}
            <div class="btns sm"><button class="btn alt mine">Мой вариант тоже верный</button><button class="btn alt redo">Написать заново</button></div></div>`;
       wireCommon(fb);
       const m = fb.querySelector('.mine'); if (m) m.onclick = () => { r.ok = true; r.self = true; save(); render(); onChange(); };
@@ -78,7 +79,7 @@ function wireTr(d, s, onChange = () => {}) {
     const check = () => {
       const v = inp.value.trim(); if (!v) return;
       if (cl.length && !clOk()) { box.classList.remove('cl-need'); void box.offsetWidth; box.classList.add('cl-need'); (cl.find(c => !c.checked) || cl[0]).focus(); return; }
-      const ok = t.a.some(x => norm(x) === norm(v)), p = bucket[i];
+      const { ok } = compare(v, t.a), p = bucket[i];
       bucket[i] = p && p.first ? Object.assign(p, { v, ok, self: false }) : { v, ok, first: v, fo: ok };
       const r = bucket[i]; r.att = (r.att || 0) + 1; if (!ok && !(r.bad || []).includes(v)) (r.bad || (r.bad = [])).push(v);
       cl.forEach(c => c.checked = false); /* следующая попытка: снова пройти чек-лист */

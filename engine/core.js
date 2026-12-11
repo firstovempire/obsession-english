@@ -1,4 +1,5 @@
 /* Ядро: хранилище, каталог, загрузка контента, маршрутизатор, общие функции интерфейса. */
+import { norm } from './answer.js';
 
 /* ---------- хранилище: один ключ, версия схемы, перенос старых данных ---------- */
 const KEY = 'eng-v2';
@@ -57,9 +58,7 @@ export const cls = x => CLS[String(x).toLowerCase()];
 export const tag = x => cls(x) ? `<span class="ar ar-${cls(x)}">${x}</span>` : x;
 export const fmt = s => String(s).replace(/\[(a \/ an|an|at|a|doesn't|don't|does|do|-s|these|those|this|that|the|in|on|for|—)\]/gi, (m, x) => tag(x));
 export const plain = s => String(s).replace(/\[|\]/g, '');
-const CON = { "i'm": 'i am', "you're": 'you are', "we're": 'we are', "they're": 'they are', "he's": 'he is', "she's": 'she is', "it's": 'it is', "that's": 'that is', "what's": 'what is', "there's": 'there is', "don't": 'do not', "doesn't": 'does not', "isn't": 'is not', "aren't": 'are not', "can't": 'cannot', "i've": 'i have', "let's": 'let us', "i'd": 'i would', "won't": 'will not' };
-export const norm = s => String(s).toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, ' ').replace(/\s+/g, ' ').trim()
-  .split(' ').map(w => CON[w] || w).join(' ').replace(/\bcan not\b/g, 'cannot');
+export { norm };
 export function diff(user, model) { // подсветка: чего не хватает (ins) и что лишнее (del), по словам
   const a = user.trim().split(/\s+/).filter(Boolean), b = model.trim().split(/\s+/), k = norm;
   const L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
