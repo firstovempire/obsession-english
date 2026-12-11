@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T19:06:28.062Z",
+ "built": "2026-12-11T19:25:45.346Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -1783,11 +1783,11 @@
   },
   {
    "en": "ending",
-   "ru": "концовка",
+   "ru": "концовка, финал (книги, фильма)",
    "src": "твоё письмо",
    "day": "2026-12-11",
    "tag": "книги и кино",
-   "ex": "The ending is a surprise."
+   "ex": "The ending of the book is a surprise."
   },
   {
    "en": "recommend",
@@ -1860,6 +1860,22 @@
    "day": "2026-12-11",
    "tag": "дом и город",
    "ex": "Plato is sleeping on her coat."
+  },
+  {
+   "en": "so that",
+   "ru": "чтобы (дальше новое подлежащее)",
+   "src": "твоё письмо",
+   "day": "2026-12-11",
+   "tag": "связки",
+   "ex": "I write new words down so that I don't forget them."
+  },
+  {
+   "en": "fall for a trick",
+   "ru": "попасться на уловку",
+   "src": "твоё письмо",
+   "day": "2026-12-11",
+   "tag": "мысль",
+   "ex": "Smart people fall for this trick too."
   },
   {
    "en": "probably",

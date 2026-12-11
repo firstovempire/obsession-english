@@ -71,8 +71,8 @@ review: `
 <div class="fix"><span><s>There is Sartr opinion but there is Ligotti opinion.</s> → <b>There's Sartre's opinion, and there's Ligotti's opinion.</b></span><span class="mute">Мнение чьё? Сартра → Sartre<b>'s</b>. Без 's слова просто стоят рядом. В том же письме ты написал Aristotle's верно. Проще: Sartre and Ligotti have different opinions.</span></div>
 <div class="fix"><span>✓ <b>They are different. I don't know who is right.</b></span><span class="mute">Лучшее место письма. Порядок слов после I don't know идеальный: who is right.</span></div>
 <div class="fix"><span>✓ <b>I am reading Aristotle's Sophistical Refutations now.</b></span><span class="mute">Am + reading для «сейчас» и 's у Аристотеля. Без ошибок.</span></div>
-<div class="fix"><span>(слишком сложная лексика для меня, но я попробую) → <b>The vocabulary is too difficult for me, but I'll try.</b></span><span class="mute">Лексика = vocabulary. Слишком = too. I'll try = «я попробую», пока как готовая фраза.</span></div>
-<div class="fix"><span><s>Aristotle wanted to structure all Sophistical tricks that you don't catch them</s> → <b>Aristotle wanted to describe all the sophists' tricks so that people don't fall for them.</b></span><span class="mute">1) «Чтобы» + новое подлежащее = <b>so that</b>. 2) Catch = «поймать». Попасться на уловку = <b>fall for</b> a trick. 3) Уловки чьи? Софистов → the sophists'. У слова на -s апостроф стоит в конце.</span></div>
+<div class="fix"><span>(слишком сложная лексика для меня, но я попробую) → <b>It's hard for me to write this in English, but I'll try.</b> или <b>I don't have the words for this yet, but I'll try.</b></span><span class="mute">Ты имел в виду: тебе трудно написать это по-английски, а не что у Аристотеля сложные слова. Трудно мне сделать что-то = It's hard for me to + глагол. I don't have the words = мне не хватает слов. I'll try = «я попробую», пока как готовая фраза.</span></div>
+<div class="fix"><span><s>Aristotle wanted to structure all Sophistical tricks that you don't catch them</s> → <b>Aristotle wanted to describe all the sophists' tricks so that people don't fall for them.</b></span><span class="mute">1) «Чтобы» + новое подлежащее = <b>so that</b>. 2) Catch = «поймать». Попасться на уловку = <b>fall for</b> a trick. 3) Уловки чьи? Софистов → the sophists'. У слова на -s апостроф стоит в конце. The здесь относится к sophists, а не к tricks: the sophists = те самые софисты, конкретная группа людей во времена Аристотеля. Как the Greeks = древние греки. Без the (all sophists' tricks) тоже понятно, но звучит как «уловки любых софистов вообще».</span></div>
 <div class="fix"><span><s>may be later I will read Lovecraft</s> → <b>Maybe later I'll read Lovecraft.</b></span><span class="mute">«Может быть» в начале = <b>maybe</b>, одно слово. May be раздельно = «может являться»: He may be at home.</span></div>
 <div class="fix"><span>✓ <b>A lot of smart people like Lovecraft.</b></span><span class="mute">Smart без -s, people без -s, like без -s. Всё верно.</span></div>
 <div class="fix"><span><s>What did you think about the film Fight Club</s> → <b>What do you think about the film Fight Club?</b></span><span class="mute">Did не ошибка: так спрашивают, когда знают, что человек фильм смотрел. Ты этого не знаешь → do. И вопросительный знак.</span></div>
@@ -271,7 +271,7 @@ phrases: [
 ],
 
 vocab: [
-{en:'ending', tag:'книги и кино', ru:'концовка', src:'твоё письмо', ex:'The ending is a surprise.'},
+{en:'ending', tag:'книги и кино', ru:'концовка, финал (книги, фильма)', src:'твоё письмо', ex:'The ending of the book is a surprise.'},
 {en:'recommend', tag:'действия', ru:'рекомендовать, советовать', src:'твоё письмо', ex:'I recommend this café.'},
 {en:'famous', tag:'книги и кино', ru:'известный, знаменитый', src:'твоё письмо', ex:"It isn't a famous book."},
 {en:'trick', tag:'мысль', ru:'уловка, трюк', src:'письмо Mr. X', ex:'Aristotle describes thirteen tricks.'},
@@ -281,6 +281,8 @@ vocab: [
 {en:'invisible', tag:'место', ru:'невидимый', src:'письмо Mr. X', ex:'The strings are invisible.'},
 {en:'angry', tag:'чувства', ru:'злой, сердитый', src:'письмо Mr. X', ex:'The book is angry and funny.'},
 {en:'coat', tag:'дом и город', ru:'пальто', src:'письмо Mr. X', ex:'Plato is sleeping on her coat.'},
+{en:'so that', tag:'связки', ru:'чтобы (дальше новое подлежащее)', src:'твоё письмо', ex:"I write new words down so that I don't forget them."},
+{en:'fall for a trick', tag:'мысль', ru:'попасться на уловку', src:'твоё письмо', ex:"Smart people fall for this trick too."},
 {en:'probably', tag:'связки', ru:'наверное, вероятно', src:'частотные', ex:"He's probably at home."}
 ],
 
