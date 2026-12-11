@@ -1,7 +1,7 @@
 // Тесты сравнения перевода с образцами (engine/answer.js). Запуск: npm test.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { norm, compare } from '../engine/answer.js';
+import { norm, compare, pastError } from '../engine/answer.js';
 
 const PHIL = ['I like talking to you about philosophy.', 'I like talking with you about philosophy.', 'I enjoy talking to you about philosophy.', 'I enjoy talking with you about philosophy.'];
 
@@ -33,4 +33,24 @@ test('в остальных нет дублей, которые отличают
 
 test('один вариант и ответ совсем не похож', () => {
   assert.deepEqual(compare('xyz', ['We need heroes.']), { ok: false, best: 'We need heroes.', rest: [] });
+});
+
+const FILM = ["I don't understand that film.", "I don't understand this movie.", "I don't understand this film."];
+
+test('старая ошибка: зачёркнута только опечатка, верные слова не тронуты', () => {
+  assert.equal(pastError("I don't inderstand this film", FILM), "I don't <del>inderstand</del> this film.");
+});
+
+test('старая ошибка: верное слово не подсказываем, на месте пропуска «…»', () => {
+  const r = pastError('Do your mom work in hospital', ['Does your mom work in a hospital?']);
+  assert.equal(r, '<del>Do</del> your mom work in <ins>…</ins> hospital?');
+  assert.ok(!r.includes('Does'));
+});
+
+test('старая ошибка: несколько пропусков подряд дают одну метку', () => {
+  assert.equal(pastError('I go', ['I go to the gym']), 'I go <ins>…</ins>');
+});
+
+test('старая ошибка: целиком неверный ответ зачёркнут весь, текст экранирован', () => {
+  assert.equal(pastError('<b>', ['Hello']), '<del>&lt;b&gt;</del>');
 });

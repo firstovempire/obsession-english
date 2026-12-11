@@ -22,3 +22,25 @@ export function compare(answer, variants) {
   const rest = variants.filter(x => { const k = norm(x); if (seen.has(k)) return false; seen.add(k); return true; });
   return { ok: min === 0, best, rest };
 }
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export function diff(user, model) { // подсветка: чего не хватает (ins) и что лишнее (del), по словам
+  const a = user.trim().split(/\s+/).filter(Boolean), b = model.trim().split(/\s+/), k = norm;
+  const L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = k(a[i]) === k(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0; const out = [];
+  while (i < a.length || j < b.length) {
+    if (i < a.length && j < b.length && k(a[i]) === k(b[j])) { out.push(esc(b[j])); i++; j++; }
+    else if (j < b.length && (i >= a.length || L[i][j + 1] >= L[i + 1][j])) { out.push(`<ins>${esc(b[j])}</ins>`); j++; }
+    else { out.push(`<del>${esc(a[i])}</del>`); i++; }
+  }
+  return out.join(' ');
+}
+
+/* старая неверная попытка: лишние и неверные слова зачёркнуты, на месте пропуска «…»; верные слова не подсказываем.
+   Метка пропуска рядом с зачёркнутым словом не нужна: это замена слова, а не пропуск */
+const GAP = '<ins>…</ins>', isDel = w => !!w && w.startsWith('<del>');
+export function pastError(bad, variants) {
+  const t = diff(bad, compare(bad, variants).best).split(' ').map(w => w.startsWith('<ins>') ? GAP : w);
+  return t.filter((w, i) => w !== GAP || (t[i - 1] !== GAP && !isDel(t[i - 1]) && !isDel(t[i + 1]))).join(' ');
+}

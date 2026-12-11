@@ -1,5 +1,5 @@
 /* Ядро: хранилище, каталог, загрузка контента, маршрутизатор, общие функции интерфейса. */
-import { norm } from './answer.js';
+import { norm, diff } from './answer.js';
 
 /* ---------- хранилище: один ключ, версия схемы, перенос старых данных ---------- */
 const KEY = 'eng-v2';
@@ -58,19 +58,7 @@ export const cls = x => CLS[String(x).toLowerCase()];
 export const tag = x => cls(x) ? `<span class="ar ar-${cls(x)}">${x}</span>` : x;
 export const fmt = s => String(s).replace(/\[(a \/ an|an|at|a|doesn't|don't|does|do|-s|these|those|this|that|the|in|on|for|—)\]/gi, (m, x) => tag(x));
 export const plain = s => String(s).replace(/\[|\]/g, '');
-export { norm };
-export function diff(user, model) { // подсветка: чего не хватает (ins) и что лишнее (del), по словам
-  const a = user.trim().split(/\s+/).filter(Boolean), b = model.trim().split(/\s+/), k = norm;
-  const L = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
-  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--) L[i][j] = k(a[i]) === k(b[j]) ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  let i = 0, j = 0; const out = [];
-  while (i < a.length || j < b.length) {
-    if (i < a.length && j < b.length && k(a[i]) === k(b[j])) { out.push(esc(b[j])); i++; j++; }
-    else if (j < b.length && (i >= a.length || L[i][j + 1] >= L[i + 1][j])) { out.push(`<ins>${esc(b[j])}</ins>`); j++; }
-    else { out.push(`<del>${esc(a[i])}</del>`); i++; }
-  }
-  return out.join(' ');
-}
+export { norm, diff };
 
 /* ---------- озвучка ---------- */
 let voice = null;
