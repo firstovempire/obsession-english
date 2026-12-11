@@ -39,7 +39,7 @@ function answer(en, d, easy) {
 const ST = { new: ['новое', ''], learning: ['учу', 'mid'], rest: ['на отдыхе', 'ok'], learned: ['выучено', 'ok'] };
 const cr = last => crumbs(['#/', 'Главная'], last ? ['#/vocab', 'Слова'] : 'Слова', ...(last ? [last] : []));
 /* ---------- вкладки раздела «Слова» ---------- */
-export const vtabs = on => `<nav class="vtabs">${[['vocab', 'Тренировка'], ['vocab/sets', 'Коллекции'], ['words', 'Словарь']].map(([h, t]) => `<a href="#/${h}" class="${on === h ? 'on' : ''}">${t}</a>`).join('')}</nav>`;
+export const vtabs = on => `<nav class="vtabs">${[['vocab', 'Тренировка'], ['vocab/play', 'Игры'], ['vocab/sets', 'Коллекции'], ['words', 'Словарь']].map(([h, t]) => `<a href="#/${h}" class="${on === h ? 'on' : ''}">${t}</a>`).join('')}</nav>`;
 
 /* ---------- коллекции: день, неделя, месяц, тема, всё ---------- */
 const enrolled = () => { const v = V(); return [...wordMap().values()].filter(w => v[w.en]); };
@@ -232,20 +232,41 @@ function all() {
     return `<tr><td><b>${esc(w.en)}</b><small class="mute">${esc(w.ru)} · ${esc(w.src || '')}</small></td><td style="white-space:nowrap"><small>${dir(e.er)} · ${dir(e.re)}${(e.er.l || 0) + ((e.re || {}).l || 0) ? ` · промахов ${(e.er.l || 0) + ((e.re || {}).l || 0)}` : ''}</small></td><td style="width:1%"><span class="pill ${c}">${t}</span></td></tr>`; }).join('')}</table>`, cr('все слова'));
 }
 
+/* ---------- игры (games.js) ---------- */
+export const enrolledWords = () => { enrollWords(); return enrolled(); };
+/* ответ в игре: сроки повторов не двигает, но промах ставит слово в «не угаданные», а угадывание помогает выйти.
+   d: er — узнал английское, re — вспомнил английское сам (если «пишу» ещё закрыт, считаем в er) */
+export function gameMark(en, d, ok) {
+  const e = V()[en]; if (!e) return; const r = e[d] || e.er; track(r, ok, Date.now()); save();
+}
+/* итог игры в журнал: S.games.log[время] = {m, n, miss: [en]}; рекорд — S.games.best[m]. Журнал хранится 60 дней */
+export function gameLog(m, n, miss) {
+  const G = S.games || (S.games = {}), L = G.log || (G.log = {}), now = Date.now(), old = now - 60 * DAY;
+  for (const k in L) if (+k < old) delete L[k];
+  L[now] = { m, n, miss: [...new Set(miss)] }; save();
+}
+const GAME_T = { pairs: 'пары', cloze: 'пропуск', letters: 'буквы', phrase: 'фраза', sprint: 'спринт' };
+function gamesReport(from) {
+  const ent = Object.entries((S.games || {}).log || {}).filter(([t]) => +t > from).map(([, x]) => x); if (!ent.length) return '';
+  const by = {}; for (const x of ent) by[x.m] = (by[x.m] || 0) + 1;
+  const miss = [...new Set(ent.flatMap(x => x.miss || []))];
+  return `\nИгры: ${Object.entries(by).map(([m, n]) => `${GAME_T[m] || m} ×${n}`).join(', ')}${miss.length ? ` · ошибки: ${miss.join(' | ')}` : ''}`;
+}
+
 /* ---------- для других страниц ---------- */
 export const knownWords = () => { const v = V(); return Object.keys(v).filter(en => isKnown(v[en])); };
 export const learningWords = () => { const v = V(); return Object.keys(v).filter(en => !isKnown(v[en])); };
 /* отчёт: первые ответы за день (засчитанные) с прошлого отчёта */
 export function vocabReport(from) {
   const L = S.vlog || {}, ent = Object.keys(L).map(Number).filter(t => t > from).sort((a, b) => a - b).map(t => L[t]);
-  const c = counts(); if (!ent.length) return `--- Тренажёр слов ---\nНе занимался. На сегодня: ${c.due}, не угаданных: ${c.miss}`;
+  const c = counts(); if (!ent.length) return `--- Тренажёр слов ---\nНе занимался. На сегодня: ${c.due}, не угаданных: ${c.miss}${gamesReport(from)}`;
   const first = ent.filter(x => x.c), by = d => { const a = first.filter(x => x.d === d); return `${a.filter(x => x.g).length} из ${a.length}`; };
   const miss = [...new Set(first.filter(x => !x.g).map(x => x.e + (x.d === 're' ? ' (пишу)' : '')))], up = [...new Set(ent.filter(x => x.up).map(x => x.e))];
   const neu = Object.values(V()).filter(e => e.er.first > from).length;
   return `--- Тренажёр слов ---\nОтветов: ${ent.length} (засчитано ${first.length}), новых слов: ${neu}\nС первого раза: узнаю ${by('er')} · пишу ${by('re')}` +
     (miss.length ? `\nНе угадал: ${miss.join(' | ')}` : '') + (up.length ? `\nУшли на отдых или выучены: ${up.join(', ')}` : '') +
     Object.entries(S.vmonth || {}).filter(([, x]) => x.t > from).map(([k, x]) => `\nПовтор месяца ${k}: с первого раза ${x.ok} из ${x.n}`).join('') +
-    `\nСейчас: учу ${c.learning + c.fresh}, на отдыхе ${c.rest}, выучено ${c.learned}, не угаданных ${c.miss}`;
+    `\nСейчас: учу ${c.learning + c.fresh}, на отдыхе ${c.rest}, выучено ${c.learned}, не угаданных ${c.miss}` + gamesReport(from);
 }
 
 export function register() {

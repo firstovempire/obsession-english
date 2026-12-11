@@ -8,6 +8,7 @@ import * as progress from './progress.js';
 import * as search from './search.js';
 import * as words from './words.js';
 import * as vocab from './vocab.js';
+import * as games from './games.js';
 import * as rank from './rank.js';
 import { cloudStart, cloudLogin, cloudLogout, cloudSyncNow, cloudAfterImport, cloudUser, cloudStatus, cloudLastSync, cloudEnabled, onCloud } from './sync.js';
 
@@ -79,7 +80,7 @@ offlineSetup();
     document.getElementById('app').innerHTML = `<h1>Сайт не загрузился</h1><p>Не удалось прочитать <code>content/catalog.json</code>. Если открываешь файл с диска, открой сайт по ссылке GitHub Pages: модули работают только через сервер.</p>`; return;
   }
   srs.enrollDecks();
-  [grammar, srs, days, method, progress, search, words, vocab, rank].forEach(m => m.register());
+  [grammar, srs, days, method, progress, search, words, vocab, games, rank].forEach(m => m.register());
   route(/^$/, todayPage);
   route(/^settings$/, settings);
   // старые ссылки вида #/to-be/need/test → #/g/to-be/need/test

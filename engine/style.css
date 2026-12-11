@@ -383,3 +383,33 @@ html:has(.vstage),body:has(.vstage){overflow-x:clip}
 .vtabs a.on{color:var(--ink);border-bottom-color:var(--a)}
 .vword.ph{font-size:clamp(22px,5vw,30px)}
 .vrrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.vrrow .inp{width:88px}
+
+/* ---------- игры со словами (games.js) ---------- */
+.gshake{animation:clshake .3s 2}
+.gtip{margin:4px 0 10px}
+.gpairs{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(48px,14vw,120px);touch-action:none;user-select:none;-webkit-user-select:none;margin:8px 0 18px}
+.gcol{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.glines{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:visible}
+.gi{font:inherit;font-size:17px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 10px;min-height:52px;cursor:pointer;text-align:center;line-height:1.25;transition:border-color .2s,background .2s,opacity .3s,transform .15s}
+.gi:hover{border-color:var(--mute)}.gi.on{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 25%,transparent);transform:scale(1.03)}
+.gi.done{cursor:default;opacity:.8}
+.gl{fill:none;stroke-width:4;stroke-linecap:round}
+.gl.drag{stroke:var(--a);stroke-dasharray:2 9;opacity:.85}
+.gl.bad{stroke:var(--bad);animation:gfade .45s forwards}
+.gl.ok{transition:stroke-dashoffset .45s cubic-bezier(.3,.6,.4,1);filter:drop-shadow(0 1px 2px rgb(0 0 0 / .15))}
+.gl.c0{stroke:var(--a)}.gl.c1{stroke:var(--the)}.gl.c2{stroke:var(--at)}.gl.c3{stroke:var(--for)}.gl.c4{stroke:var(--zero)}
+.gi.done.c0{border-color:var(--a)}.gi.done.c1{border-color:var(--the)}.gi.done.c2{border-color:var(--at)}.gi.done.c3{border-color:var(--for)}.gi.done.c4{border-color:var(--zero)}
+@keyframes gfade{60%{opacity:1}to{opacity:0}}
+.gsent{font-size:21px;line-height:1.9;margin:6px 0}
+.gin{display:inline-block;width:auto;padding:4px 8px;font-size:19px;font-weight:700;text-align:center;vertical-align:baseline}
+.gslots,.gtiles{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;align-items:center;margin:12px 0}
+.gslots{border-bottom:2px solid var(--line);padding-bottom:12px}
+.gk{font:inherit;font-size:18px;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:10px;padding:8px 13px;cursor:pointer;transition:opacity .2s,transform .1s}
+.gk:active{transform:scale(.94)}.gk.on{border-color:var(--a)}.gk.used{opacity:.25;cursor:default}
+.gword .gk{min-width:44px;font-size:22px;text-transform:lowercase;padding:8px 0}
+.gspr{text-align:center;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px 16px;margin:14px 0;transition:border-color .2s}
+.gspr.ok{border-color:var(--ok)}.gspr.bad{border-color:var(--bad)}
+.gspr .gen{font-size:30px;font-weight:700;margin:0 0 10px}.gspr .gru{font-size:22px;margin:0;color:var(--mute)}
+.btns.g2 .gno,.btns.g2 .gyes{font-size:18px;padding:14px}
+@media(max-width:520px){.gi{font-size:15px;padding:10px 6px}.gsent{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.gshake,.gl.bad{animation:none}.gl.ok{transition:none}}
