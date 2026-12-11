@@ -1,7 +1,7 @@
 // Тесты логики тренажёра слов (engine/vocab-core.js). Запуск: npm test (node --test, без зависимостей).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom } from '../engine/vocab-core.js';
+import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom, track, MISS_OUT, withDir, shuffle, GAP } from '../engine/vocab-core.js';
 
 const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
 const day = i => D0 + i * DAY;
@@ -174,4 +174,73 @@ test('случайная подборка: ровно n разных, не бо�
   assert.deepEqual(pickRandom(L, 0, rnd), []); assert.deepEqual(pickRandom(L, 'abc', rnd), []); assert.deepEqual(pickRandom(L, -5, rnd), []);
   assert.deepEqual(pickRandom(['x', 'y'], 2, () => 0.999).sort(), ['x', 'y']);   // край генератора
   assert.deepEqual(L, Array.from({ length: 30 }, (_, i) => 'w' + i));            // исходный список не тронут
+});
+
+/* генератор с заданной последовательностью значений [0, 1) */
+const seq = (...xs) => { let i = 0; return () => xs[i++ % xs.length]; };
+
+test('не угаданные: слово уходит после MISS_OUT «угадал» подряд, в тот же день тоже', () => {
+  const V = { a: { er: fresh(D0) } }, r = V.a.er;
+  grade(r, false, D0 + 1, D0); track(r, false, D0 + 1);
+  assert.deepEqual(missedList(V), [{ en: 'a', d: 'er' }]);
+  for (let i = 1; i < MISS_OUT; i++) { grade(r, true, D0 + 9, D0); track(r, true, D0 + 9); }
+  assert.equal(missedList(V).length, 1, 'одного «угадал» мало');
+  track(r, true, D0 + 10);
+  assert.deepEqual(missedList(V), []);
+  assert.equal(r.lv, 0, 'расписание повторов не меняется');
+  assert.equal(MISS_OUT, 2);
+});
+
+test('не угаданные: промах между «угадал» обнуляет серию, новый промах возвращает слово', () => {
+  const V = { a: { er: fresh(D0) } }, r = V.a.er;
+  track(r, false, 1); track(r, true, 2); track(r, false, 3); track(r, true, 4);
+  assert.equal(missedList(V).length, 1);
+  track(r, true, 5); assert.equal(missedList(V).length, 0);
+  track(r, false, 6); assert.equal(missedList(V).length, 1, 'промах в «гонять» тоже возвращает');
+});
+
+test('не угаданные: старые записи без hit — по старому правилу, промах на отдыхе — в списке', () => {
+  const V = {
+    old: { er: { lv: 0, k: 0, due: D0, n: 2, l: 1, miss: 5 } },
+    rested: { er: { lv: 1, k: 0, due: D0, n: 5, l: 1, miss: 1 } },
+  };
+  assert.deepEqual(missedList(V), [{ en: 'old', d: 'er' }]);
+  track(V.rested.er, false, 9);
+  assert.deepEqual(missedList(V).map(x => x.en), ['rested', 'old'], 'свежий промах первым');
+});
+
+test('направление: er/re — каждое слово один раз, mix — как пришло', () => {
+  const items = [{ en: 'a', d: 'er' }, { en: 'a', d: 're' }, { en: 'b', d: 'er' }];
+  assert.deepEqual(withDir(items, 're'), [{ en: 'a', d: 're' }, { en: 'b', d: 're' }]);
+  assert.deepEqual(withDir(items, 'er'), [{ en: 'a', d: 'er' }, { en: 'b', d: 'er' }]);
+  assert.equal(withDir(items, 'mix'), items);
+  assert.equal(withDir(items, undefined), items);
+});
+
+test('сессия: карточка возвращается в случайное место, но не ближе GAP', () => {
+  const items = ['a', 'b', 'c', 'd', 'e', 'f'].map(en => ({ en }));
+  const order = s => { const o = []; let k = 0; while (s.next() && k++ < 99) { o.push(s.next().en); s.answer(true); } return o; };
+  // rnd = 0 → ближайшее допустимое место (через GAP карточек)
+  const near = session(items, 1, seq(0)); near.answer(false);
+  assert.equal(near.next().en, 'b'); near.answer(true);
+  assert.equal(near.next().en, 'c'); near.answer(true);
+  assert.equal(near.next().en, 'a', `промах вернулся через ${GAP}`);
+  // rnd близко к 1 → в конец очереди, а не в блок с первыми
+  const far = session(items, 1, seq(0.99)); far.answer(false);
+  assert.deepEqual(order(far), ['b', 'c', 'd', 'e', 'f', 'a']);
+  assert.equal(GAP, 2);
+});
+
+test('сессия «гонять»: угаданная один раз карточка не держится блоком с соседями', () => {
+  const items = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'].map(en => ({ en }));
+  const s = session(items, 2, seq(0.99));
+  const seen = []; for (let i = 0; i < 8; i++) { seen.push(s.next().en); s.answer(true); }
+  assert.deepEqual(seen, ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'], 'сначала все слова по разу, потом повтор');
+});
+
+test('перемешивание: все элементы на месте, порядок от генератора', () => {
+  const list = [1, 2, 3, 4];
+  assert.deepEqual(shuffle(list, seq(0.99)).slice().sort(), [1, 2, 3, 4]);
+  assert.deepEqual(shuffle(list, seq(0.99)), [4, 1, 2, 3]);
+  assert.deepEqual(list, [1, 2, 3, 4], 'исходный список не меняется');
 });

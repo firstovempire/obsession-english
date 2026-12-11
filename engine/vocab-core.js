@@ -4,13 +4,15 @@
      lv: 0 учу · 1 на отдыхе 14 дней · 2 на отдыхе 45 дней · 3 выучено (проверка раз в полгода)
      k: «легко» подряд, считается только первый ответ за день
      due: с какого дня (полночь, мс) направление снова к повтору · n: засчитанных ответов · l: промахов всего
-     last: время последнего засчитанного ответа · miss: время последнего промаха · first: время первого ответа */
+     last: время последнего засчитанного ответа · miss: время последнего промаха · first: время первого ответа
+     hit: «угадал» подряд после последнего промаха, считаются все ответы · out: 1, пока направление в «не угаданных» */
 export const DAY = 864e5;
 export const STREAK = 3;                 // столько «легко» подряд (в разные дни) → слово уходит на отдых
 export const LEARN_GAP = [0, 1, 2];      // пока учишь: после k-го «легко» подряд слово вернётся через LEARN_GAP[k] дней
 export const REST = [14, 45, 180];       // отдых после ступеней 1, 2, 3
 export const NEW_DAY = 15;               // новых слов и фраз в день, не больше (в модуле 11 слов + 3–4 фразы)
 export const DIRS = ['er', 're'];
+export const MISS_OUT = 2;               // столько «угадал» подряд после промаха → слово уходит из «не угаданных»
 
 export const fresh = due => ({ lv: 0, k: 0, due, n: 0, l: 0 });
 
@@ -29,6 +31,15 @@ export function grade(rec, easy, now, dayStart) {
   const was = rec.lv; rec.lv = Math.min(rec.lv + 1, 3); rec.due = dayStart + REST[rec.lv - 1] * DAY;
   return { counted: true, up: rec.lv > was ? 1 : 0 };
 }
+
+/* «не угаданные»: учитывается каждый ответ, в том числе повторный за день (grade его не засчитывает).
+   Промах ставит направление в список, MISS_OUT «угадал» подряд убирают. Расписание повторов не трогает */
+export function track(rec, easy, now) {
+  if (!easy) { rec.hit = 0; rec.out = 1; rec.miss = now; return; }
+  rec.hit = (rec.hit || 0) + 1; if (rec.hit >= MISS_OUT) delete rec.out;
+}
+/* запись без hit заведена до track: в списке, как раньше, если был промах и слово ещё не на отдыхе */
+const inMissed = r => r.out === 1 || (r.hit === undefined && r.lv === 0 && r.l > 0);
 
 /* «Пишу по-английски» открывается после первого «легко» в «узнаю»: сначала узнать слово, потом вспомнить самому.
    У фразы (entry.p) «пишу» нет: целую фразу буква в букву проверять бессмысленно */
@@ -49,8 +60,8 @@ export function todayQueue(V, dayStart) {
   const newEr = fresh.filter(x => x.d === 'er').slice(0, Math.max(0, NEW_DAY - introduced)), newRe = fresh.filter(x => x.d === 're');
   return [...due, ...newRe, ...newEr].map(({ en, d }) => ({ en, d }));
 }
-/* не угаданные: промахнулся и ещё не заработал отдых заново */
-export const missedList = V => recs(V, r => r.lv === 0 && r.l > 0).sort((a, b) => b.r.miss - a.r.miss).map(({ en, d }) => ({ en, d }));
+/* не угаданные: промахнулся и после этого ещё не угадал MISS_OUT раз подряд */
+export const missedList = V => recs(V, inMissed).sort((a, b) => b.r.miss - a.r.miss).map(({ en, d }) => ({ en, d }));
 /* трудные: 3 промаха и больше за всё время */
 export const hardList = V => recs(V, r => r.l >= 3).sort((a, b) => b.r.l - a.r.l).map(({ en, d }) => ({ en, d }));
 /* статус слова целиком: знаю = вспоминаю сам (re) и это уже держится (ступень ≥ 1) */
@@ -61,17 +72,27 @@ export function status(e) {
 }
 export const isKnown = e => !!(e && e.re && e.re.lv >= 1);
 
-/* сессия: ответил «легко» нужное число раз подряд → карточка уходит из сессии; промах → вернётся через 3 карточки.
-   need = 1 для дневной нормы, 2 для «гонять не угаданные». */
-export function session(items, need) {
+/* направление прогона: mix — как пришло; er или re — каждое слово один раз в этом направлении */
+export const VDIRS = ['mix', 'er', 're'];
+export function withDir(items, dir) {
+  if (dir !== 'er' && dir !== 're') return items;
+  const seen = new Set(); return items.filter(x => !seen.has(x.en) && seen.add(x.en)).map(x => ({ en: x.en, d: dir }));
+}
+
+/* сессия: ответил «легко» нужное число раз подряд → карточка уходит из сессии, иначе возвращается в случайное место
+   очереди, но не раньше чем через GAP карточек (иначе одни и те же слова крутятся блоком).
+   need = 1 для дневной нормы, 2 для «гонять». rnd — генератор [0, 1), в тестах подменяется */
+export const GAP = 2;
+export function session(items, need, rnd = Math.random) {
   const q = items.map(x => ({ ...x, s: 0 })); let answers = 0;
   return {
     next: () => q[0] || null,
     left: () => q.length,
     answers: () => answers,
     answer(easy) { const c = q.shift(); if (!c) return; answers++;
-      if (easy) { c.s++; if (c.s < need) q.splice(Math.min(3, q.length), 0, c); }
-      else { c.s = 0; q.splice(Math.min(3, q.length), 0, c); } },
+      if (easy) c.s++; else c.s = 0;
+      if (c.s >= need) return;
+      const lo = Math.min(GAP, q.length); q.splice(lo + Math.floor(rnd() * (q.length - lo + 1)), 0, c); },
   };
 }
 
@@ -121,3 +142,4 @@ export function pickRandom(list, n, rnd = Math.random) {
   for (let i = 0; i < k; i++) { const j = i + Math.floor(rnd() * (a.length - i)); [a[i], a[j]] = [a[j], a[i]]; }
   return a.slice(0, k);
 }
+export const shuffle = (list, rnd = Math.random) => pickRandom(list, list.length, rnd);
