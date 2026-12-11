@@ -1,5 +1,5 @@
 {
- "built": "2026-12-10T17:37:00.959Z",
+ "built": "2026-12-11T00:12:36.440Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -885,6 +885,27 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-11",
+   "date": "2026-12-11",
+   "type": "regular",
+   "title": "It, Sartre’s и концовка",
+   "focus": "вещь уже названа → it · a впервые, the потом · Sartre’s opinion · in the morning, on the shelf · one of my friends · монолог 4-3-2",
+   "related": [
+    "demonstratives/usage",
+    "articles-1/the",
+    "prepositions-1/time"
+   ],
+   "file": "content/days/2026/12/11.js",
+   "nTr": 8,
+   "nPh": 3,
+   "hasLetter": true,
+   "hasTasks": true,
+   "tasks": [
+    "Монолог 4-3-2",
+    "Видео: интенсив"
+   ]
   }
  ],
  "cards": [
@@ -1605,6 +1626,27 @@
    "note": "crowd → crowds: про толпы вообще",
    "src": "10 декабря · Герои, полки и контент",
    "day": "2026-12-10"
+  },
+  {
+   "en": "I highly recommend it.",
+   "ru": "Очень советую.",
+   "note": "recommend + it, вещь уже названа",
+   "src": "11 декабря · It, Sartre’s и концовка",
+   "day": "2026-12-11"
+  },
+  {
+   "en": "It's not for everyone.",
+   "ru": "Это на любителя. (не для всех)",
+   "note": "про книгу, фильм, игру, которую уже назвали → it",
+   "src": "11 декабря · It, Sartre’s и концовка",
+   "day": "2026-12-11"
+  },
+  {
+   "en": "I'll give it a try.",
+   "ru": "Я попробую.",
+   "note": "I'll = I will, пока как готовая фраза: «но я попробую» из твоего письма",
+   "src": "11 декабря · It, Sartre’s и концовка",
+   "day": "2026-12-11"
   }
  ],
  "words": [
@@ -1711,6 +1753,121 @@
    "day": "2026-12-10",
    "tag": "время",
    "ex": "I like him already."
+  },
+  {
+   "en": "I highly recommend it.",
+   "ru": "Очень советую.",
+   "src": "11 декабря · It, Sartre’s и концовка",
+   "day": "2026-12-11",
+   "ph": 1,
+   "ex": "recommend + it, вещь уже названа",
+   "tag": "книги и кино"
+  },
+  {
+   "en": "It's not for everyone.",
+   "ru": "Это на любителя. (не для всех)",
+   "src": "11 декабря · It, Sartre’s и концовка",
+   "day": "2026-12-11",
+   "ph": 1,
+   "ex": "про книгу, фильм, игру, которую уже назвали → it",
+   "tag": "книги и кино"
+  },
+  {
+   "en": "I'll give it a try.",
+   "ru": "Я попробую.",
+   "src": "11 декабря · It, Sartre’s и концовка",
+   "day": "2026-12-11",
+   "ph": 1,
+   "ex": "I'll = I will, пока как готовая фраза: «но я попробую» из твоего письма",
+   "tag": "действия"
+  },
+  {
+   "en": "ending",
+   "ru": "концовка",
+   "src": "твоё письмо",
+   "day": "2026-12-11",
+   "tag": "книги и кино",
+   "ex": "The ending is a surprise."
+  },
+  {
+   "en": "recommend",
+   "ru": "рекомендовать, советовать",
+   "src": "твоё письмо",
+   "day": "2026-12-11",
+   "tag": "действия",
+   "ex": "I recommend this café."
+  },
+  {
+   "en": "famous",
+   "ru": "известный, знаменитый",
+   "src": "твоё письмо",
+   "day": "2026-12-11",
+   "tag": "книги и кино",
+   "ex": "It isn't a famous book."
+  },
+  {
+   "en": "trick",
+   "ru": "уловка, трюк",
+   "src": "письмо Mr. X",
+   "day": "2026-12-11",
+   "tag": "мысль",
+   "ex": "Aristotle describes thirteen tricks."
+  },
+  {
+   "en": "meaning",
+   "ru": "значение, смысл",
+   "src": "письмо Mr. X",
+   "day": "2026-12-11",
+   "tag": "мысль",
+   "ex": "One word has two meanings."
+  },
+  {
+   "en": "argument",
+   "ru": "спор; довод",
+   "src": "письмо Mr. X",
+   "day": "2026-12-11",
+   "tag": "мысль",
+   "ex": "He changes the meaning in the middle of the argument."
+  },
+  {
+   "en": "honest",
+   "ru": "честный",
+   "src": "письмо Mr. X",
+   "day": "2026-12-11",
+   "tag": "чувства",
+   "ex": "That's an honest answer."
+  },
+  {
+   "en": "invisible",
+   "ru": "невидимый",
+   "src": "письмо Mr. X",
+   "day": "2026-12-11",
+   "tag": "место",
+   "ex": "The strings are invisible."
+  },
+  {
+   "en": "angry",
+   "ru": "злой, сердитый",
+   "src": "письмо Mr. X",
+   "day": "2026-12-11",
+   "tag": "чувства",
+   "ex": "The book is angry and funny."
+  },
+  {
+   "en": "coat",
+   "ru": "пальто",
+   "src": "письмо Mr. X",
+   "day": "2026-12-11",
+   "tag": "дом и город",
+   "ex": "Plato is sleeping on her coat."
+  },
+  {
+   "en": "probably",
+   "ru": "наверное, вероятно",
+   "src": "частотные",
+   "day": "2026-12-11",
+   "tag": "связки",
+   "ex": "He's probably at home."
   }
  ]
 }
