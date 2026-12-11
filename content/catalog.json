@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T20:07:13.003Z",
+ "built": "2026-12-11T21:41:01.087Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -906,6 +906,27 @@
     "Монолог 4-3-2",
     "Видео: интенсив"
    ]
+  },
+  {
+   "id": "2026-12-12",
+   "date": "2026-12-12",
+   "type": "regular",
+   "title": "Это книга, полки и уловки",
+   "focus": "It's a… = что это за вещь · the = слушатель знает, какая · shelf → shelves · she needs · It has a lot of… · Mr. X: первая книга",
+   "related": [
+    "plurals/endings",
+    "present-simple/s",
+    "articles-1/the"
+   ],
+   "file": "content/days/2026/12/12.js",
+   "nTr": 8,
+   "nPh": 3,
+   "hasLetter": true,
+   "hasTasks": true,
+   "tasks": [
+    "Видео: экстенсив",
+    "Чтение для удовольствия"
+   ]
   }
  ],
  "cards": [
@@ -1647,6 +1668,28 @@
    "note": "I'll = I will, пока как готовая фраза: «но я попробую» из твоего письма",
    "src": "11 декабря · It, Sartre’s и концовка",
    "day": "2026-12-11"
+  },
+  {
+   "en": "I see your point.",
+   "ru": "Понимаю, о чём ты.",
+   "note": "point = мысль, довод. Можно спорить дальше: I see your point, but…",
+   "src": "12 декабря · Это книга, полки и уловки",
+   "day": "2026-12-12"
+  },
+  {
+   "en": "On the surface, it's my choice.",
+   "ru": "На первый взгляд это мой выбор.",
+   "note": "on the surface = на первый взгляд, из твоего письма",
+   "ctx": "про выбор: на первый взгляд это (выбор) → it",
+   "src": "12 декабря · Это книга, полки и уловки",
+   "day": "2026-12-12"
+  },
+  {
+   "en": "What was your first book?",
+   "ru": "Какая была твоя первая книга?",
+   "note": "was = прошлое от is, пока как готовая фраза",
+   "src": "12 декабря · Это книга, полки и уловки",
+   "day": "2026-12-12"
   }
  ],
  "words": [
@@ -1884,6 +1927,129 @@
    "day": "2026-12-11",
    "tag": "связки",
    "ex": "He's probably at home."
+  },
+  {
+   "en": "I see your point.",
+   "ru": "Понимаю, о чём ты.",
+   "src": "12 декабря · Это книга, полки и уловки",
+   "day": "2026-12-12",
+   "ph": 1,
+   "ex": "point = мысль, довод. Можно спорить дальше: I see your point, but…",
+   "tag": "мысль"
+  },
+  {
+   "en": "On the surface, it's my choice.",
+   "ru": "На первый взгляд это мой выбор.",
+   "src": "12 декабря · Это книга, полки и уловки",
+   "day": "2026-12-12",
+   "ph": 1,
+   "ex": "on the surface = на первый взгляд, из твоего письма",
+   "tag": "мысль"
+  },
+  {
+   "en": "What was your first book?",
+   "ru": "Какая была твоя первая книга?",
+   "src": "12 декабря · Это книга, полки и уловки",
+   "day": "2026-12-12",
+   "ph": 1,
+   "ex": "was = прошлое от is, пока как готовая фраза",
+   "tag": "книги и кино"
+  },
+  {
+   "en": "extend",
+   "ru": "продлевать; протягивать",
+   "src": "Infinity Train",
+   "day": "2026-12-12",
+   "tag": "действия",
+   "ex": "I need to extend my visa."
+  },
+  {
+   "en": "surface",
+   "ru": "поверхность; on the surface = на первый взгляд",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "мысль",
+   "ex": "On the surface, he is a happy man."
+  },
+  {
+   "en": "desire",
+   "ru": "желание",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "чувства",
+   "ex": "Every choice starts with a desire."
+  },
+  {
+   "en": "development",
+   "ru": "развитие",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "мысль",
+   "ex": "Reading is good for the development of children."
+  },
+  {
+   "en": "influence",
+   "ru": "влиять; влияние",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "действия",
+   "ex": "Friends influence our choices."
+  },
+  {
+   "en": "proof",
+   "ru": "доказательство",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "мысль",
+   "ex": "He says it, but he has no proof."
+  },
+  {
+   "en": "weakness",
+   "ru": "слабость",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "чувства",
+   "ex": "Love is not a weakness."
+  },
+  {
+   "en": "shadow",
+   "ru": "тень",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "мысль",
+   "ex": "Jung writes about the shadow in every person."
+  },
+  {
+   "en": "plot",
+   "ru": "сюжет",
+   "src": "монолог",
+   "day": "2026-12-12",
+   "tag": "книги и кино",
+   "ex": "The game has a very interesting plot."
+  },
+  {
+   "en": "put up with",
+   "ru": "терпеть, мириться с",
+   "src": "твоё письмо",
+   "day": "2026-12-12",
+   "tag": "действия",
+   "ex": "I can't put up with this noise."
+  },
+  {
+   "en": "violence",
+   "ru": "насилие",
+   "src": "монолог",
+   "day": "2026-12-12",
+   "tag": "мысль",
+   "ex": "Ivan asks: is violence okay for a great goal?"
+  },
+  {
+   "en": "have a lot in common",
+   "ru": "иметь много общего",
+   "src": "монолог",
+   "day": "2026-12-12",
+   "tag": "люди",
+   "ex": "My brother and I have a lot in common."
   }
  ]
 }
