@@ -1,5 +1,5 @@
 {
- "built": "2026-12-11T21:41:01.087Z",
+ "built": "2026-12-13T02:50:45.733Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -2050,6 +2050,14 @@
    "day": "2026-12-12",
    "tag": "люди",
    "ex": "My brother and I have a lot in common."
+  },
+  {
+   "en": "power and madness",
+   "ru": "безумие власти (власть и безумие)",
+   "src": "монолог",
+   "day": "2026-12-12",
+   "tag": "мысль",
+   "ex": "Macbeth is a play about power and madness."
   }
  ]
 }
