@@ -1,5 +1,8 @@
-/* 16 декабря 2026, среда (день грамматики). Отчёта за 13.12 нет: по словам ученика, воскресный план сделан не полностью.
-   14 и 15 декабря пропущены. Письмо Mr. X (то же, что 12 и 13.12) перенесено сюда второй раз, вместе с долгами воскресенья.
+/* 16 декабря 2026, среда (день грамматики). Источник: отчёт за 13.12 (38 из 135 мин; экзамен недели 11/16, экзамены тем 96/96,
+   перевод 3/8, разминка 1/3 (Vene + «мой вариант верный»), повтор ошибок 0/2, повторение 50%). 14 и 15 декабря пропущены.
+   Ошибки 13.12: For me is hard to (нет it), playing in a guitar, The meeting on Friday (нет is), to reading, This tea is very (too),
+   noisy spaces (второй раз), has the sad ending (a), тест: too heavy (very), likes to lying, doesnt, is lives, very good (well). Опечатка: niw.
+   Чисто: if, our cat likes playing, these books are very old. Письмо Mr. X (12.12) перенесено сюда второй раз.
    Вопрос ученика: почему «Как это называется?» = What's that called?, «Как выглядит твой день?» = What does your day look like?,
    а «Как дела?» = How are you? Русское «как» → what или how. Это тема дня. */
 export default {
@@ -11,13 +14,12 @@ focus: 'русское «как»: what, если ответ — слово ил
 
 fix: {ru:'Как ты думаешь, это правда?', bad:'How do you think, is it true?', a:["What do you think? Is it true?", "What do you think, is it true?", "Do you think it's true?", "Do you think it is true?", "What do you think? Is that true?", "Do you think that's true?"], note:'«Как ты думаешь» по-английски = «что ты думаешь»: What do you think? Ответ — мысль, то есть «что». How do you think = «каким способом ты думаешь».', from:'твоего вопроса, 16 декабря'},
 
-plan: {theme:'День грамматики + долги воскресенья', note:'Воскресенье сделано не целиком, понедельник и вторник пропущены. Не догоняй всё сразу: сегодня один полный день. Порядок важен: модуль и письмо первыми.', blocks:[
+plan: {theme:'День грамматики + долги воскресенья', note:'Экзамен недели сделан, письмо и видео нет. Понедельник и вторник пропущены. Не догоняй всё сразу: сегодня один полный день. Порядок важен: модуль и письмо первыми.', blocks:[
   {min:10, t:'Повторение фраз', d:'Норма карточек. Трудные — вслух 5 раз.', g:'srs', href:'#/review'},
   {min:10, t:'Слова', d:'Норма тренажёра. Потом «гонять не угаданные».', href:'#/vocab'},
   {min:25, t:'Модуль дня: what или how', d:'Разбор → теория «как = what / how» → тест дня → разминка → перевод.', g:'grammar', href:'#/day/next'},
   {min:20, t:'Mr. X: письмо + говорение', d:'Долг с субботы, второй перенос. Письмо то же, ответ и 1 минута голосом. Сегодня — без переноса.', g:'writing', href:'#/day/let'},
   {min:10, t:'5 своих вопросов', d:'5 вопросов Mr. X: половина с what, половина с how. Поле в задании ниже.', g:'grammar'},
-  {min:10, t:'Долг воскресенья: экзамен', d:'Только если в воскресенье не сделан тест дня 13.12. Сделан — блок закрыт сразу.', g:'grammar', href:'#/day/2026-12-13/qz'},
   {min:20, t:'Видео: охота на вопросы', d:'Infinity Train, следующая серия. Выпиши 3 вопроса с what или how.', g:'video'},
 ]},
 
@@ -26,8 +28,6 @@ tasks: [
 Ответ — слово, имя, мысль, описание с like → <b>what</b>. Ответ — «хорошо / плохо», способ, сколько → <b>how</b>.<br><br>
 Опоры: <i>What do you think about…? · What's … like? · What do you call…? · How was…? · How do you…? · How often do you…?</i><br><br>
 После каждого вопроса в скобках напиши ожидаемый ответ: <i>How was your weekend? (quiet)</i>.`, field:'1.\n2.\n3.\n4.\n5.', rows:7},
-{block:'Долг воскресенья: экзамен', min:10, d:`Только если в воскресенье ты <b>не сделал</b> тест дня 13 декабря (16 вопросов). Открой <a href="#/day/2026-12-13/qz"><b>модуль 13.12, тест дня</b></a>. Сделал в воскресенье — отметь блок и иди дальше.<br>
-Экзамен темы, «Переписать 2 текста» и самоанализ недели сегодня <b>не догоняй</b>: это прошлая неделя. Видео и чтение воскресенья заменяет видео ниже.`, field:'Сделал в воскресенье / сделал сегодня, результат:', rows:2},
 {block:'Видео: охота на вопросы', min:20, d:`Infinity Train, <b>серия 4</b> (если в воскресенье её досмотрел — серия 5). С английскими субтитрами, без пауз.<br><br>
 Охота: выпиши <b>3 вопроса</b> героев, где есть what или how. Рядом по-русски, как ты бы спросил. Увидишь, сколько раз русское «как» стало what.<br>
 Пример: <i>What is this place? — Что это за место?</i>`, field:'Серия:\n\n1.\n2.\n3.\n\nСколько понял примерно, %:', rows:8}
@@ -40,8 +40,32 @@ warmup: [
 ],
 
 review: `
-<div class="rule daynote"><p><b>Коротко о днях 13–15 декабря.</b> Отчёта за воскресенье нет. Ты пишешь: план сделан не полностью. Понедельник и вторник пропущены целиком. Письмо Mr. X переносится уже второй раз.</p>
-<p><b>Письмо тебе.</b> Стыдно — значит, тебе не всё равно. Это хороший знак, но не повод наказывать себя тройной нормой. Догонять три дня за вечер нельзя: сорвёшься снова, только уже на усталости. Правило простое: пропущенное не догоняем, кроме одного главного долга. Сегодня этот долг — письмо Mr. X. Оно ждёт с субботы. Второй пропуск подряд — уже привычка, третий не допускай. Ты сам задал сегодня отличный вопрос про what и how: значит, голова работает и замечает. Задача на сегодня: письмо Mr. X отправлено и тест дня не ниже 12 из 14. Минимум, если день совсем плохой: короткий день на 30 минут, но не ноль.</p></div>
+<div class="rule daynote"><p><b>Коротко о дне 13 декабря.</b> 38 минут из 135. Экзамен недели сделан: тест дня 11 из 16, экзамены тем 96% и 96%. Перевод 3 из 8 с первой попытки, разминка 1 из 3, повтор своих ошибок 0 из 2. Повторение 50%. Письмо Mr. X, видео, чтение и самоанализ не сделаны. Потом выпали понедельник и вторник.</p>
+<p><b>Письмо тебе.</b> Экзамены по 96% — это честный результат: темы недели ты знаешь. А перевод 3 из 8 показывает другое. Промахи там не в незнании, а в спешке: пропущен is, the вместо a, to reading. Каждое из этих правил ты сам верно применял неделю назад. Стыдно за пропуски — значит, тебе не всё равно. Но догонять три дня за вечер не нужно: сорвёшься снова, только уже от усталости. Пропущенное не догоняем, кроме одного долга. Этот долг — письмо Mr. X, оно ждёт с субботы. Второй перенос подряд — уже привычка, третьего не будет. Задача на сегодня: письмо отправлено, тест дня не ниже 12 из 14. Если день совсем плохой — короткий день на 30 минут, но не ноль.</p></div>
+
+<h2>Главное: too или very — путаешь в обе стороны</h2>
+<div class="fix"><span><span class="was">This tea is <s>very</s></span> → <span class="now">This tea is <b>too sweet</b>.</span></span><span class="mute">«Слишком сладкий» → too. Very = очень. И слово sweet пропало: проверяй, что дописал до конца.</span></div>
+<div class="fix"><span><span class="was">These boxes are <s>too</s> heavy, but I can carry them</span> → <span class="now">These boxes are <b>very</b> heavy, but I can carry them.</span></span><span class="mute">Тут обратная ловушка. «Но я могу их нести» — значит, проблемы нет. Too = больше, чем можно: <i>too heavy, I can't carry them</i>. Проблемы нет → very. Смотри на вторую половину: «не могу» → too, «могу» → very.</span></div>
+
+<h2>Разбор: ошибка дня, разминка, повтор</h2>
+<div class="fix"><span><span class="was"><s>For me is</s> hard to speak fast</span> → <span class="now"><b>It's</b> hard for me to speak fast.</span></span><span class="mute">To ты уже поставил, это шаг вперёд. Осталось начало: подлежащее it. По-английски «мне трудно» = «<b>это</b> трудно для меня». Финальный ответ верный. Сегодня рамка ещё раз в разминке.</span></div>
+<div class="fix"><span><span class="was">One of my sisters lives in <s>Vene</s></span> → <span class="now">One of my sisters lives in <b>Vienna</b>.</span></span><span class="mute">Оба -s на месте, грамматика верная. Но Вена по-английски — Vienna, Vene такого слова нет. Ответ был прямо в списке ответов разминки. «Мой вариант верный» на своём написании — пятый раз за неделю (doesen't, intresting, Munchen, Vene). Не уверен в слове — не жми.</span></div>
+<div class="fix"><span><span class="was">He likes playing <s>in a</s> guitar</span> → <span class="now">He likes playing <b>the</b> guitar.</span></span><span class="mute">Играть <b>на</b> инструменте = play <b>the</b> + инструмент, без in: play the piano, play the violin. Playing после likes верно.</span></div>
+<div class="fix"><span><span class="was">The meeting <i class="miss">∧</i>on Friday at ten</span> → <span class="now">The meeting <b>is</b> on Friday at ten.</span></span><span class="mute">The ты поставил сам, 28 ноября его не было. Но пропал is: «встреча — в пятницу» по-русски без глагола, по-английски is обязателен. Без is нет глагола вообще.</span></div>
+
+<h2>Разбор: перевод</h2>
+<div class="fix"><span><span class="was">It's hard for me <s>to reading</s> in <s>english</s></span> → <span class="now">It's hard for me <b>to read</b> in <b>English</b>.</span></span><span class="mute">Рамка It's hard for me to — верно! Но после to глагол голый: to read. To + -ing не бывает (как и likes to lying в тесте). И English с большой буквы: язык.</span></div>
+<div class="fix"><span><span class="was">My sister doesn't like noisy <s>spaces</s></span> → <span class="now">My sister doesn't like noisy <b>places</b>.</span></span><span class="mute">Второй день подряд то же слово. Space = пространство, свободное место: <i>outer space, parking space</i>. Место, куда ходят (кафе, улица, город) = place. Doesn't написан верно.</span></div>
+<div class="fix"><span><span class="was">My friend is looking for a job <i class="miss">∧</i></span> → <span class="now">My friend is looking for a job <b>now</b>.</span></span><span class="mute">Грамматика верная: is + looking, look for, a job. Пропущено слово «сейчас». Потом niw — опечатка, правило знаешь.</span></div>
+<div class="fix"><span><span class="was">This book has <s>the</s> sad ending</span> → <span class="now">This book has <b>a</b> sad ending.</span></span><span class="mute">Ты описываешь, какая концовка: «у неё грустная концовка» → a. The — когда концовку уже знают: <i>The ending is sad</i>. Has + описание → a.</span></div>
+<div class="fix"><span>✓ <b>These books are very old.</b> ✓ <b>I don't know if she reads philosophy.</b> ✓ <b>Our cat likes playing with keys.</b></span><span class="mute">С первой попытки. If держится второй день, и our без the — указатель один.</span></div>
+
+<h2>Разбор: экзамен недели</h2>
+<div class="fix"><span><span class="was">My cat likes <s>to lying</s> on the sofa.</span> → <span class="now">My cat likes <b>lying</b> on the sofa.</span></span><span class="mute">Две формы верны: likes lying или likes to lie. Смесь to + -ing — нет. После to всегда голый глагол.</span></div>
+<div class="fix"><span><span class="was">My brother <s>doesnt</s> drink tea.</span> → <span class="now">My brother <b>doesn't</b> drink tea.</span></span><span class="mute">Апостроф стоит на месте выпавшей o: does + not → doesn't. Без апострофа неверно.</span></div>
+<div class="fix"><span><span class="was">One of my friends <s>is</s> lives in Munich.</span> → <span class="now">One of my friends lives in Munich.</span></span><span class="mute">Lives — уже глагол, is лишний. Is ставят перед -ing (is living) или перед описанием (is tall), но не перед lives.</span></div>
+<div class="fix"><span><span class="was">He speaks English very <s>good</s>.</span> → <span class="now">He speaks English very <b>well</b>.</span></span><span class="mute">Good описывает предмет: <i>his English is good</i>. Как говорит → well. Проверка: вопрос «какой?» → good, «как?» → well.</span></div>
+<p class="mute">Экзамены тем: множественное число 96% (ошибка в Her hair ___ very long: hair — одна масса волос → is), Articles I 96%.</p>
 
 <h2>Твой вопрос: почему «как» — это what</h2>
 <p>Ты прав: в русском «как» одно, а в английском два слова. Выбирает не русское слово, а <b>ответ</b>. Спроси себя: что мне ответят?</p>
@@ -50,8 +74,8 @@ review: `
 <div class="fix"><span>Как прошёл твой день? → <b>How</b> was your day?</span><span class="mute">Ответ — состояние: <i>Fine. Long. Hard.</i> Хорошо или плохо → how. Was — прошедшее от is, фраза готовая, время учить пока не нужно.</span></div>
 <p class="mute">Полная таблица и ловушки — в «Грамматике дня». Там же главная русская ловушка: «Как ты думаешь?» = What do you think?</p>
 
-<h2>Перенесено</h2>
-<p class="mute">Письмо Mr. X — то же самое, с субботы, ниже целиком. Ответ и 1 минута голосом. Тест дня 13.12 — только если не сделан. Экзамен темы, переписывание текстов и самоанализ прошлой недели не догоняем. Пришли отчёт за воскресенье, если он сохранился: проверю перевод и тест, и напишу цели недели.</p>`,
+<h2>Перенесено и неделя</h2>
+<p class="mute">Письмо Mr. X — то же самое, с субботы, ниже целиком. Ответ и 1 минута голосом. Экзамен воскресенья сдан, переписывание текстов и самоанализ прошлой недели не догоняем. Итоги недели 7–13 декабря и цели на 14–20 — на <a href="#/progress">странице прогресса</a>: перевод с первой попытки <b>50%</b>, полный план <b>4 дня</b> из пяти оставшихся, too / very и to + глагол уходят.</p>`,
 
 theory: `
 <h2>Русское «как»: what или how</h2>

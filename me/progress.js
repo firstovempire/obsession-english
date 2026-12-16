@@ -7,43 +7,43 @@
      ear / word = промахи видео-интенсива: не узнал на слух / не знал слова.
    SNAPSHOTS: контрольные срезы (раз в месяц + стартовый). err100 = ошибок на 100 слов без опечаток. */
 export const ERRORS = [
-{id:'be-missing', title:'Пропуск am / is / are', bad:"I from Germany · what your favorite game? · it worth it", good:"I'm from Germany · What's your favorite game? · it's worth it", topic:'to-be', seen:['2026-11-26','2026-11-27','2026-11-28','2026-11-30', '2026-12-01', '2026-12-11', '2026-12-12'], clean:['2026-11-26.1', '2026-12-07', '2026-12-08', '2026-12-10']},
+{id:'be-missing', title:'Пропуск am / is / are', bad:"I from Germany · what your favorite game? · it worth it", good:"I'm from Germany · What's your favorite game? · it's worth it", topic:'to-be', seen:['2026-11-26','2026-11-27','2026-11-28','2026-11-30', '2026-12-01', '2026-12-11', '2026-12-12', '2026-12-13'], clean:['2026-11-26.1', '2026-12-07', '2026-12-08', '2026-12-10']},
 {id:'do-be', title:'don\'t вместо am not, и наоборот', bad:"I don't sure · I'm not understand it · Where does your shop?", good:"I'm not sure · I don't understand it · Where is your shop?", topic:'to-be/or-verb', seen:['2026-11-26.1','2026-11-28','2026-11-30', '2026-12-01', '2026-12-04', '2026-12-10'], clean:['2026-11-27', '2026-12-03', '2026-12-07']},
-{id:'ps-s', title:'Окончание -s в Present Simple', bad:'he studies math and watch TV · he lives and work', good:'he studies math and watches TV · he lives and works', topic:'present-simple/s', seen:['2026-11-26.1','2026-11-27','2026-11-28','2026-11-30', '2026-12-01', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-12'], clean:['2026-11-26.2']},
-{id:'article-a', title:'Пропуск a / an перед профессией и предметом', bad:'works for IT company · Workflow is app', good:'works for an IT company · Workflow is an app', topic:'articles-1/a-use', seen:['2026-11-26.1','2026-11-26.2','2026-11-27','2026-11-30', '2026-12-01', '2026-12-08', '2026-12-10', '2026-12-11'], clean:['2026-11-28', '2026-12-04', '2026-12-07']},
-{id:'prep', title:'Предлоги in / on / at / for', bad:'work on a hospital · works on a factory · on a weekend', good:'work in a hospital · works at a factory · on weekends', topic:'prepositions-1', seen:['2026-11-26.1','2026-11-27','2026-11-28', '2026-12-01', '2026-12-08', '2026-12-10', '2026-12-11'], clean:['2026-11-30']},
-{id:'false-friend', title:'Ложные друзья', bad:'fabric (завод) · mode / mood (режим) · fantastic world · serials', good:'factory · sleep schedule · fantasy world · TV series', topic:'', seen:['2026-11-26.1','2026-11-27','2026-11-28','2026-11-30', '2026-12-10', '2026-12-11'], clean:['2026-12-01']},
-{id:'no-subject', title:'Нет подлежащего (it, I)', bad:'hard, but is interesting · Then learn English', good:"hard, but it's interesting · Then I learn English", topic:'', seen:['2026-11-26.1','2026-11-27','2026-11-30', '2026-12-04', '2026-12-11', '2026-12-12'], clean:['2026-11-28', '2026-12-01', '2026-12-03', '2026-12-07', '2026-12-10']},
+{id:'ps-s', title:'Окончание -s в Present Simple', bad:'he studies math and watch TV · he lives and work', good:'he studies math and watches TV · he lives and works', topic:'present-simple/s', seen:['2026-11-26.1','2026-11-27','2026-11-28','2026-11-30', '2026-12-01', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-12'], clean:['2026-11-26.2', '2026-12-13']},
+{id:'article-a', title:'Пропуск a / an перед профессией и предметом', bad:'works for IT company · Workflow is app', good:'works for an IT company · Workflow is an app', topic:'articles-1/a-use', seen:['2026-11-26.1','2026-11-26.2','2026-11-27','2026-11-30', '2026-12-01', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-13'], clean:['2026-11-28', '2026-12-04', '2026-12-07']},
+{id:'prep', title:'Предлоги in / on / at / for', bad:'work on a hospital · works on a factory · on a weekend', good:'work in a hospital · works at a factory · on weekends', topic:'prepositions-1', seen:['2026-11-26.1','2026-11-27','2026-11-28', '2026-12-01', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-13'], clean:['2026-11-30']},
+{id:'false-friend', title:'Ложные друзья', bad:'fabric (завод) · mode / mood (режим) · fantastic world · serials', good:'factory · sleep schedule · fantasy world · TV series', topic:'', seen:['2026-11-26.1','2026-11-27','2026-11-28','2026-11-30', '2026-12-10', '2026-12-11', '2026-12-13'], clean:['2026-12-01']},
+{id:'no-subject', title:'Нет подлежащего (it, I)', bad:'hard, but is interesting · Then learn English', good:"hard, but it's interesting · Then I learn English", topic:'', seen:['2026-11-26.1','2026-11-27','2026-11-30', '2026-12-04', '2026-12-11', '2026-12-12', '2026-12-13'], clean:['2026-11-28', '2026-12-01', '2026-12-03', '2026-12-07', '2026-12-10']},
 {id:'ing-subject', title:'Действие как подлежащее без -ing', bad:'Learn something makes brain more clever', good:'Learning something makes your brain stronger', topic:'', seen:['2026-11-26.1', '2026-12-10'], clean:['2026-11-27', '2026-12-11']},
-{id:'verb-verb', title:'Глагол сразу после like / want без to или -ing', bad:'He likes play the guitar', good:'He likes playing the guitar / He likes to play the guitar', topic:'', seen:['2026-11-27','2026-11-28','2026-11-30', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-12'], clean:['2026-12-01']},
+{id:'verb-verb', title:'Глагол сразу после like / want без to или -ing', bad:'He likes play the guitar', good:'He likes playing the guitar / He likes to play the guitar', topic:'', seen:['2026-11-27','2026-11-28','2026-11-30', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'], clean:['2026-12-01']},
 {id:'cont-habit', title:'is walking вместо walks для привычки', bad:'every day he is walking · he is usually walking', good:'every night he walks · he usually walks', topic:'present-simple', seen:['2026-11-27','2026-11-28','2026-11-30', '2026-12-01'], clean:['2026-12-10', '2026-12-11']},
-{id:'adj-adv', title:'Наречие вместо прилагательного', bad:'loudly places · change faster (= быстро)', good:'loud / noisy places · change quickly', topic:'', seen:['2026-11-27', '2026-12-11'], clean:['2026-12-10']},
-{id:'typos', title:'Опечатки при переводе (больше 2 за модуль)', bad:'quet · tou · engeener · interestig · inderstand · quclky', good:'quiet · you · engineer · interesting · understand · quickly', topic:'', seen:['2026-11-27', '2026-12-04', '2026-12-10', '2026-12-11', '2026-12-12'], clean:['2026-11-28','2026-11-30', '2026-12-01', '2026-12-07', '2026-12-08']},
+{id:'adj-adv', title:'Наречие вместо прилагательного', bad:'loudly places · change faster (= быстро)', good:'loud / noisy places · change quickly', topic:'', seen:['2026-11-27', '2026-12-11', '2026-12-13'], clean:['2026-12-10']},
+{id:'typos', title:'Опечатки при переводе (больше 2 за модуль)', bad:'quet · tou · engeener · interestig · inderstand · quclky', good:'quiet · you · engineer · interesting · understand · quickly', topic:'', seen:['2026-11-27', '2026-12-04', '2026-12-10', '2026-12-11', '2026-12-12', '2026-12-13'], clean:['2026-11-28','2026-11-30', '2026-12-01', '2026-12-07', '2026-12-08']},
 {id:'caps', title:'Заглавные: имена, города, начало предложения', bad:'germany · aristotle · english · darksoulls', good:'Germany · Aristotle · English · Dark Souls', topic:'', seen:['2026-11-26.1','2026-11-26.2','2026-11-27','2026-11-30', '2026-12-07', '2026-12-10'], clean:['2026-11-28', '2026-12-01']},
-{id:'to-ing', title:'to + -ing вместо to + глагол', bad:'make an effort to writing', good:'make an effort to write', topic:'', seen:['2026-11-26'], clean:['2026-11-26.1']},
+{id:'to-ing', title:'to + -ing вместо to + глагол', bad:'make an effort to writing', good:'make an effort to write', topic:'', seen:['2026-11-26', '2026-12-13'], clean:['2026-11-26.1']},
 {id:'country', title:'Страна или национальность', bad:'I live in German', good:'I live in Germany', topic:'to-be/which', seen:['2026-11-26'], clean:['2026-11-26.1','2026-11-27','2026-11-28','2026-11-30', '2026-12-01', '2026-12-08']},
 {id:'double-verb', title:'Два глагола подряд', bad:"I'm studying to study English", good:"I'm learning English", topic:'to-be/or-verb', seen:['2026-11-26'], clean:['2026-11-26.1']},
 {id:'native', title:'native вместо native speakers', bad:'speak to native', good:'speak with native speakers', topic:'', seen:['2026-11-26'], clean:['2026-11-26.1']},
 {id:'plural-verb', title:'is вместо are, когда подлежащих много', bad:'The keys is · The bluebird and children is', good:'The keys are · The bluebird and the children are', topic:'to-be/which', seen:['2026-11-28','2026-11-30', '2026-12-01'], clean:['2026-12-07', '2026-12-08', '2026-12-10']},
-{id:'article-the', title:'Пропуск the перед конкретной вещью', bad:'Meeting is on Friday · City is a very quiet', good:'The meeting is on Friday · The city is very quiet', topic:'articles-1/the', seen:['2026-11-28','2026-11-30', '2026-12-01', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-12'], clean:[]},
+{id:'article-the', title:'Пропуск the перед конкретной вещью', bad:'Meeting is on Friday · City is a very quiet', good:'The meeting is on Friday · The city is very quiet', topic:'articles-1/the', seen:['2026-11-28','2026-11-30', '2026-12-01', '2026-12-08', '2026-12-10', '2026-12-11', '2026-12-12'], clean:['2026-12-13']},
 {id:'cap-i', title:'i с маленькой буквы', bad:'i am not german', good:'I am not German', topic:'', seen:['2026-11-26','2026-11-27'], clean:['2026-11-26.1','2026-11-28','2026-11-30', '2026-12-01', '2026-12-10']}
 ,
 {id:'article-name', title:'Артикль перед именем', bad:'My friend is an Erich', good:'My friend Erich · Erich is my friend', topic:'articles-1', seen:['2026-11-30'], clean:['2026-12-01', '2026-12-07']},
 {id:'adj-plural', title:'-s у прилагательного', bad:'My favorites TV series', good:'My favorite TV series', topic:'', seen:['2026-11-30'], clean:['2026-12-01', '2026-12-08', '2026-12-10']},
-{id:'be-verb', title:'am / is / are + обычный глагол', bad:'He is lives in Berlin · My friend is live in Vienna · Erich is works · Those people are work', good:'He lives in Berlin · Erich works · Those people work', topic:'to-be/or-verb', seen:['2026-11-30','2026-12-01', '2026-12-03', '2026-12-08', '2026-12-11'], clean:['2026-12-04', '2026-12-07', '2026-12-10']},
+{id:'be-verb', title:'am / is / are + обычный глагол', bad:'He is lives in Berlin · My friend is live in Vienna · Erich is works · Those people are work', good:'He lives in Berlin · Erich works · Those people work', topic:'to-be/or-verb', seen:['2026-11-30','2026-12-01', '2026-12-03', '2026-12-08', '2026-12-11', '2026-12-13'], clean:['2026-12-04', '2026-12-07', '2026-12-10']},
 {id:'double-subject', title:'Лишнее it после подлежащего (русское тире)', bad:'My favourite TV series it is Breaking Bad', good:'My favourite TV series is Breaking Bad', topic:'to-be', seen:['2026-12-01'], clean:['2026-12-03', '2026-12-04', '2026-12-07', '2026-12-10']},
 {id:'uncount-a', title:'a / an перед неисчисляемым', bad:'I am listening an ambient music', good:"I'm listening to ambient music", topic:'articles-1', seen:['2026-12-01', '2026-12-04', '2026-12-07', '2026-12-08'], clean:['2026-12-10', '2026-12-11']},
 {id:'verb-prep', title:'Глагол без своего предлога', bad:'listening an ambient music · watch about RDR2', good:'listening to ambient music · watch a video about RDR2', topic:'', seen:['2026-12-01', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-11'], clean:['2026-12-10']},
-{id:'question-form', title:'Форма вопроса и просьбы', bad:"What's do you think…? · May you write…?", good:'What do you think…? · Can you write…?', topic:'', seen:['2026-12-01', '2026-12-04', '2026-12-08', '2026-12-12'], clean:['2026-12-07', '2026-12-10']},
+{id:'question-form', title:'Форма вопроса и просьбы', bad:"What's do you think…? · May you write…?", good:'What do you think…? · Can you write…?', topic:'', seen:['2026-12-01', '2026-12-04', '2026-12-08', '2026-12-12'], clean:['2026-12-07', '2026-12-10', '2026-12-13']},
 {id:'this-that', title:'that вместо this («этот»)', bad:'That question is hard (про вопрос перед глазами)', good:'This question is hard', topic:'demonstratives', seen:['2026-12-03', '2026-12-04'], clean:['2026-12-07', '2026-12-10', '2026-12-11']},
 {id:'there-this', title:'there are вместо these are («это мои…»)', bad:'There are my markers · There is my keyboard', good:'These are my markers · This is my keyboard', topic:'', seen:['2026-12-04', '2026-12-07'], clean:['2026-12-08', '2026-12-10', '2026-12-11']},
 {id:'simple-now', title:'Простое время вместо am / is + -ing для «сейчас»', bad:"Right now… I wait to play GTA 6 · I'm not working, I watch a cartoon", good:"I'm waiting to play GTA 6 · I'm not working, I'm watching a cartoon", topic:'', seen:['2026-12-04', '2026-12-07'], clean:['2026-12-08', '2026-12-10', '2026-12-11']},
-{id:'det-double', title:'Два указателя перед словом: the my, a my', bad:'on the my street', good:'on my street · on the street', topic:'articles-1', seen:['2026-12-07', '2026-12-12'], clean:['2026-12-08', '2026-12-10', '2026-12-11']},
+{id:'det-double', title:'Два указателя перед словом: the my, a my', bad:'on the my street', good:'on my street · on the street', topic:'articles-1', seen:['2026-12-07', '2026-12-12'], clean:['2026-12-08', '2026-12-10', '2026-12-11', '2026-12-13']},
 {id:'of-ing', title:'После of (afraid of) глагол без -ing', bad:"I'm afraid of don't punch · He isn't afraid of cancel work", good:"I'm afraid of not hitting back · He isn't afraid of quitting his job", topic:'', seen:['2026-12-07'], clean:[]},
-{id:'plural-noun', title:'Множественное число: форма слова', bad:'five day a week · a new pair headphones · charactors · Hero, we need hero', good:'five days a week · a new pair of headphones · characters · we need heroes', topic:'plurals', seen:['2026-12-08', '2026-12-10', '2026-12-11'], clean:['2026-12-12']},
+{id:'plural-noun', title:'Множественное число: форма слова', bad:'five day a week · a new pair headphones · charactors · Hero, we need hero', good:'five days a week · a new pair of headphones · characters · we need heroes', topic:'plurals', seen:['2026-12-08', '2026-12-10', '2026-12-11'], clean:['2026-12-12', '2026-12-13']},
 {id:'have-there', title:'I have вместо there is («у меня на улице есть»)', bad:'I have a small cafe on my street', good:"There's a small café on my street", topic:'', seen:['2026-12-08'], clean:['2026-12-10', '2026-12-11']},
-{id:'it-thing', title:'that или he вместо it (вещь уже названа)', bad:"You've got to read that · That's book about… · (магазин) He is very cozy", good:"You've got to read it · It's a book about… · It's very cozy", topic:'demonstratives/usage', seen:['2026-12-10'], clean:['2026-12-11']},
-{id:'too-very', title:'too (слишком) вместо very (очень)', bad:'These cups are too old (= очень старые)', good:'These cups are very old', topic:'', seen:['2026-12-12'], clean:[]},
+{id:'it-thing', title:'that или he вместо it (вещь уже названа)', bad:"You've got to read that · That's book about… · (магазин) He is very cozy", good:"You've got to read it · It's a book about… · It's very cozy", topic:'demonstratives/usage', seen:['2026-12-10'], clean:['2026-12-11', '2026-12-13']},
+{id:'too-very', title:'too (слишком) вместо very (очень)', bad:'These cups are too old (= очень старые)', good:'These cups are very old', topic:'', seen:['2026-12-12', '2026-12-13'], clean:[]},
 {id:'poss-s', title:"Чей: имя без 's", bad:'Sartr opinion · Ligotti opinion', good:"Sartre's opinion · Ligotti's opinion", topic:'', seen:['2026-12-10'], clean:['2026-12-11']}
 ];
 
@@ -61,7 +61,8 @@ export const DAILY = [
 {date:'2026-12-08', tr:[5,8], wu:[0,3], typos:2, tests:97, letter:180, speak:76, min:109},
 {date:'2026-12-10', tr:[3,8], wu:[1,3], typos:5, tests:null, letter:123, speak:63, min:64},
 {date:'2026-12-11', tr:[2,8], wu:[1,3], typos:6, tests:95, letter:119, speak:82, min:112, ear:7, word:14},
-{date:'2026-12-12', tr:[2,8], wu:[0,3], typos:5, tests:100, letter:null, speak:null, min:36}
+{date:'2026-12-12', tr:[2,8], wu:[0,3], typos:5, tests:100, letter:null, speak:null, min:36},
+{date:'2026-12-13', tr:[3,8], wu:[1,3], typos:1, tests:97, letter:null, speak:null, min:38}
 ];
 
 export const SNAPSHOTS = [
@@ -72,6 +73,30 @@ export const SNAPSHOTS = [
 /* NOTES: отчёт словами, пишу я. Последний показывается вверху страницы прогресса, прошлые свёрнуты.
    Раз в неделю (после самоанализа) обязательно, в остальные дни по необходимости. html: абзацы <p>, списки <ul>. */
 export const NOTES = [
+{date:'2026-12-16', title:'Неделя 7–13 декабря', html:`
+<p><b>Коротко:</b> по знанию тем неделя хорошая, по ритму и по переводу — провал. Экзамены тем 96% и 96%, «это» побеждено. Но перевод с первой попытки 37%, полных дней два из семи, письмо Mr. X субботы не отправлено до сих пор. А потом выпали ещё понедельник и вторник.</p>
+<p><b>Цели недели</b></p>
+<ul>
+<li>Перевод с первой попытки 70% → <b>37%</b> (18 из 48: 3, 5, 3, 2, 2, 3 из 8). <b>Не выполнено.</b> Хуже прошлой недели (75%).</li>
+<li>Полный план 5 из 7 → <b>2</b> (8 и 11 декабря). <b>Не выполнено.</b> Минуты: 89, 109, 0, 64, 112, 36, 38.</li>
+<li>«Это»: this / that и these are вместо there are → <b>побеждены</b>. <b>Выполнено.</b></li>
+</ul>
+<p><b>Что идёт хорошо</b></p>
+<ul>
+<li><b>Темы знаешь.</b> Экзамены по 96%, тесты дня 12–13 из 14. Правила в голове есть.</li>
+<li><b>«…ли» = if</b> с первой попытки, и в переводе, и в тесте. Два дня назад его не было.</li>
+<li><b>Мысли в письмах.</b> 10–11 декабря ты писал о Сартре, Юнге и Достоевском, 119–123 слова. Это уже не упражнения.</li>
+<li><b>Слова:</b> из повторения 77, за неделю +35. Тренажёр каждый день.</li>
+</ul>
+<p><b>Что не идёт</b></p>
+<ul>
+<li><b>Перевод с первой попытки.</b> Промахи почти все в том, что ты знаешь: пропуск is, the вместо a, to reading. Это спешка, а не незнание.</li>
+<li><b>«Мой вариант верный» на своём написании:</b> doesen't, intresting, Munchen, Vene. Кнопка прячет ошибку от тебя самого.</li>
+<li><b>too / very:</b> новая ошибка, и путаешь в обе стороны.</li>
+<li><b>Ритм.</b> Выходные (день погружения и обзор) ужимаются до 36–38 минут. Письмо, видео и чтение из них выпадают первыми.</li>
+</ul>
+<p><b>Самоанализ</b> не заполнен. Его вопросы — то, на что ответишь только ты. В воскресенье 20 декабря жду его.</p>
+<p><b>Цели на 14–20 декабря:</b> понедельник и вторник уже потеряны, поэтому цели на оставшиеся пять дней. Перевод с первой попытки <b>50%</b> · полный план <b>4 дня</b> (среда–воскресенье) · too / very и to + глагол уходят.</p>`},
 {date:'2026-12-08', title:'Неделя 30 ноября – 6 декабря', html:`
 <p><b>Коротко:</b> лучшая неделя по качеству и худшая по ритму. Перевод с первой попытки впервые выше цели, is + глагол ушло. Но полных дней два из семи, а выходные выпали.</p>
 <p><b>Цели недели</b></p>
@@ -118,10 +143,10 @@ export const NOTES = [
 
 /* GOALS: цели недели, ставлю я в «Отчёте словами», сайт показывает их на главной и считает сам.
    k: 'tr' = перевод с первой попытки за период (target %), 'full' = дней с полным планом (target), 'err' = ошибки ids должны «уходить». */
-export const GOALS = { from: '2026-12-07', to: '2026-12-13', title: 'Цели на 7–13 декабря', items: [
-  { k: 'tr', t: 'Перевод с первой попытки', target: 70 },
-  { k: 'full', t: 'Полный план', target: 5 },
-  { k: 'err', t: '«Это»: this / that и these are вместо there are', ids: ['this-that', 'there-this'] }
+export const GOALS = { from: '2026-12-14', to: '2026-12-20', title: 'Цели на 14–20 декабря', items: [
+  { k: 'tr', t: 'Перевод с первой попытки', target: 50 },
+  { k: 'full', t: 'Полный план (среда–воскресенье)', target: 4 },
+  { k: 'err', t: 'too / very и to + глагол (не to reading)', ids: ['too-very', 'to-ing'] }
 ] };
 
 /* LEVEL: подтверждённый уровень (ставлю после контрольного среза). Эпоха званий не выше него.
@@ -260,6 +285,18 @@ export const XP = [
   [-30, '«Мой вариант верный» на doesen\'t, intresting, Munchen: три неверных написания'],
   [-10, '-s у he / she / it: «This game have», шестой отчёт подряд'],
   [-15, '«Our the cat»: два указателя вернулись после победы'],
+]},
+{date:'2026-12-13', lines:[
+  [12, 'Перевод: 3 из 8 с первой попытки'],
+  [4, 'Разминка: 1 из 3'],
+  [11, 'Тест дня (экзамен недели): 11 из 16'],
+  [20, 'Экзамены тем: множественное число 96%, Articles I 96%'],
+  [24, 'Повторение: 24 карточки, вспомнил 50%'],
+  [10, 'Тренажёр слов: 106 ответов'],
+  [10, 'Свой вопрос по существу: почему «как» — это what (16.12)'],
+  [-10, '«Мой вариант верный» на Vene: город пишется Vienna, кнопка снова прикрыла ошибку'],
+  [-10, 'too и very перепутаны в обе стороны: «very sweet» в переводе, «too heavy» в тесте'],
+  [-10, 'to + -ing вернулось: «to reading», «likes to lying»'],
 ]}
 ];
 
