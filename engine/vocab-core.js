@@ -33,11 +33,16 @@ export function grade(rec, easy, now, dayStart) {
 }
 
 /* «не угаданные»: учитывается каждый ответ, в том числе повторный за день (grade его не засчитывает).
-   Промах ставит направление в список, MISS_OUT «угадал» подряд убирают. Расписание повторов не трогает */
-export function track(rec, easy, now) {
+   Промах ставит направление в список, MISS_OUT «угадал» подряд убирают. Расписание повторов не трогает.
+   opt = {day, drill}: в день промаха (miss >= day) «угадал» засчитывается только в режиме «гонять» (drill),
+   иначе возврат карточки в той же сессии или игра сразу после неё очищали список, и в меню слов он был пуст */
+export function track(rec, easy, now, opt) {
   if (!easy) { rec.hit = 0; rec.out = 1; rec.miss = now; return; }
+  if (opt && !opt.drill && rec.miss >= opt.day) return;
   rec.hit = (rec.hit || 0) + 1; if (rec.hit >= MISS_OUT) delete rec.out;
 }
+/* промахи сессии для экрана «готово»: ответы [{en, easy}] → слова без повторов в порядке первого промаха */
+export const sessionMisses = answers => [...new Set(answers.filter(a => !a.easy).map(a => a.en))];
 /* запись без hit заведена до track: в списке, как раньше, если был промах и слово ещё не на отдыхе */
 const inMissed = r => r.out === 1 || (r.hit === undefined && r.lv === 0 && r.l > 0);
 

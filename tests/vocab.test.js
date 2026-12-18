@@ -1,7 +1,7 @@
 // Тесты логики тренажёра слов (engine/vocab-core.js). Запуск: npm test (node --test, без зависимостей).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom, track, MISS_OUT, withDir, shuffle, GAP } from '../engine/vocab-core.js';
+import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom, track, MISS_OUT, withDir, shuffle, GAP, sessionMisses } from '../engine/vocab-core.js';
 
 const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
 const day = i => D0 + i * DAY;
@@ -243,4 +243,37 @@ test('перемешивание: все элементы на месте, по�
   assert.deepEqual(shuffle(list, seq(0.99)).slice().sort(), [1, 2, 3, 4]);
   assert.deepEqual(shuffle(list, seq(0.99)), [4, 1, 2, 3]);
   assert.deepEqual(list, [1, 2, 3, 4], 'исходный список не меняется');
+});
+
+test('не угаданные: в день промаха «угадал» вне «гонять» не убирает слово из списка', () => {
+  const V = { a: { er: fresh(D0) } }, r = V.a.er, opt = { day: D0, drill: false };
+  track(r, false, D0 + 1, opt);
+  track(r, true, D0 + 2, opt); track(r, true, D0 + 3, opt); track(r, true, D0 + 4, opt);
+  assert.deepEqual(missedList(V), [{ en: 'a', d: 'er' }], 'возврат в норме и игры в тот же день не очищают');
+});
+
+test('не угаданные: в день промаха «гонять» убирает слово после MISS_OUT «угадал»', () => {
+  const V = { a: { er: fresh(D0) } }, r = V.a.er;
+  track(r, false, D0 + 1, { day: D0, drill: false });
+  track(r, true, D0 + 2, { day: D0, drill: true });
+  assert.equal(missedList(V).length, 1, 'одного мало');
+  track(r, true, D0 + 3, { day: D0, drill: true });
+  assert.deepEqual(missedList(V), []);
+});
+
+test('не угаданные: на следующий день считаются ответы в любом режиме', () => {
+  const V = { a: { er: fresh(D0) } }, r = V.a.er, next = { day: day(1), drill: false };
+  track(r, false, D0 + 1, { day: D0, drill: false });
+  track(r, true, day(1) + 1, next);
+  assert.equal(missedList(V).length, 1);
+  track(r, true, day(1) + 2, next);
+  assert.deepEqual(missedList(V), []);
+});
+
+test('промахи сессии: без повторов, в порядке первого промаха; нет промахов → пусто', () => {
+  assert.deepEqual(sessionMisses([]), []);
+  assert.deepEqual(sessionMisses([{ en: 'a', easy: true }, { en: 'b', easy: true }]), []);
+  assert.deepEqual(sessionMisses([
+    { en: 'b', easy: false }, { en: 'a', easy: true }, { en: 'c', easy: false }, { en: 'b', easy: false }, { en: 'a', easy: false },
+  ]), ['b', 'c', 'a']);
 });
