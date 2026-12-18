@@ -1,7 +1,7 @@
 /* 18 декабря 2026, пятница. Короткий день на 40 минут: ученик просил, упадок сил и мотивации.
    Отчёт 16.12: 20 мин + 9 сверх плана, модуль не открыт; повторение 23 карточки 48%, слова 96 ответов.
    Не вспомнил: What does your day look like?, into ×3, My sleep schedule is a mess. Не угадал слова: too, spell, tired и др.
-   Отчёт за 17.12 не прислан: разбор добавить сюда, когда придёт.
+   Отчёт 17.12: 24/20 мин, план закрыт; ошибка дня 1/1, тест 5/6, перевод 1/4 (How…like, to reads, нет too), повтор 0/2 (A city, quit, Everu, walkes).
    Тема: повторяющиеся ошибки недели — too / very, to + голый глагол, likes + -ing, well, play the.
    Длинное письмо Mr. X от 12.12 снято с долгов; вместо него короткое письмо с тремя вопросами. */
 export default {
@@ -21,17 +21,29 @@ plan: {theme:'Короткий день: 40 минут', note:'Четыре бл
 ]},
 
 review: `
-<div class="rule daynote"><p><b>Коротко о дне 16 декабря.</b> 20 минут по плану и 9 минут чтения сверх плана, день закрыт. Повторение: 23 карточки, вспомнил 48%. Тренажёр слов: 96 ответов и 15 новых слов. Модуль дня не открыт, поэтому ошибок в переводе нет: перевода не было.</p>
-<p><b>Письмо тебе.</b> После двух пустых дней ты вернулся и закрыл день. Это главное, что было в среде. Ты выбрал повторение, слова и книгу — то, что делается без сил, и это нормальный выбор для такого вечера. Минус один: тема среды осталась без теории, а её фразы ты забываешь в повторении. Четверг её коротко закрыл. Сегодня тема — две ошибки, которые возвращались всю неделю: too / very и to + -ing. Обе ты знаешь, ошибаешься от спешки. Правило теста одно: прочитай вторую половину предложения, потом выбирай. Длинное письмо Mr. X я снял с долгов, он прислал короткое на три вопроса. Задача на сегодня: тест дня не ниже 6 из 8 и три ответа Mr. X.</p></div>
+<div class="rule daynote"><p><b>Коротко о дне 17 декабря.</b> 24 минуты из 20 — план закрыт полностью, впервые за неделю. Ошибка дня с первой попытки: It's hard for me to start. Тест дня 5 из 6. Перевод 1 из 4 с первой попытки, но все три промаха ты исправил сам. Повтор старых ошибок 0 из 2, тоже исправлены сами.</p>
+<p><b>Письмо тебе.</b> Рамка It's hard for me to встала: ошибка дня и перевод про него — обе верные. 13 декабря было For me is hard, сегодня этого нет. Это то, ради чего короткие дни: правило закрепляется, когда ты не устал. Минус в спешке: to reads, long без too, How … like. Каждое из этих правил ты знаешь, и каждый раз исправил со второй попытки. Значит, нужна не теория, а одна пауза перед «Проверить»: перечитай предложение глазами. Сегодня тема как раз про too и to + глагол. Задача на сегодня: тест дня не ниже 6 из 8 и три ответа Mr. X. Длинное письмо снято с долгов.</p></div>
 
-<h2>Повторение среды: что не держится</h2>
+<h2>Разбор четверга</h2>
+<div class="fix"><span><span class="was">How was your Wednesday <s>like</s>?</span> → <span class="now">How was your Wednesday?</span></span><span class="mute">How и like вместе не ставят. Два верных пути: How was your Wednesday? или What was your Wednesday like? Like в конце → впереди what. Исправил сам.</span></div>
+<div class="fix"><span><span class="was">It's hard for him to <s>reads</s> long books</span> → <span class="now">It's hard for him to <b>read</b> long books.</span></span><span class="mute">Рамка верная, for him верно! Но после to глагол всегда голый: ни -s, ни -ing. -s ставят только сразу после he: <i>he reads</i>. Здесь перед read стоит to, а не he.</span></div>
+<div class="fix"><span><span class="was">This plan is <i class="miss">∧</i>long for me</span> → <span class="now">This plan is <b>too</b> long for me.</span></span><span class="mute">Пропало «слишком». Без too: «план длинный для меня» — просто факт. Too = больше, чем мне можно. Long вместо big — верно, так даже естественнее.</span></div>
+<div class="fix"><span>___ is your book going? <span class="was"><s>What</s></span> → <span class="now"><b>How</b></span></span><span class="mute">Ответ — «медленно» (способ, состояние) → how. How is it going? — готовая рамка, как «как идёт?».</span></div>
+<div class="fix"><span><span class="was"><s>Everu</s> night he <s>walkes</s> alone</span> → <span class="now"><b>Every</b> night he <b>walks</b> alone.</span></span><span class="mute">28 ноября было he walking — без -s и без глагола. Сейчас -s на месте, это правило выучено. Everu и walkes — опечатки: walk + s, без e (e добавляют только после s, sh, ch, x, o: goes, watches).</span></div>
+<div class="fix"><span><span class="was"><s>A</s> city is very <s>quit</s> at night</span> → <span class="now"><b>The</b> city is very <b>quiet</b> at night.</span></span><span class="mute">Говоришь о своём городе, где живёшь → the. A city = «какой-то город». Quit = бросать (quit smoking), тихий = quiet: qu-i-e-t. Very верно: проблемы нет.</span></div>
+<div class="fix"><span>✓ <b>It's hard for me to start.</b> ✓ <b>How is your week?</b></span><span class="mute">С первой попытки. Ошибка дня 13 декабря закрыта.</span></div>
+<p class="mute">Слова четверга, которые не угадал: What's it like? · focus · tiny · One step at a time. С сегодняшнего дня такие слова остаются в «Гонять не угаданные» в меню слов, а в конце тренировки видно их список.</p>
+<h2>Среда, 16 декабря</h2>
+<p class="mute">20 минут по плану и 9 минут чтения сверх плана. Повторение: 23 карточки, вспомнил 48%. Слова: 96 ответов, 15 новых. Модуль не открыт. После двух пустых дней ты вернулся и закрыл день — это главное.</p>
+
+<h3>Повторение среды: что не держится</h3>
 <p>Пять фраз ты не вспомнил совсем. Две самые трудные за всё время — обе про what:</p>
 <div class="fix"><span><b>What</b>'s that called in English? · <b>What</b> does your day look <b>like</b>?</span><span class="mute">Обе — русское «как». Ответ — слово или описание → what. В конце like → впереди всегда what. Это тема модуля среды: если не открывал теорию, загляни в шпаргалку четверга, там 5 строк.</span></div>
 <div class="fix"><span>I'm <b>into</b> philosophy. · I'm not really <b>into</b> it. · What are you <b>into</b>?</span><span class="mute">Три карточки с into выпали вместе. Be into = «увлекаться, нравиться». Одна рамка на все три: I'm into + что. Не into → I'm not really into it.</span></div>
 <div class="fix"><span>My sleep schedule <b>is</b> a mess.</span><span class="mute">Mess = бардак. Фраза про тебя (встаёшь в 3 часа дня), поэтому её легко запомнить через свою жизнь. Is не пропускай.</span></div>
 <p class="mute">Совет: не вспомнил карточку — скажи её вслух 3 раза сразу, до следующей. Оценка «не вспомнил» без вслух почти ничего не даёт.</p>
 
-<h2>Слова среды: не угадал</h2>
+<h3>Слова среды: не угадал</h3>
 <div class="fix"><span><b>too</b> = слишком; тоже (в конце)</span><span class="mute">Это и тема сегодняшнего модуля. Тест дня закрепит.</span></div>
 <div class="fix"><span><b>spell</b> = по буквам · <b>pronounce</b> = произносить · <b>describe</b> = описывать · <b>call</b> = называть</span><span class="mute">Четыре слова про язык. Связка: How do you <b>spell</b> it? How do you <b>pronounce</b> it? What do you <b>call</b> it? Can you <b>describe</b> it?</span></div>
 <div class="fix"><span><b>tired</b> = уставший · <b>way</b> = способ · <b>guess</b> = угадывать · <b>probably</b> = наверное · <b>so that</b> = чтобы</span><span class="mute">Tired — про тебя на этой неделе: <i>I'm tired, but I'm here.</i> Probably пишется с двумя b.</span></div>`,
