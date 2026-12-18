@@ -62,7 +62,8 @@ export const DAILY = [
 {date:'2026-12-10', tr:[3,8], wu:[1,3], typos:5, tests:null, letter:123, speak:63, min:64},
 {date:'2026-12-11', tr:[2,8], wu:[1,3], typos:6, tests:95, letter:119, speak:82, min:112, ear:7, word:14},
 {date:'2026-12-12', tr:[2,8], wu:[0,3], typos:5, tests:100, letter:null, speak:null, min:36},
-{date:'2026-12-13', tr:[3,8], wu:[1,3], typos:1, tests:97, letter:null, speak:null, min:38}
+{date:'2026-12-13', tr:[3,8], wu:[1,3], typos:1, tests:97, letter:null, speak:null, min:38},
+{date:'2026-12-16', tr:null, wu:null, typos:null, tests:null, letter:null, speak:null, min:20}
 ];
 
 export const SNAPSHOTS = [
@@ -297,6 +298,12 @@ export const XP = [
   [-10, '«Мой вариант верный» на Vene: город пишется Vienna, кнопка снова прикрыла ошибку'],
   [-10, 'too и very перепутаны в обе стороны: «very sweet» в переводе, «too heavy» в тесте'],
   [-10, 'to + -ing вернулось: «to reading», «likes to lying»'],
+]},
+{date:'2026-12-16', lines:[
+  [23, 'Повторение: 23 карточки, вспомнил 48%'],
+  [10, 'Тренажёр слов: 96 ответов, 15 новых слов'],
+  [10, 'Чтение сверх плана: 9 минут'],
+  [10, 'Вернулся после двух пустых дней и закрыл день'],
 ]}
 ];
 
