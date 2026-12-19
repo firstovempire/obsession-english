@@ -1,6 +1,7 @@
 /* Интервальное повторение фраз. Тексты карточек берутся из каталога (исправил опечатку в контенте — исправилось везде),
    прогресс по карточке лежит в S.srs[en] = {b: ступень, due, n: показов, l: забываний, off: убрана}. */
 import { S, save, CAT, DAY, today, route, show, crumbs, esc, norm, diff, say, sayBtns, wireCommon } from './core.js';
+import { pickNorm, spreadBacklog, kindOf } from './srs-core.js';
 
 export const STEPS = [1, 3, 7, 16, 35, 90], LEARNED = 3;
 /* карточки = контент (CAT.cards). Свои слова ученика (S.words) с 09.12 идут в тренажёр слов (vocab.js), а не сюда. */
@@ -13,7 +14,7 @@ export const enrollDay = id => enroll(CAT.cards.filter(c => c.day === id), today
 export const active = () => Object.keys(S.srs).filter(k => cardMap().has(k) && !S.srs[k].off);
 export const dueList = () => { const t = today(); return active().filter(k => S.srs[k].due <= t).map(k => cardMap().get(k)); };
 /* норма на день: ~12 карточек ≈ 10 минут (замер 01.12: 30 карточек = 26 минут). Остальные к повтору ждут завтра.
-   Сначала давно просроченные и забытые, новые в конце. «Ещё» добавляет порцию сверх нормы только в этой сессии. */
+   Состав нормы — смесь новых, старых и трудных (srs-core.js). «Ещё» добавляет порцию той же смеси только в этой сессии. */
 export const CAP = 12;
 let extra = 0;
 /* Норма считается по учебному дню, а не по календарю: ученик часто занимается после полуночи.
@@ -23,8 +24,10 @@ export const normStart = (now = Date.now()) => { let last = 0;
   for (const k in S.plan || {}) { const c = (S.plan[k] || {}).closed; if (c && c <= now && c > last) last = c; }
   return Math.max(last, now - GAP); };
 const doneToday = () => { const t = normStart(), L = S.srsLog || {}, set = new Set(); for (const k in L) if (+k >= t) set.add(L[k].e); return set; };
-export const todayList = () => { const left = Math.max(0, CAP + extra - doneToday().size), t = today();
-  return active().filter(k => S.srs[k].due <= t).sort((a, b) => !S.srs[a].n - !S.srs[b].n || S.srs[a].due - S.srs[b].due).slice(0, left).map(k => cardMap().get(k)); };
+export const todayList = () => { const done = doneToday();
+  return pickNorm(S.srs, active(), today(), Math.max(0, CAP + extra - done.size), done).map(k => cardMap().get(k)); };
+/* разовая разгрузка завала (19.12): к повтору копилось 40–70 фраз при норме 12 */
+function unclog() { if (S.srsSpread) return; spreadBacklog(S.srs, active(), today()); S.srsSpread = today(); save(); }
 /* ctx у карточки: ситуация, чтобы было ясно, какое «это» (it / this / that). До ответа видна часть до « → »,
    после ответа видна целиком (с самим словом). */
 /* оценки: 0 не вспомнил · 1 частично · 2 с трудом · 3 легко.
@@ -101,17 +104,18 @@ export const constrOf = en => { const s = ' ' + String(en).toLowerCase().replace
 
 function previewTable(start) {
   const due = todayList(), m = cardMap();
-  const rows = due.map(c => ({ c, k: constrOf(c.en), isNew: !(S.srs[c.en] || {}).n }));
+  const rows = due.map(c => ({ c, k: constrOf(c.en), isNew: !(S.srs[c.en] || {}).n, hard: kindOf(S.srs[c.en] || {}) === 'hard' }));
+  const nNew = rows.filter(r => r.isNew).length, nHard = rows.filter(r => r.hard).length;
   const untaught = r => r.k.some(k => !k.taught);
   rows.sort((a, b) => untaught(b) - untaught(a) || (b.isNew - a.isNew));
   const groups = new Map(); rows.forEach(r => r.k.forEach(k => { const g = groups.get(k.name) || { k, n: 0 }; g.n++; groups.set(k.name, g); }));
   const gl = [...groups.values()].sort((a, b) => a.k.taught - b.k.taught || b.n - a.n);
   const nUn = rows.filter(untaught).length;
   return `<h1>Что сегодня в повторении</h1>
-  <p class="mute">${due.length} ${due.length % 10 === 1 && due.length % 100 !== 11 ? 'фраза' : 'фраз'} на сегодня (норма ${CAP}, около 10 минут${dueList().length > due.length ? `; ещё ${dueList().length - due.length} подождут до завтра` : ''}). Сначала просмотри таблицу спокойно, без спешки: что значит фраза и из чего она сделана. ${nUn ? `<b>${nUn}</b> из них с грамматикой, которую мы ещё не проходили: они сверху, учи их как готовые куски.` : 'Вся грамматика уже знакома.'}</p>
+  <p class="mute">${due.length} ${due.length % 10 === 1 && due.length % 100 !== 11 ? 'фраза' : 'фраз'} на сегодня (норма ${CAP}, около 10 минут${dueList().length > due.length ? `; ещё ${dueList().length - due.length} подождут до завтра` : ''}). В норме: новых ${nNew} · старых ${due.length - nNew - nHard} · трудных ${nHard}. Сначала просмотри таблицу спокойно, без спешки: что значит фраза и из чего она сделана. ${nUn ? `<b>${nUn}</b> из них с грамматикой, которую мы ещё не проходили: они сверху, учи их как готовые куски.` : 'Вся грамматика уже знакома.'}</p>
   ${gl.length ? `<h2>Конструкции</h2><table class="ex">${gl.map(g => `<tr><td><b>${esc(g.k.name)}</b> <span class="pill ${g.k.taught ? 'ok' : 'mid'}">${g.k.taught ? 'проходили' : 'не проходили'}</span><small class="mute">${esc(g.k.ex)}</small></td><td style="width:1%;white-space:nowrap">${g.n} ${g.n % 10 === 1 && g.n % 100 !== 11 ? 'фраза' : 'фраз'}</td></tr>`).join('')}</table>` : ''}
   <h2>Фразы</h2>
-  <table class="ex prevt">${rows.map(r => `<tr class="${untaught(r) ? 'un' : ''}"><td><b>${esc(r.c.en)}</b> ${sayBtns(r.c.en)}<small class="mute">${esc(r.c.ru)}</small>${r.c.ctx ? `<small class="mute">Ситуация: ${esc(r.c.ctx)}</small>` : ''}${r.isNew ? ' <span class="pill">новая</span>' : ''}</td>
+  <table class="ex prevt">${rows.map(r => `<tr class="${untaught(r) ? 'un' : ''}"><td><b>${esc(r.c.en)}</b> ${sayBtns(r.c.en)}<small class="mute">${esc(r.c.ru)}</small>${r.c.ctx ? `<small class="mute">Ситуация: ${esc(r.c.ctx)}</small>` : ''}${r.isNew ? ' <span class="pill">новая</span>' : r.hard ? ' <span class="pill mid">трудная</span>' : ''}</td>
     <td>${r.k.map(k => `<b class="${k.taught ? '' : 'unk'}">${esc(k.name)}</b>`).join(' · ') || '<span class="mute">просто слова, грамматика знакомая</span>'}${r.c.note ? `<small class="mute">${r.c.note}</small>` : ''}</td></tr>`).join('')}</table>
   ${start ? `<div class="btns"><button class="btn" id="go">Посмотрел — начать повторение</button></div>` : `<div class="btns"><a class="btn" href="#/review">К повторению</a></div>`}`;
 }
@@ -163,7 +167,7 @@ function list() {
 }
 
 export function register() {
-  route(/^review$/, () => (S.srsPrev === today() ? review() : preview())); // таблица один раз в день, перед первым повторением
+  route(/^review$/, () => { unclog(); return S.srsPrev === today() ? review() : preview(); }); // таблица один раз в день, перед первым повторением
   route(/^review\/go$/, review);
   route(/^review\/table$/, () => { show(previewTable(false), crumbs(['#/', 'Главная'], ['#/review', 'Повторение'], 'таблица фраз')); wireCommon(document.getElementById('app')); });
   route(/^review\/all$/, list);
