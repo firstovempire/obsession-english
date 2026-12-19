@@ -1,5 +1,5 @@
 {
- "built": "2026-12-18T00:57:31.311Z",
+ "built": "2026-12-19T22:50:16.934Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -1171,6 +1171,57 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-19",
+   "date": "2026-12-19",
+   "type": "regular",
+   "title": "Likes + -ing, good или well",
+   "focus": "likes reading · good = какой, well = как · play the piano · is в каждой половине",
+   "related": [
+    "to-be/which",
+    "present-simple/s",
+    "present-simple/mix"
+   ],
+   "file": "content/days/2026/12/19.js",
+   "nTr": 6,
+   "nPh": 2,
+   "hasLetter": true,
+   "hasTasks": false,
+   "tasks": [],
+   "plan": {
+    "theme": "Короткий день: 40 минут",
+    "note": "Четыре блока, как вчера. Повторение фраз с сегодняшнего дня собирается по-новому: в норме новые, старые и трудные вперемешку.",
+    "blocks": [
+     {
+      "min": 10,
+      "t": "Повторение фраз",
+      "d": "Норма карточек. Не вспомнил — скажи вслух 3 раза.",
+      "g": "srs",
+      "href": "#/review"
+     },
+     {
+      "min": 5,
+      "t": "Слова",
+      "d": "Только норма тренажёра.",
+      "href": "#/vocab"
+     },
+     {
+      "min": 15,
+      "t": "Модуль дня: likes + -ing, good / well",
+      "d": "Шпаргалка → тест из 10 вопросов → 6 переводов.",
+      "g": "grammar",
+      "href": "#/day/next"
+     },
+     {
+      "min": 10,
+      "t": "Mr. X: ответ",
+      "d": "Три вопроса, по 1–2 предложения. Два предложения с like + -ing.",
+      "g": "writing",
+      "href": "#/day/let"
+     }
+    ]
+   }
   }
  ],
  "cards": [
@@ -1985,6 +2036,20 @@
    "note": "want + to + голый глагол",
    "src": "18 декабря · Too или very, to + глагол",
    "day": "2026-12-18"
+  },
+  {
+   "en": "Sorry for the late reply.",
+   "ru": "Извини, что долго не отвечал.",
+   "note": "готовая фраза для писем; sorry for + что",
+   "src": "19 декабря · Likes + -ing, good или well",
+   "day": "2026-12-19"
+  },
+  {
+   "en": "I'm burned out.",
+   "ru": "Я выгорел.",
+   "note": "burned out = выгоревший, состояние, как I'm tired",
+   "src": "19 декабря · Likes + -ing, good или well",
+   "day": "2026-12-19"
   }
  ],
  "words": [
@@ -2632,6 +2697,72 @@
    "day": "2026-12-18",
    "tag": "действия",
    "ex": "I try to read every day."
+  },
+  {
+   "en": "Sorry for the late reply.",
+   "ru": "Извини, что долго не отвечал.",
+   "src": "19 декабря · Likes + -ing, good или well",
+   "day": "2026-12-19",
+   "ph": 1,
+   "ex": "готовая фраза для писем; sorry for + что",
+   "tag": "люди"
+  },
+  {
+   "en": "I'm burned out.",
+   "ru": "Я выгорел.",
+   "src": "19 декабря · Likes + -ing, good или well",
+   "day": "2026-12-19",
+   "ph": 1,
+   "ex": "burned out = выгоревший, состояние, как I'm tired",
+   "tag": "чувства"
+  },
+  {
+   "en": "adult",
+   "ru": "взрослый",
+   "src": "письмо дня",
+   "day": "2026-12-19",
+   "tag": "люди",
+   "ex": "As an adult, I read more."
+  },
+  {
+   "en": "choose",
+   "ru": "выбирать",
+   "src": "письмо дня",
+   "day": "2026-12-19",
+   "tag": "действия",
+   "ex": "I choose my books myself."
+  },
+  {
+   "en": "piano",
+   "ru": "пианино",
+   "src": "тест 18 декабря",
+   "day": "2026-12-19",
+   "tag": "дом и город",
+   "ex": "Her son plays the piano every day."
+  },
+  {
+   "en": "sing",
+   "ru": "петь",
+   "src": "тест 18 декабря",
+   "day": "2026-12-19",
+   "tag": "действия",
+   "ex": "I sing in the shower."
+  },
+  {
+   "en": "badly",
+   "ru": "плохо (как делает)",
+   "src": "тест дня",
+   "day": "2026-12-19",
+   "tag": "действия",
+   "ex": "I sleep badly in winter."
+  },
+  {
+   "en": "reply",
+   "ru": "ответ (на письмо)",
+   "src": "фраза дня",
+   "day": "2026-12-19",
+   "tag": "люди",
+   "ex": "Thanks for your reply."
   }
  ]
 }
