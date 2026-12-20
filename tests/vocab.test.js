@@ -277,3 +277,69 @@ test('промахи сессии: без повторов, в порядке п
     { en: 'b', easy: false }, { en: 'a', easy: true }, { en: 'c', easy: false }, { en: 'b', easy: false }, { en: 'a', easy: false },
   ]), ['b', 'c', 'a']);
 });
+
+/* ---------- дневная норма слов (normQueue) ---------- */
+import { normQueue, NORM, MORE, NORM_PATTERN, doneToday } from '../engine/vocab-core.js';
+// o старых (учу, оба направления просрочены), n новых, m не угаданных; t — порядок добавления
+function bank(o, n, m) {
+  const V = {}; let t = 0;
+  for (let i = 0; i < o; i++) V['o' + i] = { er: { lv: 0, k: 1, due: day(-5 - i), n: 2, l: 0, first: day(-30) }, re: { lv: 0, k: 1, due: day(-5 - i), n: 2, l: 0, first: day(-30) }, t: t++ };
+  for (let i = 0; i < n; i++) V['n' + i] = { er: fresh(D0), t: t++ };
+  for (let i = 0; i < m; i++) V['m' + i] = { er: { lv: 0, k: 0, due: day(-1), n: 3, l: 1, miss: day(-1), out: 1, first: day(-30) }, t: t++ };
+  return V;
+}
+const kinds = q => q.reduce((a, x) => (a[x.en[0]]++, a), { o: 0, n: 0, m: 0 });
+
+test('норма слов: большой завал → NORM карточек, смесь 20 старых + 10 новых + 10 не угаданных', () => {
+  const q = normQueue(bank(100, 30, 30), D0);
+  assert.equal(q.length, NORM);
+  assert.deepEqual(kinds(q), { o: 20, n: 10, m: 10 });
+  assert.equal(NORM_PATTERN.length, 4);
+});
+
+test('норма слов: у слова одно направление в день; при равном сроке — «пишу», иначе то, что ждёт дольше', () => {
+  const V = bank(3, 0, 0);
+  V.o1.er.due = day(-20);
+  const q = normQueue(V, D0);
+  assert.equal(q.length, 3);
+  assert.equal(new Set(q.map(x => x.en)).size, 3);
+  assert.equal(q.find(x => x.en === 'o0').d, 're');
+  assert.equal(q.find(x => x.en === 'o1').d, 'er');
+});
+
+test('норма слов: слово, отвеченное сегодня в одном направлении, второе направление сегодня не приходит', () => {
+  const V = bank(2, 0, 0);
+  grade(V.o0.re, true, D0 + 9, D0);
+  const q = normQueue(V, D0);
+  assert.deepEqual(q.map(x => x.en), ['o1']);
+  // назавтра отложенное «узнаю» снова в норме
+  assert.ok(normQueue(V, day(1)).some(x => x.en === 'o0' && x.d === 'er'));
+});
+
+test('норма слов: отвеченные сегодня уменьшают остаток; «ещё MORE» даёт новые карточки без повторов', () => {
+  const V = bank(100, 30, 30);
+  const first = normQueue(V, D0);
+  first.forEach(x => grade(V[x.en][x.d], true, D0 + 9, D0));
+  assert.equal(doneToday(V, D0), NORM);
+  assert.deepEqual(normQueue(V, D0), []);
+  const more = normQueue(V, D0, NORM + MORE);
+  assert.equal(more.length, MORE);
+  const seen = new Set(first.map(x => x.en));
+  assert.ok(more.every(x => !seen.has(x.en)));
+  assert.deepEqual(kinds(more), { o: 10, n: 5, m: 5 });
+});
+
+test('норма слов: групп не хватает → добирают другие; мало слов → отдаёт все; keep отсекает удалённые', () => {
+  assert.equal(normQueue(bank(50, 0, 0), D0).length, NORM);
+  assert.equal(normQueue(bank(2, 1, 1), D0).length, 4);
+  assert.deepEqual(normQueue(bank(3, 0, 0), D0, NORM, en => en !== 'o1').map(x => x.en).sort(), ['o0', 'o2']);
+});
+
+test('норма слов: старые по давности, новые по порядку добавления, лимит новых в день сохраняется', () => {
+  const q = normQueue(bank(5, 0, 0), D0, 2);
+  assert.deepEqual(q.map(x => x.en), ['o4', 'o3']);
+  const V = bank(0, NEW_DAY + 10, 0);
+  const all = normQueue(V, D0, 100);
+  assert.equal(all.length, NEW_DAY);
+  assert.deepEqual(all.slice(0, 3).map(x => x.en), ['n0', 'n1', 'n2']);
+});

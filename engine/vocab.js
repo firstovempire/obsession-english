@@ -3,7 +3,7 @@
    Слова = CAT.words (поле vocab в модулях дня) + свои слова S.words (вкладка «Словарь», модуль дня).
    Прогресс: S.vocab[en] = {er, re, t}; журнал ответов S.vlog[время] = {e, d, g, c, up} (60 дней). */
 import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName } from './core.js';
-import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, NEW_DAY, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, track, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses } from './vocab-core.js';
+import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, track, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, NORM, MORE } from './vocab-core.js';
 
 const V = () => S.vocab || (S.vocab = {});
 /* все слова: из модулей и свои. Свои с теми же en перекрываются словами модуля */
@@ -20,7 +20,12 @@ export function enrollWords() {
   if (ch) save();
 }
 const live = list => { const m = wordMap(); return list.filter(x => m.has(x.en)); };
-export const dueCount = () => { enrollWords(); return live(todayQueue(V(), today())).length; };
+/* норма слов на сегодня: NORM карточек, «ещё» добавляет MORE только до перезагрузки страницы */
+let extra = 0;
+const has = en => wordMap().has(en);
+const norm = () => normQueue(V(), today(), NORM + extra, has);
+const waiting = () => { const n = new Set(norm().map(x => x.en + '|' + x.d)); return live(todayQueue(V(), today())).filter(x => !n.has(x.en + '|' + x.d)).length; };
+export const dueCount = () => { enrollWords(); return norm().length; };
 
 function answer(en, d, easy, drill) {
   const e = V()[en]; if (!e) return { counted: false, up: 0 };
@@ -91,14 +96,14 @@ const wireDir = redraw => document.querySelectorAll('[data-vd]').forEach(b => b.
 
 function counts() {
   const v = V(), all = Object.keys(v).filter(en => wordMap().has(en)), by = s => all.filter(en => status(v[en]) === s).length;
-  return { all: all.length, due: live(todayQueue(v, today())).length, miss: live(missedList(v)).length, hard: live(hardList(v)).length, rest: by('rest'), learned: by('learned'), learning: by('learning'), fresh: by('new') };
+  return { all: all.length, due: norm().length, wait: waiting(), miss: live(missedList(v)).length, hard: live(hardList(v)).length, rest: by('rest'), learned: by('learned'), learning: by('learning'), fresh: by('new') };
 }
 function home() {
   enrollWords(); const c = counts();
   show(`${vtabs('vocab')}<h1>Тренировка</h1>${monthBanner()}
   <p class="mute">Каждое слово в двух направлениях. Фраза дня только в «узнаю». <b>Узнаю</b>: видишь английское, вспоминаешь перевод. <b>Пишу</b>: видишь русское, пишешь английское; открывается после первого «легко» в «узнаю». ${STREAK} раза подряд «легко» в разные дни → слово уходит на отдых на 14 дней, потом на 45, потом считается выученным. Промах возвращает его в начало.</p>
   <div class="kpis">
-    <div class="kpi"><small class="mute">На сегодня</small><b>${c.due}</b><small class="mute">новых не больше ${NEW_DAY} в день</small></div>
+    <div class="kpi"><small class="mute">На сегодня</small><b>${c.due}</b><small class="mute">норма ${NORM}${c.wait ? `, ещё ${c.wait} ждут` : ''}</small></div>
     <div class="kpi"><small class="mute">Не угаданные</small><b>${c.miss}</b><small class="mute">гонять сколько хочешь</small></div>
     <div class="kpi"><small class="mute">Учу · на отдыхе</small><b>${c.learning + c.fresh} · ${c.rest}</b><small class="mute">из ${c.all} слов</small></div>
     <div class="kpi"><small class="mute">Выучено</small><b>${c.learned}</b><small class="mute">держится полгода</small></div>
@@ -111,7 +116,7 @@ function home() {
 }
 
 const MODE = {
-  go: { t: 'Норма на сегодня', need: 1, list: () => todayQueue(V(), today()) },
+  go: { t: 'Норма на сегодня', need: 1, list: norm },
   miss: { t: 'Не угаданные', need: 2, list: () => missedList(V()) },
   hard: { t: 'Трудные', need: 2, list: () => hardList(V()) },
 };
@@ -136,8 +141,9 @@ function run(mode, kind, key) {
       let mres = '';
       if (M.month) { const ok = [...firstTry.values()].filter(Boolean).length; (S.vmonth || (S.vmonth = {}))[M.month] = { t: Date.now(), ok, n: firstTry.size }; save(); mres = `<div class="why ok"><b class="h">Повтор месяца засчитан</b>С первого раза: ${ok} из ${firstTry.size}.</div>`; }
       show(`<h1>${M.t}: готово</h1>${mres}<p class="mute">Ответов: ${ses.answers()}. Угадал ${tot[1]} · не угадал ${tot[0]}.${ups.length ? ` Ушли на отдых или выучены: <b>${ups.map(esc).join(', ')}</b>.` : ''}</p>${missHtml(sessionMisses(log), m)}
-        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${kind === 'rand' ? `<button class="btn alt" id="again">Ещё ${key} случайных</button>` : ''}${mode === 'set' ? '<a class="btn alt" href="#/vocab/sets">К коллекциям</a>' : ''}${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные</a>` : ''}</div>`, crumb);
+        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${mode === 'go' && waiting() ? `<button class="btn alt" id="more">Есть силы: ещё ${Math.min(MORE, waiting())}</button>` : ''}${kind === 'rand' ? `<button class="btn alt" id="again">Ещё ${key} случайных</button>` : ''}${mode === 'set' ? '<a class="btn alt" href="#/vocab/sets">К коллекциям</a>' : ''}${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные</a>` : ''}</div>`, crumb);
       const ag = document.getElementById('again'); if (ag) ag.onclick = () => run(mode, kind, key);
+      const mb = document.getElementById('more'); if (mb) mb.onclick = () => { extra += MORE; run('go'); };
       return;
     }
     const w = m.get(c.en), re = c.d === 're', typed = re && !w.ph;

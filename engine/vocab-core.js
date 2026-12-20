@@ -65,6 +65,34 @@ export function todayQueue(V, dayStart) {
   const newEr = fresh.filter(x => x.d === 'er').slice(0, Math.max(0, NEW_DAY - introduced)), newRe = fresh.filter(x => x.d === 're');
   return [...due, ...newRe, ...newEr].map(({ en, d }) => ({ en, d }));
 }
+/* Дневная норма слов (жалоба 19.12: к повтору приходило ~100 карточек при плане 10 минут).
+   NORM карточек в день: смесь старых, новых и не угаданных по шаблону, «ещё» добавляет MORE той же смеси.
+   Одно направление слова в день: из двух берётся то, что ждёт дольше (при равенстве «пишу»),
+   второе остаётся к повтору и обычно выигрывает завтра. Слово, отвеченное сегодня в одном направлении, сегодня не приходит. */
+export const NORM = 40, MORE = 20;
+export const NORM_PATTERN = ['old', 'new', 'miss', 'old'];
+const NORM_FILL = ['old', 'miss', 'new'];
+/* сколько карточек нормы уже отвечено сегодня (засчитанный ответ = last в этот учебный день) */
+export const doneToday = (V, dayStart) => recs(V, r => r.last >= dayStart).length;
+/* keep(en) — слово ещё есть в каталоге (удалённые из контента не считаются) */
+export function normQueue(V, dayStart, size = NORM, keep = () => true) {
+  const left = size - doneToday(V, dayStart); if (left <= 0) return [];
+  const touched = new Set(recs(V, r => r.last >= dayStart).map(x => x.en));
+  const best = new Map();
+  for (const x of todayQueue(V, dayStart)) {
+    if (touched.has(x.en) || !keep(x.en)) continue;
+    const was = best.get(x.en), r = V[x.en][x.d];
+    if (!was || r.due < V[x.en][was.d].due || (r.due === V[x.en][was.d].due && x.d === 're')) best.set(x.en, x);
+  }
+  const groups = { old: [], new: [], miss: [] }; // порядок внутри групп — из todayQueue: давние раньше, новые по добавлению
+  for (const x of best.values()) { const r = V[x.en][x.d]; groups[isNew(r) ? 'new' : inMissed(r) ? 'miss' : 'old'].push(x); }
+  const quota = { old: 0, new: 0, miss: 0 };
+  for (let i = 0; i < left; i++) quota[NORM_PATTERN[i % NORM_PATTERN.length]]++;
+  const out = [];
+  for (const g of NORM_FILL) out.push(...groups[g].splice(0, quota[g]));
+  for (const g of NORM_FILL) out.push(...groups[g].splice(0, left - out.length));
+  return out;
+}
 /* не угаданные: промахнулся и после этого ещё не угадал MISS_OUT раз подряд */
 export const missedList = V => recs(V, inMissed).sort((a, b) => b.r.miss - a.r.miss).map(({ en, d }) => ({ en, d }));
 /* трудные: 3 промаха и больше за всё время */
