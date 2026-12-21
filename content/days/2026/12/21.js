@@ -1,21 +1,22 @@
 /* 21 декабря 2026, понедельник (день слушания). Отчёта нет: последний — 18.12 (30/40 мин, перевод 4/5, тест 5/8).
    Модуль 19.12 и воскресный обзор 20.12 не пройдены. Ученик: «давно не занимался», готов ~60 минут, сверх — чтение и Infinity Train.
-   Решение: полноценный урок на час, долги не догоняем. Главное из 19.12 (likes + -ing, good / well, play the) повторено здесь.
-   Новое: me / him / her / it / us / them после глагола и предлога + перевёрнутое «мне нравится» = I like.
-   Письмо Mr. X 19.12 без ответа: в новом письме X повторяет два старых вопроса и задаёт один новый. */
+   Решение: полноценный урок на час, долги не догоняем. Главное из 19.12 (likes + -ing, good / well, play the) повторено в разборе.
+   Тема выбрана учеником (me / him / them показалась лёгкой): артикли глубже. Почему слушатель знает, какая вещь (5 причин),
+   описание «что это за» → a (It's a…, has a…), прилагательное не отменяет a, of / first / only / best → the, «вообще» → ничего.
+   article-the — 9 отчётов, самая упрямая ошибка. Письмо Mr. X 19.12 без ответа: X повторяет два старых вопроса и задаёт новый. */
 export default {
 type: 'regular',
 id: '2026-12-21', date: '2026-12-21',
-related: ['present-simple/s', 'to-be/which', 'articles-1/fixed'],
-title: 'Мне нравится он = I like him',
-focus: 'me / him / her / it / us / them · «мне нравится» переворачивается: I like · likes + -ing · good / well',
+related: ['articles-1/the', 'articles-1/a-use', 'articles-1/zero'],
+title: 'A или the: глубже',
+focus: 'почему слушатель знает, какая → the · «что это за вещь» → a · of, first, only, best → the · вообще → ничего',
 
-fix: {ru:'Она хорошо поёт.', bad:'She sings good.', a:['She sings well.', 'She sings very well.', 'She sings really well.', "She's a good singer.", 'She is a good singer.'], note:'Как поёт? → well. Good отвечает на «какая?»: a good singer.', from:'теста, 18 декабря'},
+fix: {ru:'У этой книги грустная концовка.', bad:'This book has the sad ending.', a:['This book has a sad ending.', 'The book has a sad ending.', 'This book has a very sad ending.'], note:'Ты описываешь, какая концовка: «у неё грустная концовка» → a. The — когда концовку уже обсуждаем: The ending is sad.', from:'перевода, 13 декабря'},
 
-plan: {theme:'Возвращение: полный урок на час с небольшим', note:'Субботу и воскресенье не догоняем. Модуль 19 декабря не открывай: его главное повторено сегодня. Порядок важен: модуль раньше письма. Остались силы — задания «Сверх плана» внизу.', blocks:[
+plan: {theme:'Возвращение: полный урок на час с небольшим', note:'Субботу и воскресенье не догоняем. Модуль 19 декабря не открывай: его главное — в разборе сегодня. Тема трудная, поэтому модуль первым, пока голова свежая. Остались силы — задания «Сверх плана» внизу.', blocks:[
+  {min:25, t:'Модуль дня: a или the', d:'Разбор → теория (алгоритм и 5 причин для the) → тест дня → разминка → 8 переводов.', g:'grammar', href:'#/day/next'},
   {min:10, t:'Повторение фраз', d:'Норма карточек. После паузы трудных будет больше: не вспомнил — скажи вслух 3 раза.', g:'srs', href:'#/review'},
   {min:5, t:'Слова', d:'Только норма тренажёра.', href:'#/vocab'},
-  {min:25, t:'Модуль дня: me / him / them', d:'Разбор → теория (две таблицы) → тест дня → разминка → 8 переводов.', g:'grammar', href:'#/day/next'},
   {min:15, t:'Mr. X: письмо + говорение', d:'Прочитать письмо вслух, ответить полноценным письмом, проверить по чек-листу. Потом 1 минута голосом через Win+H.', g:'writing', href:'#/day/let'},
   {min:10, t:'Shadowing', d:'Infinity Train, 30 секунд. Задание и поле ниже.', g:'shadowing'},
 ]},
@@ -24,234 +25,244 @@ tasks: [
 {block:'Shadowing', min:10, d:`Infinity Train, <b>серия, на которой остановился</b>. Возьми <b>первые 30 секунд с диалогом</b>.<br>
 1) Послушай 2 раза <b>без субтитров</b>.<br>
 2) Запиши в поле всё, что услышал. Пропуск — ставь «…».<br>
-3) Включи английские субтитры, сверь. Подчеркни для себя слова, которые знал, но не узнал на слух.<br>
-4) 6–8 раз говори <b>одновременно</b> с героем, копируя темп и интонацию. Последний раз — без субтитров.`, field:'Серия и минута:\n\nЧто услышал:\n\nНе узнал на слух (знал слово, но не услышал):', rows:8},
+3) Включи английские субтитры, сверь. Отдельно проверь артикли: a и the на слух почти не слышны, ты их пропустил?<br>
+4) 6–8 раз говори <b>одновременно</b> с героем, копируя темп и интонацию. Последний раз — без субтитров.`, field:'Серия и минута:\n\nЧто услышал:\n\nНе узнал на слух (знал слово, но не услышал):\n\nПропущенные a / the:', rows:9},
 {block:'Сверх плана: чтение', min:15, d:`Только если остались силы. <b>The Phantom of the Opera</b>, следующая глава. Экстенсив: не останавливаться, ничего не выписывать.<br>
-В конце 2–3 предложения по-английски: кто что делает и как к кому относится. Одно с him / her / them.<br>
-Пример формы: <i>Raoul loves Christine. The Phantom watches her.</i>`, field:'Глава:\n\n2–3 предложения:', rows:5},
+В конце 2–3 предложения по-английски: кто герои и что происходит. Одно с a («кто это такой»), одно с the («тот самый»).<br>
+Пример формы: <i>Christine is a young singer. The Phantom lives under the opera house.</i>`, field:'Глава:\n\n2–3 предложения:', rows:5},
 {block:'Сверх плана: Infinity Train', min:22, d:`Только после чтения или вместо него. Следующая серия целиком, <b>с английскими субтитрами, без пауз</b>.<br>
-Охота: выпиши <b>3 места</b>, где герой говорит me, him, her, us или them. Рядом — по-русски.<br>
-Пример: <i>Help me! — Помоги мне!</i>`, field:'Серия:\n\n1.\n2.\n3.\n\nСколько понял примерно, %:', rows:7}
+Охота: выпиши <b>2 фразы с a и 2 с the</b>. Рядом одним словом причина: «описание», «уже называли», «одна здесь», «of», «вообще».<br>
+Пример: <i>Open the door! — одна здесь</i>.`, field:'Серия:\n\n1.\n2.\n3.\n4.\n\nСколько понял примерно, %:', rows:8}
 ],
 
 warmup: [
-{ru:'Папа в гараже, а мама на кухне.', a:['My dad is in the garage, and my mom is in the kitchen.', 'My dad is in the garage and my mom is in the kitchen.', 'My dad is in the garage, but my mom is in the kitchen.', 'My dad is in the garage, and my mum is in the kitchen.', 'My dad is in the garage and my mum is in the kitchen.', 'Dad is in the garage, and Mom is in the kitchen.', 'Dad is in the garage and mom is in the kitchen.', "My dad's in the garage, and my mom's in the kitchen."], topic:'to-be/which', note:'Два подлежащих — два is. In the garage, in the kitchen: в комнате → in.'},
-{ru:'Этот чай слишком горячий. Я не могу его пить.', a:["This tea is too hot. I can't drink it.", 'This tea is too hot. I cannot drink it.', "This tea is too hot, I can't drink it.", "This tea's too hot. I can't drink it.", "This tea is too hot and I can't drink it."], topic:'to-be/which', note:'Дальше проблема (не могу пить) → too. «Его» про чай = it: вещь.'},
+{ru:'Папа в гараже, а мама на кухне.', a:['My dad is in the garage, and my mom is in the kitchen.', 'My dad is in the garage and my mom is in the kitchen.', 'My dad is in the garage, but my mom is in the kitchen.', 'My dad is in the garage, and my mum is in the kitchen.', 'My dad is in the garage and my mum is in the kitchen.', 'Dad is in the garage, and Mom is in the kitchen.', 'Dad is in the garage and mom is in the kitchen.', "My dad's in the garage, and my mom's in the kitchen."], topic:'to-be/which', note:'Два подлежащих — два is. Гараж и кухня в доме одни → the.'},
+{ru:'Этот чай слишком горячий. Я не могу его пить.', a:["This tea is too hot. I can't drink it.", 'This tea is too hot. I cannot drink it.', "This tea is too hot, I can't drink it.", "This tea's too hot. I can't drink it.", "This tea is too hot and I can't drink it."], topic:'to-be/which', note:'Дальше проблема (не могу пить) → too. «Его» про чай = it: вещь уже названа.'},
 {ru:'Моя сестра не работает по понедельникам.', a:["My sister doesn't work on Mondays.", 'My sister does not work on Mondays.'], topic:'present-simple/negative', note:"Sister = she → doesn't. После doesn't глагол без -s. Дни недели → on."}
 ],
 
 review: `
 <div class="rule daynote"><p><b>Коротко о паузе.</b> Последний отчёт — 18 декабря: 30 минут из 40, перевод 4 из 5 с первой попытки, тест 5 из 8. Суббота и воскресенье пропущены. Промахи 18-го: likes walks, sings good, plays in the piano.</p>
-<p><b>Письмо тебе.</b> Два дня без английского — не провал, если третий не пропущен. Сегодня ты сам пришёл и попросил полный урок. Это важнее любой цифры. Долги не догоняем: ни субботний модуль, ни воскресный обзор. Всё главное из них — в этом уроке. Тема новая, но короткая и очень частая: me, him, her, them. Ты их слышишь в каждой серии Infinity Train. И одна русская ловушка: «мне нравится» по-английски переворачивается. Задача на сегодня: тест не ниже 11 из 14 и перевод «Он мне нравится» с первой попытки.</p></div>
+<p><b>Письмо тебе.</b> Два дня без английского — не провал, если третий не пропущен. Сегодня ты сам пришёл, попросил полный урок и сам отказался от лёгкой темы. Это правильный ход: артикли — твоя самая упрямая ошибка, the пропадал в 9 отчётах из 15. Правило «a — впервые, the — потом» ты знаешь. Ломается другое: ты не видишь, <b>почему</b> слушатель знает вещь. Сегодня этих причин будет пять, и к ним — твои собственные промахи. Долги не догоняем: всё главное из субботы — в разборе ниже. Задача на сегодня: тест не ниже 11 из 14 и в письме Mr. X ни одного голого существительного в единственном числе.</p></div>
 
 <h2>Главное из пропущенной субботы</h2>
-<p class="mute">Три промаха теста 18 декабря. Правило к каждому — в теории ниже.</p>
-<div class="fix"><span>He likes <span class="was"><s>walks</s></span> → <span class="now">He likes <b>walking</b>.</span></span><span class="mute">Главный глагол — likes, на нём уже стоит -s. Второй глагол после like сам стоять не может: <b>-ing</b> (walking) или <b>to</b> + голый (to walk). -s второй раз не ставят. Это та же ошибка, что likes read 18-го: третий модуль подряд.</span></div>
-<div class="fix"><span>She sings very <span class="was"><s>good</s></span> → <span class="now">She sings very <b>well</b>.</span></span><span class="mute">Задай вопрос. «Какая?» → good: a good singer. «Как поёт?» → well. После глагола-действия (sings, speaks, plays) почти всегда well.</span></div>
-<div class="fix"><span>My friend plays <span class="was"><s>in</s> the</span> piano → <span class="now">My friend plays the piano.</span></span><span class="mute">Русское «на» не переводится. Инструмент = play <b>the</b> + инструмент. Спорт — без the и без предлога: play football.</span></div>
+<div class="fix"><span>He likes <span class="was"><s>walks</s></span> → <span class="now">He likes <b>walking</b>.</span></span><span class="mute">Главный глагол — likes, на нём уже стоит -s. Второй глагол после like: <b>-ing</b> (walking) или <b>to</b> + голый (to walk). -s второй раз не ставят. Третий модуль подряд эта ошибка.</span></div>
+<div class="fix"><span>She sings very <span class="was"><s>good</s></span> → <span class="now">She sings very <b>well</b>.</span></span><span class="mute">«Какая?» → good: a good singer. «Как поёт?» → well. После глагола-действия (sings, speaks, plays) почти всегда well.</span></div>
+<div class="fix"><span>My friend plays <span class="was"><s>in</s> the</span> piano → <span class="now">My friend plays the piano.</span></span><span class="mute">Русское «на» не переводится. Инструмент = play <b>the</b> + инструмент. Спорт — без артикля: play football.</span></div>
 
-<h2>Почему сегодня me / him / them</h2>
-<p>В переводах и письмах тебе всё время нужно «его», «ей», «мне»: <i>я его знаю, позвони мне, мне нравится эта книга</i>. По-русски это одно слово с разными окончаниями. По-английски — отдельная короткая таблица, она ниже. А «нравится» вообще переворачивается: тот, кому нравится, становится подлежащим. <i>Мне нравится Том</i> = <b>I</b> like Tom. Это главная ловушка дня.</p>
-<p class="mute">Письмо Mr. X от 19 декабря осталось без ответа. Не страшно: два его вопроса он повторил в сегодняшнем письме.</p>`,
+<h2>Твои артикли за месяц: в чём на самом деле ошибка</h2>
+<p class="mute">Все промахи ниже — из твоих отчётов. Сломано не правило, а одна из пяти причин. Номер причины — из теории.</p>
+<div class="fix"><span><span class="was"><i class="miss">∧</i>Meeting is on Friday</span> → <span class="now"><b>The</b> meeting is on Friday.</span></span><span class="mute">Причина 1: встречу уже обсуждаем, оба знаем какую. Голое meeting не бывает: оно считается (one meeting).</span></div>
+<div class="fix"><span><span class="was"><i class="miss">∧</i>City is <s>a</s> very quiet</span> → <span class="now"><b>The</b> city is very quiet.</span></span><span class="mute">Две ошибки. Город, где ты живёшь, — один в ситуации (причина 2) → the. А после is стоит только quiet, без существительного: a не нужен. A very quiet <b>city</b> — тогда a есть.</span></div>
+<div class="fix"><span><span class="was">This book has <s>the</s> sad ending</span> → <span class="now">This book has <b>a</b> sad ending.</span></span><span class="mute">Обратная ошибка. Has + описание = «что это за концовка» → a. The ending — когда говоришь о ней как об известной: The ending is sad.</span></div>
+<div class="fix"><span><span class="was">works for <i class="miss">∧</i>IT company</span> → <span class="now">works for <b>an</b> IT company.</span></span><span class="mute">Одна из многих фирм, слушатель её не знает → a. Перед звуком «ай» → an.</span></div>
+<div class="fix"><span><span class="was"><s>That's the</s> book about tricks in speech</span> → <span class="now"><b>It's a</b> book about tricks in speech.</span></span><span class="mute">Ты объясняешь, <b>что это за</b> книга. После It's / She's / He's + описание → a. Книга уже названа — поэтому <b>it</b>. Но артикль решает не «называл ли я», а «описываю я или указываю на известное».</span></div>
+<div class="fix"><span><span class="was">on <s>the</s> my street</span> → <span class="now">on my street</span></span><span class="mute">Перед my, this, Tom's артикль не ставят: место уже занято.</span></div>`,
 
 theory: `
-<h2>Кто делает → I, кого / кому → me</h2>
-<p>До глагола стоит тот, <b>кто</b> делает. После глагола и после предлога (with, for, about, to) — тот, <b>кого</b> или <b>кому</b>. Для них другая форма.</p>
+<h2>Главный вопрос: слушатель знает, какая именно?</h2>
+<p>Знает → <b>the</b>. Не знает, или ты описываешь «что это за» → <b>a / an</b>. Говоришь «вообще» о многих или о веществе → <b>ничего</b>.</p>
+<p>Трудность не в правиле, а в слове «знает». Слушатель знает вещь по одной из пяти причин.</p>
 <table class="ex">
-<tr><td>I → me</td><td>Anna sees [me]. · Sit with [me].</td></tr>
-<tr><td>he → him</td><td>We know [him].</td></tr>
-<tr><td>she → her</td><td>Tom waits for [her].</td></tr>
-<tr><td>it → it (не меняется)</td><td>The lamp is old. I fix [it].</td></tr>
-<tr><td>we → us</td><td>Tom visits [us] on Fridays.</td></tr>
-<tr><td>they → them</td><td>The cats are hungry. Anna feeds [them].</td></tr>
-<tr><td>you → you (не меняется)</td><td>Anna thanks [you].</td></tr>
+<tr><td>1. Уже называли</td><td>Tom has [a] dog and [a] cat. [The] cat is lazy.</td></tr>
+<tr><td>2. Одна в этой ситуации</td><td>Anna is in [the] bathroom. (в квартире одна) · Turn off [the] light.</td></tr>
+<tr><td>3. Одна на свете</td><td>[the] moon · [the] internet · [the] sky</td></tr>
+<tr><td>4. Уточнили: of, который, где</td><td>[the] colour of the sky · [the] man in the black hat</td></tr>
+<tr><td>5. first, last, only, same, best</td><td>[the] last bus · [the] same shirt · [the] best day</td></tr>
 </table>
-<div class="trap">После глагола he, she, they, we не ставят: <s>I see he</s> → I see <b>him</b>. <s>Call I</s> → Call <b>me</b>.</div>
-<div class="trap">Вещь → <b>it</b>, даже если по-русски «он» или «она»: <i>лампа — она</i>, но <i>I fix it</i>. Him и her — только люди (и животные, которых любят по имени).</div>
+<div class="trap">Нет ни одной причины → the нельзя, даже если вещь «важная» или «моя». Моя → my, а не the.</div>
 
-<h2>«Мне нравится» переворачивается</h2>
-<p>По-русски подлежащее — то, что нравится. По-английски — тот, кому нравится. Он встаёт первым, а «мне», «ему», «ей» превращается в I, he, she.</p>
+<h2>«Что это за вещь» → a</h2>
+<p>После It's, He's, She's, This is и после has часто идёт описание: <b>к какому виду</b> вещь относится. Это a, даже если вещь уже названа.</p>
 <table class="ex">
-<tr><td>Мне нравится музыка.</td><td>[I] like music.</td></tr>
-<tr><td>Ей нравится Том.</td><td>[She] likes [Tom].</td></tr>
-<tr><td>Ему нравится она.</td><td>[He] likes [her].</td></tr>
+<tr><td>Это что за вещь?</td><td>Look at this. It's [a] map of Rome.</td></tr>
+<tr><td>Кто он такой?</td><td>Tom is [an] actor.</td></tr>
+<tr><td>Какой у неё…?</td><td>Anna has [a] loud voice.</td></tr>
 </table>
-<p class="mute">Алгоритм: найди, <b>кому</b> нравится, — это подлежащее, оно первое. Потом like / likes. Потом <b>что</b> или <b>кто</b> нравится — в форме me / him / her / it / them.</p>
-<div class="trap">He likes me = я нравлюсь ему (а не он мне). Перепутаешь порядок — смысл станет обратным.</div>
+<div class="trap">Прилагательное артикль не отменяет: <s>It's old car</s> → It's <b>an</b> old car. Артикль встаёт перед прилагательным, a / an выбираешь по его звуку: <b>an</b> old car, <b>a</b> new car.</div>
 
-<h2>Коротко: like, good / well, play the</h2>
+<h2>Вообще → ничего</h2>
 <table class="ex">
-<tr><td>like / love / enjoy + -ing</td><td>Tom enjoys [running]. -s один раз, на первом глаголе.</td></tr>
-<tr><td>«Какой?» → good, «как?» → well</td><td>a [good] dancer · she dances [well]</td></tr>
-<tr><td>Инструмент → the, спорт → ничего</td><td>play [the] drums · play [chess]</td></tr>
-</table>`,
+<tr><td>Много вообще</td><td>[—] Cats sleep a lot. · Anna hates [—] spiders.</td></tr>
+<tr><td>Вещество, идея</td><td>[—] Milk is cheap here. · [—] Love is strange.</td></tr>
+<tr><td>Но конкретные — the</td><td>[The] spiders in my garage are huge.</td></tr>
+</table>
+<div class="trap">Одна считаемая вещь голой не стоит никогда: <s>I have car</s>. Либо a car, либо the car, либо my car, либо cars.</div>
+
+<h2>Алгоритм перед каждым существительным</h2>
+<div class="rule"><ol class="alg">
+<li>Перед словом уже есть my, this, Tom's? → артикль не нужен.</li>
+<li>Есть одна из 5 причин? → <b>the</b>.</li>
+<li>Одна вещь, считается? → <b>a / an</b>.</li>
+<li>Много или вещество, вообще → <b>ничего</b>.</li>
+</ol></div>`,
 
 quiz: [
-{q:'My grandma calls ___ every Sunday.', ru:'Бабушка звонит мне каждое воскресенье.', err:'pronoun-obj', a:'me', w:{
-  'me':'После глагола (calls) → me.',
-  'I':'I ставят до глагола: I call. После calls → me.',
-  'my':'My = «мой», после него нужно слово: my phone.',
-  'mine':'Mine = «мой» без слова после: It\'s mine. Здесь «мне» → me.',
-  'to me':'Call без to: call me. «Звонить кому» = call + человек.',
-  'myself':'Myself = «сам себе». Бабушка звонит не себе.'}},
-{q:'Какое предложение верное?', ru:'Он мне нравится.', err:'pronoun-obj', a:'I like him.', w:{
-  'I like him.':'Кому нравится? Мне → I первым. Кто нравится? Он → him после глагола.',
-  'He likes me.':'Наоборот: «я нравлюсь ему». Переверни: кому нравится → подлежащее.',
-  'I like he.':'После like → him, а не he.',
-  'Me like him.':'Me не бывает подлежащим. Первым → I.',
-  'He is like me.':'Is like = «похож». «Он похож на меня».',
-  'Me likes him.':'Me не подлежащее, и с I не бывает -s.'}},
-{q:"Where are my keys? I can't find ___.", ru:'Где мои ключи? Не могу их найти.', err:'pronoun-obj', a:'them', w:{
-  'them':'Ключи — много вещей → them.',
-  'it':'It — одна вещь. Keys — много → them.',
-  'they':'They ставят до глагола: they are. После find → them.',
-  'their':'Their = «их» (чьи): their keys. После find нужно them.',
-  'theirs':'Theirs = «их» без слова после: It\'s theirs.',
-  'him':'Him — про человека. Ключи → them.'}},
-{q:'Anna is my neighbour. I often help ___.', ru:'Анна — моя соседка. Я часто ей помогаю.', err:'pronoun-obj', a:'her', w:{
-  'her':'Анна → she. После help → her.',
-  'she':'She ставят до глагола: she helps. После help → her.',
-  'hers':'Hers = «её» без слова после: The bag is hers.',
-  'him':'Him — про мужчину. Анна → her.',
-  'it':'It — вещь. Анна — человек → her.',
-  'to her':'Help без to: help her. Русское «помогаю ей» не переводится предлогом.'}},
-{q:'Do you like this film? — Yes, I love ___!', ru:'Тебе нравится этот фильм? — Да, очень!', err:'it-thing', a:'it', w:{
-  'it':'Фильм уже назван, это вещь → it.',
-  'him':'Him — человек. Фильм → it.',
-  'its':'Its = «его» (чей): its ending. После love → it.',
-  'them':'Them — много. Фильм один → it.',
-  '—':'Love без слова после не стоит: love it.',
-  'her':'Her — женщина. Фильм → it.'}},
-{q:'My son enjoys ___ with his friends.', ru:'Мой сын любит играть с друзьями.', err:'verb-verb', a:'playing', w:{
-  'playing':'Enjoy + -ing.',
-  'play':'Enjoys play — два глагола столкнулись.',
-  'plays':'-s уже стоит на enjoys, второй раз не ставят.',
-  'to play':'После enjoy to не ставят. После like можно, после enjoy — нет.',
-  'to playing':'To + -ing не бывает.',
-  'is playing':'Enjoys is playing — лишний is.'}},
-{q:'Какое предложение без ошибки?', ru:'Мой друг любит рисовать, и он рисует хорошо.', err:'verb-verb', a:'My friend likes drawing, and he draws well.', w:{
-  'My friend likes drawing, and he draws well.':'Likes + -ing. Как рисует? → well. He draws с -s.',
-  'My friend likes draw, and he draws well.':'После likes второй глагол голым не бывает: drawing.',
-  'My friend likes drawing, and he draws good.':'Как рисует? → well. Good — «какой?».',
-  'My friend likes drawing, and he draw well.':'He → draws с -s.',
-  'My friend likes drawing, and him draws well.':'До глагола → he. Him — после глагола.',
-  'My friend like drawing, and he draws well.':'Friend = he → likes с -s.'}},
-{q:"Our flat is ___ small, but it's cozy, and we love it.", ru:'Наша квартира очень маленькая, но уютная, и мы её любим.', err:'too-very', a:'very', w:{
-  'very':'Проблемы нет (уютная, любим) → very.',
-  'too':'Too = «слишком», дальше проблема. Здесь всё хорошо → very.',
-  'to':'To — частица перед глаголом.',
-  'much':'Much small — так не говорят. Перед прилагательным → very.',
-  'too much':'Too much — перед существительным: too much work.',
-  'many':'Many — «много» для предметов: many books.'}},
-{q:'Can you help ___? We are lost.', ru:'Можете нам помочь? Мы заблудились.', err:'pronoun-obj', a:'us', w:{
-  'us':'Мы → we, после help → us.',
-  'we':'We ставят до глагола: we are. После help → us.',
-  'our':'Our = «наш»: our car. После help → us.',
-  'ours':'Ours = «наш» без слова после: It\'s ours.',
-  'them':'Them — «им», другим людям. Заблудились мы → us.',
-  'me':'Me — один человек. «Мы заблудились» → us.'}},
-{q:"Mr. X plays ___ guitar, but Plato doesn't like it.", ru:'Mr. X играет на гитаре, но Платону это не нравится.', err:'article-the', a:'the', w:{
-  'the':'Инструмент → play the.',
-  'a':'Play a guitar — так не говорят про игру на инструменте.',
-  '—':'Без артикля — спорт: play chess. Инструмент → the.',
-  'on the':'Русское «на» не переводится.',
-  'in the':'Русское «в» тоже не переводится.',
-  'at':'At the guitar = «возле гитары».'}},
-{q:'The kids are in the garden, and their dad ___ in the kitchen.', ru:'Дети в саду, а их папа на кухне.', err:'be-missing', a:'is', w:{
-  'is':'У второго подлежащего (dad) свой глагол. Папа один → is.',
-  'are':'Are — для kids. Dad один → is.',
-  'be':'Be — неизменная форма. С dad → is.',
-  'has':'Has = «имеет». Место → is.',
-  'he is':'He лишнее: подлежащее уже есть — their dad.',
-  'was':'Was — прошедшее. Сейчас → is.'}},
-{q:'Какое предложение верное?', ru:'Это Том. Ты его знаешь?', err:'pronoun-obj', a:'This is Tom. Do you know him?', w:{
-  'This is Tom. Do you know him?':'Вопрос с do. После know → him.',
-  'This is Tom. Do you know he?':'После know → him, не he.',
-  'This is Tom. Do you know his?':'His = «его» (чей): his car.',
-  'This is Tom. Are you know him?':'Know — обычный глагол, вопрос через do, не are.',
-  'This is Tom. Does you know him?':'You → do. Does — для he / she / it.',
-  'This is Tom. You know him?':'Так говорят в разговоре, но правильный вопрос — с do.'}},
-{q:"This gift is for ___, Anna! — Oh, thank you!", ru:'Этот подарок тебе, Анна! — Ой, спасибо!', err:'pronoun-obj', a:'you', w:{
-  'you':'Говорим с Анной → «тебе» = you. После for форма та же.',
-  'your':'Your = «твой»: your gift. После for → you.',
-  'yours':'Yours = «твой» без слова после: It\'s yours.',
-  'her':'Her — про Анну, когда говорим с кем-то другим. Здесь говорим ей → you.',
-  'she':'She ставят до глагола. И говорим с Анной → you.',
-  'to you':'For уже стоит. For to you — два предлога.'}},
-{q:"I'm hungry. — ___ too!", ru:'Я голодный. — Я тоже!', err:'pronoun-obj', a:'Me', w:{
-  'Me':'Короткий ответ без глагола → Me too.',
-  'I':'I без глагола не стоит. Можно I am too, но обычно говорят Me too.',
-  'My':'My = «мой», после него нужно слово.',
-  'Mine':'Mine = «мой». «Я тоже» → Me too.',
-  'Myself':'Myself = «сам себя».',
-  'So':'So am I — другая фраза. So too не говорят.'}}
+{q:'Какое предложение верное?', ru:'(про фильм) Это фильм о мальчике и его собаке.', err:'article-a', a:"It's a film about a boy and his dog.", w:{
+  "It's a film about a boy and his dog.":'Описываешь, что это за фильм → a. Мальчик впервые → a. Перед his артикля нет.',
+  "It's the film about a boy and his dog.":'The = тот самый, известный обоим. Ты описываешь, что за фильм → a.',
+  "It's film about a boy and his dog.":'Film один и считается — голым не стоит.',
+  "It's a film about the boy and his dog.":'Мальчика ещё не называли → a boy.',
+  "It's a film about a boy and the his dog.":'Перед his артикль не ставят.',
+  "It's a film about boy and his dog.":'Boy один и считается — нужен a.'}},
+{q:'We have ___ meeting on Monday. ___ meeting is at ten.', ru:'У нас встреча в понедельник. Встреча в десять.', err:'article-the', a:'a / The', w:{
+  'a / The':'Впервые → a. Второй раз уже названа (причина 1) → The.',
+  'the / The':'В первый раз слушатель ещё не знает о встрече → a.',
+  'a / A':'Второй раз встреча уже названа → The.',
+  '— / The':'Meeting одна и считается — голой не бывает.',
+  'the / A':'Наоборот: сначала a, потом the.',
+  'a / —':'Второе meeting голое — нужен the.'}},
+{q:'Какое предложение верное?', ru:'Я люблю книги, но эта книга скучная.', err:'zero-article', a:'I love books, but this book is boring.', w:{
+  'I love books, but this book is boring.':'Книги вообще → ничего. Перед this артикля нет.',
+  'I love the books, but this book is boring.':'The books = конкретные книги. Ты говоришь о книгах вообще.',
+  'I love a books, but this book is boring.':'A = «одна». С books не бывает.',
+  'I love books, but the this book is boring.':'Перед this артикль не ставят.',
+  'I love books, but this book boring.':'Пропал is: this book is boring.',
+  'I love book, but this book is boring.':'Book одна вообще — нельзя. Вообще → books.'}},
+{q:"Can you close ___ window, please? It's cold.", ru:'Закрой окно, пожалуйста. Холодно.', err:'article-the', a:'the', w:{
+  'the':'Открытое окно в комнате одно — оба знаем какое (причина 2).',
+  'a':'A = «какое-нибудь окно». Ты просишь закрыть конкретное.',
+  '—':'Window одно и считается — голым не стоит.',
+  'an':'An — перед гласным звуком. И нужен the.',
+  'a the':'Два артикля вместе не ставят.',
+  'some':'Some — для многих или вещества: some windows.'}},
+{q:'___ music helps me relax.', ru:'Музыка помогает мне расслабиться.', err:'zero-article', a:'—', w:{
+  '—':'Музыка вообще, не конкретная песня → ничего.',
+  'The':'The music = конкретная музыка (которая сейчас играет). Тут — вообще.',
+  'A':'Music не считается: one music не бывает.',
+  'An':'Music не считается, и звук «м» — не гласный.',
+  'One':'One music — так не говорят.',
+  'Any':'Any music = «любая музыка», обычно в вопросе. Тут просто «музыка».'}},
+{q:'My brother works for ___ IT company in Berlin.', ru:'Мой брат работает в IT-компании в Берлине.', err:'article-a', a:'an', w:{
+  'an':'Одна из многих фирм. IT звучит «ай-ти» → an.',
+  'a':'Решает звук, а не буква: «ай-ти» → an.',
+  'the':'Слушатель не знает эту фирму. Одна из многих → an.',
+  '—':'Company одна и считается — голой не стоит.',
+  'a an':'Два артикля вместе не ставят.',
+  'one':'One = «одна, а не две». Тут просто «какая-то фирма».'}},
+{q:'Какое предложение без ошибки?', ru:'Москва — очень большой город.', err:'article-a', a:'Moscow is a very big city.', w:{
+  'Moscow is a very big city.':'Что за город? → a. Very артикль не отменяет.',
+  'Moscow is very big city.':'Прилагательное не отменяет a: a very big city.',
+  'Moscow is the very big city.':'Ты описываешь, что это за город → a.',
+  'The Moscow is a very big city.':'Перед названием города артикль не ставят.',
+  'Moscow a very big city.':'Пропал is.',
+  'Moscow is an very big city.':'Звук «в» не гласный → a very.'}},
+{q:"What's ___ name of this street?", ru:'Как называется эта улица?', err:'article-the', a:'the', w:{
+  'the':'Name of this street — уточнили через of (причина 4). Название одно.',
+  'a':'У улицы одно название, и оно уточнено → the.',
+  '—':'Name одно и считается — голым не стоит.',
+  'an':'Звук «н» не гласный. И нужен the.',
+  'this':'This name of this street — так не говорят. Of this street → the name.',
+  'its':'Its name = «её название». Но of this street уже говорит чьё — its лишнее.'}},
+{q:'Какое предложение верное?', ru:'Это мой лучший друг.', err:'det-double', a:'This is my best friend.', w:{
+  'This is my best friend.':'Перед my артикль не нужен — место занято.',
+  'This is the my best friend.':'The и my вместе не ставят.',
+  'This is a my best friend.':'A и my вместе не ставят.',
+  'This is my the best friend.':'Артикль после my — так не бывает.',
+  'This is best friend.':'Friend один — нужен my или the.',
+  'This is the best my friend.':'Порядок: my best friend.'}},
+{q:'Какое предложение верное?', ru:'Она врач, а её муж учитель.', err:'article-a', a:'She is a doctor, and her husband is a teacher.', w:{
+  'She is a doctor, and her husband is a teacher.':'Кто она такая → a doctor. Кто он → a teacher.',
+  'She is doctor, and her husband is teacher.':'Профессия: одна и считается → a.',
+  'She is the doctor, and her husband is the teacher.':'The doctor = тот самый врач, о котором говорили.',
+  'She is an doctor, and her husband is a teacher.':'Звук «д» → a.',
+  'She is a doctor, and her husband a teacher.':'У husband пропал is.',
+  'She is a doctor, and the her husband is a teacher.':'The и her вместе не ставят.'}},
+{q:"I don't like ___ end of this film. It's too sad.", ru:'Мне не нравится конец этого фильма. Он слишком грустный.', err:'article-the', a:'the', w:{
+  'the':'End of this film — уточнили через of. Конец один.',
+  'a':'У фильма один конец, и он уточнён → the.',
+  '—':'End один и считается — голым не стоит.',
+  'my the':'My и the вместе не ставят.',
+  'one':'One end — будто концов несколько.',
+  'those':'Those — много. End один.'}},
+{q:'Какое предложение верное?', ru:'Солнце сегодня очень яркое.', err:'article-the', a:'The sun is very bright today.', w:{
+  'The sun is very bright today.':'Солнце одно на свете (причина 3) → the.',
+  'Sun is very bright today.':'Sun одно и считается — голым не стоит.',
+  'A sun is very bright today.':'A = «какое-то солнце». Оно у нас одно → the.',
+  'The sun very bright today.':'Пропал is.',
+  'The sun is very bright the today.':'Перед today артикль не ставят.',
+  'The sun is a very bright today.':'После is нет существительного — a не нужен.'}},
+{q:"She doesn't eat ___ meat.", ru:'Она не ест мясо.', err:'zero-article', a:'—', w:{
+  '—':'Мясо вообще, вещество → ничего.',
+  'a':'Meat не считается: one meat не бывает.',
+  'the':'The meat = конкретное мясо (на этой тарелке). Тут вообще.',
+  'an':'Meat не считается, и звук «м» — не гласный.',
+  'one':'One meat — так не говорят.',
+  'many':'Many — для того, что считается: many eggs.'}},
+{q:'This is ___ only café on my street.', ru:'Это единственное кафе на моей улице.', err:'article-the', a:'the', w:{
+  'the':'Only = единственное → the (причина 5).',
+  'a':'A = одно из многих. Only — оно одно → the.',
+  'an':'An — одно из многих. Only → the.',
+  '—':'Café одно и считается — голым не стоит.',
+  'one':'One only — так не говорят.',
+  'a only':'Only требует the: the only.'}}
 ],
 
 translate: [
-{ru:'Он мне нравится.', a:['I like him.', 'I really like him.'], note:'Кому нравится? Мне → I первым. Кто? Он → him.'},
-{ru:'Ей нравятся эти песни.', a:['She likes these songs.', 'She loves these songs.', 'She really likes these songs.'], note:'Кому нравится? Ей → she, и likes с -s. Песни рядом → these.'},
-{ru:'Мой брат любит готовить, но готовит плохо.', a:['My brother likes cooking, but he cooks badly.', 'My brother likes to cook, but he cooks badly.', 'My brother loves cooking, but he cooks badly.', 'My brother loves to cook, but he cooks badly.', 'My brother likes cooking but he cooks badly.', 'My brother likes to cook but he cooks badly.', 'My brother likes cooking, but he is a bad cook.', "My brother likes cooking, but he's a bad cook."], note:'Likes + -ing или to. Вторая половина — своё подлежащее he. Как готовит? → badly.'},
-{ru:'Позвони мне вечером.', a:['Call me in the evening.', 'Call me tonight.', 'Call me this evening.', 'Please call me in the evening.', 'Please call me tonight.', 'Call me in the evening, please.', 'Call me tonight, please.'], note:'Call без to, после глагола → me.'},
-{ru:'Я часто думаю о них.', a:['I often think about them.', 'I often think of them.', 'I think about them often.', 'I think of them often.'], note:'Often перед глаголом. После about → them.'},
-{ru:'Эта книга очень длинная, но она мне нравится.', a:['This book is very long, but I like it.', 'This book is very long but I like it.', "This book's very long, but I like it.", 'This book is very long, but I love it.', 'The book is very long, but I like it.'], note:'Проблемы нет → very. «Она мне нравится» переворачивается: I like it. Книга — вещь → it.'},
-{ru:'Мы любим гулять с ней в парке.', a:['We like walking with her in the park.', 'We like to walk with her in the park.', 'We love walking with her in the park.', 'We love to walk with her in the park.', 'We like walking in the park with her.', 'We like to walk in the park with her.', 'We love walking in the park with her.', 'We love to walk in the park with her.'], note:'Like + -ing или to. После with → her. В парке → in the park.'},
-{ru:'Моя подруга хорошо говорит по-немецки.', a:['My friend speaks German well.', 'My friend speaks good German.', 'My friend speaks German very well.', 'My friend speaks German really well.', 'My girlfriend speaks German well.', 'My girlfriend speaks good German.'], note:'Как говорит? → well, в конце. Или «какой немецкий?» → good German. Язык с большой буквы.'}
+{ru:'Это очень старый дом.', a:["It's a very old house.", 'It is a very old house.', 'This is a very old house.', "It's a really old house.", 'This is a really old house.'], note:'Что за дом → a. Very не отменяет a: a very old house.'},
+{ru:'Где ключи? — На столе.', a:['Where are the keys? — On the table.', 'Where are the keys? On the table.', "Where are the keys? — They're on the table.", "Where are the keys? They're on the table.", 'Where are the keys? — They are on the table.', 'Where are the keys? They are on the table.'], note:'Ключи наши, оба знаем какие → the keys. Стол в комнате один → the table.'},
+{ru:'Я люблю кофе, но этот кофе слишком сладкий.', a:['I love coffee, but this coffee is too sweet.', 'I like coffee, but this coffee is too sweet.', 'I love coffee but this coffee is too sweet.', 'I like coffee but this coffee is too sweet.', "I love coffee, but this coffee's too sweet."], note:'Кофе вообще → ничего. Этот → this, без артикля. Слишком → too.'},
+{ru:'Мой друг — инженер. Он работает на большом заводе.', a:['My friend is an engineer. He works at a big factory.', 'My friend is an engineer. He works in a big factory.', 'My friend is an engineer. He works for a big factory.', 'My friend is an engineer, he works at a big factory.', 'My friend is an engineer, he works in a big factory.', "My friend's an engineer. He works at a big factory."], note:'Кто он → an engineer (звук «э»). Завод один из многих → a big factory. Завод = factory, не fabric.'},
+{ru:'Конец книги очень грустный.', a:['The end of the book is very sad.', 'The ending of the book is very sad.', "The book's ending is very sad.", 'The end of the book is really sad.', 'The ending of the book is really sad.'], note:'End of the book — уточнили через of → the. Книга известная, о ней говорим → the book.'},
+{ru:'У этого фильма хорошая концовка.', a:['This film has a good ending.', 'This movie has a good ending.', 'The film has a good ending.', 'The movie has a good ending.'], note:'Has + описание → a good ending. Не the.'},
+{ru:'Это единственный магазин в нашей деревне.', a:['This is the only shop in our village.', "It's the only shop in our village.", 'It is the only shop in our village.', 'This is the only store in our village.', "It's the only store in our village."], note:'Only → the. Перед our артикля нет.'},
+{ru:'Дети любят мультики.', a:['Children love cartoons.', 'Kids love cartoons.', 'Children like cartoons.', 'Kids like cartoons.'], note:'Дети вообще и мультики вообще → без артикля.'}
 ],
 
 phrases: [
 {en:"I'm back.", ru:'Я вернулся.', note:'back = обратно; I\'m back = «я снова здесь»', tag:'люди'},
-{en:'Me too.', ru:'Я тоже.', note:'короткий ответ без глагола → me, а не I', tag:'люди'},
-{en:"Don't worry about me.", ru:'Не волнуйся за меня.', note:'worry about + кто: about me, about him, about them', tag:'чувства'}
+{en:"It's a long story.", ru:'Это долгая история.', note:'что за история → a; так отвечают, когда не хотят объяснять', tag:'мысль', ctx:'тебя спросили, почему пропал; «это» = вся ситуация → it'},
+{en:"What's the point?", ru:'Какой в этом смысл?', note:'point = смысл; the — смысл этой ситуации, он один', tag:'мысль'}
 ],
 
 vocab: [
-{en:'miss', tag:'чувства', ru:'скучать (по кому-то)', src:'письмо дня', ex:'I miss them a lot.'},
-{en:'trust', tag:'чувства', ru:'доверять', src:'тема дня', ex:'I trust her.'},
+{en:'miss', tag:'чувства', ru:'скучать (по кому-то)', src:'письмо дня', ex:'I miss my old school friends.'},
+{en:'trust', tag:'чувства', ru:'доверять', src:'письмо дня', ex:'I trust my sister.'},
 {en:'annoy', tag:'чувства', ru:'раздражать', src:'тема дня', ex:'Loud music annoys me.'},
-{en:'invite', tag:'действия', ru:'приглашать', src:'тема дня', ex:'We invite them to dinner.'},
+{en:'invite', tag:'действия', ru:'приглашать', src:'тема дня', ex:'We invite our friends to dinner.'},
 {en:'neighbour', tag:'люди', ru:'сосед, соседка', src:'письмо дня', ex:'Our neighbour feeds the cat when we travel.'},
 {en:'lie', tag:'мысль', ru:'ложь; лгать', src:'письмо дня', ex:'A small lie is still a lie.'},
 {en:'kindness', tag:'мысль', ru:'доброта', src:'письмо дня', ex:'Thank you for your kindness.'},
 {en:'soup', tag:'дом и город', ru:'суп', src:'письмо дня', ex:'My mom makes soup on cold days.'},
-{en:'shy', tag:'люди', ru:'застенчивый', src:'тема дня', ex:'He is shy with new people.'},
-{en:'hug', tag:'действия', ru:'обнимать', src:'тема дня', ex:'My little sister hugs me every morning.'},
-{en:'come back', tag:'действия', ru:'возвращаться', src:'тема дня', ex:'I come back home at six.'},
-{en:'borrow', tag:'действия', ru:'брать взаймы', src:'тема дня', ex:'Can I borrow your pen?'}
+{en:'umbrella', tag:'дом и город', ru:'зонт', src:'письмо дня', ex:"Take an umbrella, it's raining."},
+{en:'lady', tag:'люди', ru:'дама, женщина', src:'письмо дня', ex:'An old lady lives next door.'},
+{en:'strange', tag:'мысль', ru:'странный', src:'письмо дня', ex:'He has a strange name.'},
+{en:'village', tag:'дом и город', ru:'деревня', src:'тема дня', ex:'My grandma lives in a small village.'}
 ],
 
 letter: {
 from: 'Mr. X',
 text: `Hi, my young bro!
 
-No letter from you for some days. That's OK. These weeks are hard, I know. Plato misses you. Well, Plato misses nobody, but he sits by the door and looks at it.
+No letter from you for some days. That's OK. These weeks are hard, I know. Plato sits by the door and looks at it. He is a cat, so he never says he misses you. But I know he does.
 
-I have a small story for you. My neighbour, an old lady, brings me soup every Monday. I don't like soup very much. But I like her, so I eat it. Every week she asks me: "Do you like it?" And every week I tell her: "Yes, I love it!"
+I have a small story for you. I have a neighbour, an old lady with a big red umbrella. The lady brings me soup every Monday. It's a strange soup, green and very salty. I don't like the soup. But I like the lady, so I eat it. Every week she asks me: "Do you like it?" And every week I say: "Yes! It's the best soup in the city!"
 
 Is it a lie or a kindness? You like philosophy. Tell me.
 
-My old questions are still here. They wait for you:
+My old questions still wait for you:
 
-What is The King Fish about?
+What is The King Fish about? Is it a sad book?
 What do you like doing on a quiet evening?
 
 And a new one: is a small lie to a kind person OK?
 
 Take care,
 X`,
-gloss: [['No letter from you for some days','От тебя несколько дней нет письма'],['Plato misses you','Платон по тебе скучает'],['misses nobody','ни по кому не скучает'],['by the door','у двери'],['an old lady','пожилая дама'],['brings me soup','приносит мне суп'],['I like her, so I eat it','она мне нравится, поэтому я его ем'],['I tell her','я говорю ей'],['a lie or a kindness','ложь или доброта'],['They wait for you','они ждут тебя'],['a small lie to a kind person','маленькая ложь доброму человеку']]
+gloss: [['No letter from you for some days','От тебя несколько дней нет письма'],['by the door','у двери'],['he never says he misses you','он никогда не скажет, что скучает'],['But I know he does','Но я знаю, что скучает'],['an old lady with a big red umbrella','пожилая дама с большим красным зонтом'],['The lady brings me soup','Эта дама приносит мне суп'],['a strange soup, green and very salty','странный суп, зелёный и очень солёный'],["It's the best soup in the city",'Это лучший суп в городе'],['a lie or a kindness','ложь или доброта'],['still wait for you','всё ещё ждут тебя'],['a small lie to a kind person','маленькая ложь доброму человеку']]
 },
 
 write: {
-task: 'Полноценное письмо Mr. X, 80–120 слов, 5 частей. 1) Приветствие и почему ты пропал на несколько дней: как прошли выходные, как ты сейчас. 2) Его история про соседку и суп: ложь это или доброта, и почему. Пример из своей жизни, если есть. 3) О чём «Царь-рыба»: 2–3 предложения, можно про одного героя. 4) Что ты любишь делать тихим вечером (like + -ing). 5) Один-два вопроса ему, со знаком вопроса, и подпись. Минимум три раза me / him / her / them. Перед отправкой найди каждое «нравится» из своей головы: кому нравится — тот первый.',
-words: ["I'm back.", 'The King Fish is about…', 'On a quiet evening I like …ing', 'I think it is a lie / a kindness, because…', 'I like her too.', "Don't worry about me."]
+task: 'Полноценное письмо Mr. X, 80–120 слов, 5 частей. 1) Приветствие и почему ты пропал на несколько дней: как прошли выходные, как ты сейчас. 2) Его история про соседку и суп: ложь это или доброта, и почему. Пример из своей жизни, если есть. 3) О чём «Царь-рыба»: 2–3 предложения, кто главный герой (a… / the main character is…). 4) Что ты любишь делать тихим вечером (like + -ing). 5) Один-два вопроса ему, со знаком вопроса, и подпись. Перед отправкой пройди по каждому существительному: что перед ним — a, the, my или ничего, и почему. Голого существительного в единственном числе быть не должно.',
+words: ["I'm back.", "It's a long story.", 'The King Fish is a book about…', 'The main character is a…', 'I think it is a kindness / a lie, because…', 'On a quiet evening I like …ing', "What's the point of…?"]
 },
 
 speak: {
-task: '1 минута через Win+H: «My quiet evening». Что ты обычно делаешь вечером, с кем, что тебе нравится и что раздражает. Минимум два раза like + -ing и два раза me / him / her / them.',
-plan: ['Начни: On a quiet evening I usually…', 'Что любишь: I like …ing, I enjoy …ing.', 'С кем: with my friend / with them; кто тебе пишет или звонит: he calls me…', 'Что раздражает: … annoys me.', 'Закончи: That\'s my perfect evening.']
+task: '1 минута через Win+H: «A book I like». Любая книга. Что это за книга, о ком она, какой главный герой, какой конец. Минимум три раза a и три раза the.',
+plan: ["Начни: It's a book about…", 'Герой: The main character is a… (кто он такой → a).', 'Где: The story happens in a small town / in the city of…', 'Конец: The end of the book is… (of → the).', "Итог: For me, it's the best book about…"]
 },
 
 think: `
-<div class="rule"><b>Правило дня:</b> «мне нравится» = <b>I</b> like. Сначала найди, кому нравится, — он первый. После глагола: me, him, her, it, us, them.</div>
-<p class="mute">Сегодня в сериале или на улице заметь три раза, кто кого: <i>help me, look at him, call them</i>. Скажи про себя по-английски одно своё: <i>I miss them.</i></p>`
+<div class="rule"><b>Правило дня:</b> перед существительным спроси: слушатель знает, какая именно? Есть причина (называли, одна здесь, одна на свете, of, only / best) → <b>the</b>. Описываешь «что это за» → <b>a</b>. Вообще → ничего.</div>
+<p class="mute">Сегодня в сериале заметь одно the и найди его причину. А про себя скажи: <i>The best part of the day is the evening.</i></p>`
 };
