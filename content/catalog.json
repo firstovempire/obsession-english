@@ -1,5 +1,5 @@
 {
- "built": "2026-12-19T22:50:16.934Z",
+ "built": "2026-12-21T05:07:06.649Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -1222,6 +1222,67 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-21",
+   "date": "2026-12-21",
+   "type": "regular",
+   "title": "Мне нравится он = I like him",
+   "focus": "me / him / her / it / us / them · «мне нравится» переворачивается: I like · likes + -ing · good / well",
+   "related": [
+    "present-simple/s",
+    "to-be/which",
+    "articles-1/fixed"
+   ],
+   "file": "content/days/2026/12/21.js",
+   "nTr": 8,
+   "nPh": 3,
+   "hasLetter": true,
+   "hasTasks": true,
+   "tasks": [
+    "Shadowing",
+    "Сверх плана: чтение",
+    "Сверх плана: Infinity Train"
+   ],
+   "plan": {
+    "theme": "Возвращение: полный урок на час",
+    "note": "Субботу и воскресенье не догоняем. Модуль 19 декабря не открывай: его главное повторено сегодня. Порядок важен: модуль раньше письма. Остались силы — задания «Сверх плана» внизу.",
+    "blocks": [
+     {
+      "min": 10,
+      "t": "Повторение фраз",
+      "d": "Норма карточек. После паузы трудных будет больше: не вспомнил — скажи вслух 3 раза.",
+      "g": "srs",
+      "href": "#/review"
+     },
+     {
+      "min": 5,
+      "t": "Слова",
+      "d": "Только норма тренажёра.",
+      "href": "#/vocab"
+     },
+     {
+      "min": 25,
+      "t": "Модуль дня: me / him / them",
+      "d": "Разбор → теория (две таблицы) → тест дня → разминка → 8 переводов.",
+      "g": "grammar",
+      "href": "#/day/next"
+     },
+     {
+      "min": 10,
+      "t": "Mr. X: ответ",
+      "d": "Три вопроса, по 1–2 предложения. Два раза me / him / her / them.",
+      "g": "writing",
+      "href": "#/day/let"
+     },
+     {
+      "min": 10,
+      "t": "Shadowing",
+      "d": "Infinity Train, 30 секунд. Задание и поле ниже.",
+      "g": "shadowing"
+     }
+    ]
+   }
   }
  ],
  "cards": [
@@ -2050,6 +2111,27 @@
    "note": "burned out = выгоревший, состояние, как I'm tired",
    "src": "19 декабря · Likes + -ing, good или well",
    "day": "2026-12-19"
+  },
+  {
+   "en": "I'm back.",
+   "ru": "Я вернулся.",
+   "note": "back = обратно; I'm back = «я снова здесь»",
+   "src": "21 декабря · Мне нравится он = I like him",
+   "day": "2026-12-21"
+  },
+  {
+   "en": "Me too.",
+   "ru": "Я тоже.",
+   "note": "короткий ответ без глагола → me, а не I",
+   "src": "21 декабря · Мне нравится он = I like him",
+   "day": "2026-12-21"
+  },
+  {
+   "en": "Don't worry about me.",
+   "ru": "Не волнуйся за меня.",
+   "note": "worry about + кто: about me, about him, about them",
+   "src": "21 декабря · Мне нравится он = I like him",
+   "day": "2026-12-21"
   }
  ],
  "words": [
@@ -2763,6 +2845,129 @@
    "day": "2026-12-19",
    "tag": "люди",
    "ex": "Thanks for your reply."
+  },
+  {
+   "en": "I'm back.",
+   "ru": "Я вернулся.",
+   "src": "21 декабря · Мне нравится он = I like him",
+   "day": "2026-12-21",
+   "ph": 1,
+   "ex": "back = обратно; I'm back = «я снова здесь»",
+   "tag": "люди"
+  },
+  {
+   "en": "Me too.",
+   "ru": "Я тоже.",
+   "src": "21 декабря · Мне нравится он = I like him",
+   "day": "2026-12-21",
+   "ph": 1,
+   "ex": "короткий ответ без глагола → me, а не I",
+   "tag": "люди"
+  },
+  {
+   "en": "Don't worry about me.",
+   "ru": "Не волнуйся за меня.",
+   "src": "21 декабря · Мне нравится он = I like him",
+   "day": "2026-12-21",
+   "ph": 1,
+   "ex": "worry about + кто: about me, about him, about them",
+   "tag": "чувства"
+  },
+  {
+   "en": "miss",
+   "ru": "скучать (по кому-то)",
+   "src": "письмо дня",
+   "day": "2026-12-21",
+   "tag": "чувства",
+   "ex": "I miss them a lot."
+  },
+  {
+   "en": "trust",
+   "ru": "доверять",
+   "src": "тема дня",
+   "day": "2026-12-21",
+   "tag": "чувства",
+   "ex": "I trust her."
+  },
+  {
+   "en": "annoy",
+   "ru": "раздражать",
+   "src": "тема дня",
+   "day": "2026-12-21",
+   "tag": "чувства",
+   "ex": "Loud music annoys me."
+  },
+  {
+   "en": "invite",
+   "ru": "приглашать",
+   "src": "тема дня",
+   "day": "2026-12-21",
+   "tag": "действия",
+   "ex": "We invite them to dinner."
+  },
+  {
+   "en": "neighbour",
+   "ru": "сосед, соседка",
+   "src": "письмо дня",
+   "day": "2026-12-21",
+   "tag": "люди",
+   "ex": "Our neighbour feeds the cat when we travel."
+  },
+  {
+   "en": "lie",
+   "ru": "ложь; лгать",
+   "src": "письмо дня",
+   "day": "2026-12-21",
+   "tag": "мысль",
+   "ex": "A small lie is still a lie."
+  },
+  {
+   "en": "kindness",
+   "ru": "доброта",
+   "src": "письмо дня",
+   "day": "2026-12-21",
+   "tag": "мысль",
+   "ex": "Thank you for your kindness."
+  },
+  {
+   "en": "soup",
+   "ru": "суп",
+   "src": "письмо дня",
+   "day": "2026-12-21",
+   "tag": "дом и город",
+   "ex": "My mom makes soup on cold days."
+  },
+  {
+   "en": "shy",
+   "ru": "застенчивый",
+   "src": "тема дня",
+   "day": "2026-12-21",
+   "tag": "люди",
+   "ex": "He is shy with new people."
+  },
+  {
+   "en": "hug",
+   "ru": "обнимать",
+   "src": "тема дня",
+   "day": "2026-12-21",
+   "tag": "действия",
+   "ex": "My little sister hugs me every morning."
+  },
+  {
+   "en": "come back",
+   "ru": "возвращаться",
+   "src": "тема дня",
+   "day": "2026-12-21",
+   "tag": "действия",
+   "ex": "I come back home at six."
+  },
+  {
+   "en": "borrow",
+   "ru": "брать взаймы",
+   "src": "тема дня",
+   "day": "2026-12-21",
+   "tag": "действия",
+   "ex": "Can I borrow your pen?"
   }
  ]
 }
