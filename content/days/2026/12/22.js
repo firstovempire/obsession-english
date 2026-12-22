@@ -52,6 +52,8 @@ review: `
 <div class="fix"><span>She sings very <span class="was"><s>good</s></span> → <span class="now">She sings very <b>well</b>.</span></span><span class="mute">«Какая?» → good: a good singer. «Как поёт?» → well. После глагола-действия (sings, speaks, plays) почти всегда well.</span></div>
 <div class="fix"><span>My friend plays <span class="was"><s>in</s> the</span> piano → <span class="now">My friend plays the piano.</span></span><span class="mute">Русское «на» не переводится. Инструмент = play <b>the</b> + инструмент. Спорт — без артикля: play football.</span></div>
 
+<div class="fix"><span><span class="was">I'll ask you again what was the first book you <s>red</s> <s>in осознанном возрасте</s> which you <s>pick to yourself</s>?</span> → <span class="now">Let me ask again: what was the first book you <b>chose</b> yourself <b>as an adult</b>?</span></span><span class="mute">Твой вопрос из письма 18 декабря. «В осознанном возрасте» = <b>as an adult</b> (взрослым). «Выбрал сам» = <b>chose yourself</b>, pick to yourself так не говорят. Red = красный, «читал» пишется read (звучит «ред»). Was, chose — прошедшее время: это образец, учить не нужно. Mr. X ответил 19-го, модуль ты не открыл — ответ перенесён в сегодняшнее письмо.</span></div>
+
 <h2>Твои артикли за месяц: в чём на самом деле ошибка</h2>
 <p class="mute">Все промахи ниже — из твоих отчётов. Сломано не правило, а одна из пяти причин. Номер причины — из теории.</p>
 <div class="fix"><span><span class="was"><i class="miss">∧</i>Meeting is on Friday</span> → <span class="now"><b>The</b> meeting is on Friday.</span></span><span class="mute">Причина 1: встречу уже обсуждаем, оба знаем какую. Голое meeting не бывает: оно считается (one meeting).</span></div>
@@ -254,9 +256,13 @@ letter: {
 from: 'Mr. X',
 text: `Hi, my young bro!
 
-No letter from you for some days. That's OK. These weeks are hard, I know. Plato sits by the door and looks at it. He is a cat, so he never says he misses you. But I know he does.
+No letter from you for some days. That's OK. "Big old bro" — I like it. Plato is not impressed. He sits by the door and looks at it. He is a cat, so he never says he misses you. But I know he does.
 
-I have a small story for you. I have a neighbour, an old lady with a big red umbrella. The lady brings me soup every Monday. It's a strange soup, green and very salty. I don't like the soup. But I like the lady, so I eat it. Every week she asks me: "Do you like it?" And every week I say: "Yes! It's the best soup in the city!"
+You asked me a good question, and my answer is in an old letter. So here it is again. My first book was a gift, Treasure Island. But the first book I chose myself as an adult? I was eighteen. I found an old copy of The Old Man and the Sea in a small shop, for one dollar. It's a short book about an old fisherman and a very big fish. The fisherman is alone in the sea, but he doesn't stop. Maybe that's why I like your King Fish already.
+
+You wrote that you are burned out. Burned out is not the end. A tired man who keeps going is very strong. One page a day is enough, remember?
+
+Now I have a small story for you. I have a neighbour, an old lady with a big red umbrella. The lady brings me soup every Monday. It's a strange soup, green and very salty. I don't like the soup. But I like the lady, so I eat it. Every week she asks me: "Do you like it?" And every week I say: "Yes! It's the best soup in the city!"
 
 Is it a lie or a kindness? You like philosophy. Tell me.
 
@@ -269,11 +275,11 @@ And a new one: is a small lie to a kind person OK?
 
 Take care,
 X`,
-gloss: [['No letter from you for some days','От тебя несколько дней нет письма'],['by the door','у двери'],['he never says he misses you','он никогда не скажет, что скучает'],['But I know he does','Но я знаю, что скучает'],['an old lady with a big red umbrella','пожилая дама с большим красным зонтом'],['The lady brings me soup','Эта дама приносит мне суп'],['a strange soup, green and very salty','странный суп, зелёный и очень солёный'],["It's the best soup in the city",'Это лучший суп в городе'],['a lie or a kindness','ложь или доброта'],['still wait for you','всё ещё ждут тебя'],['a small lie to a kind person','маленькая ложь доброму человеку']]
+gloss: [['No letter from you for some days','От тебя несколько дней нет письма'],['is not impressed','не впечатлён'],['my answer is in an old letter','мой ответ — в старом письме'],['a gift','подарок'],['the first book I chose myself as an adult','первая книга, которую я выбрал сам, уже взрослым'],['an old copy','старый экземпляр'],['fisherman','рыбак'],['alone in the sea','один в море'],['Burned out is not the end','Выгореть — это не конец'],['who keeps going','который продолжает идти'],['by the door','у двери'],['he never says he misses you','он никогда не скажет, что скучает'],['But I know he does','Но я знаю, что скучает'],['an old lady with a big red umbrella','пожилая дама с большим красным зонтом'],['The lady brings me soup','Эта дама приносит мне суп'],['a strange soup, green and very salty','странный суп, зелёный и очень солёный'],["It's the best soup in the city",'Это лучший суп в городе'],['a lie or a kindness','ложь или доброта'],['still wait for you','всё ещё ждут тебя'],['a small lie to a kind person','маленькая ложь доброму человеку']]
 },
 
 write: {
-task: 'Полноценное письмо Mr. X, 80–120 слов, 5 частей. 1) Приветствие и почему ты пропал на несколько дней: как прошли выходные, как ты сейчас. 2) Его история про соседку и суп: ложь это или доброта, и почему. Пример из своей жизни, если есть. 3) О чём «Царь-рыба»: 2–3 предложения, кто главный герой (a… / the main character is…). 4) Что ты любишь делать тихим вечером (like + -ing). 5) Один-два вопроса ему, со знаком вопроса, и подпись. Перед отправкой пройди по каждому существительному: что перед ним — a, the, my или ничего, и почему. Голого существительного в единственном числе быть не должно.',
+task: 'Полноценное письмо Mr. X, 80–120 слов, 5 частей. 1) Приветствие и почему ты пропал на несколько дней: как ты сейчас. Пара слов о его «Старике и море»: знаешь эту книгу? (I know this book… / I don\'t know this book, but…) 2) Его история про соседку и суп: ложь это или доброта, и почему. Пример из своей жизни, если есть. 3) О чём «Царь-рыба»: 2–3 предложения, кто главный герой (a… / the main character is…). 4) Что ты любишь делать тихим вечером (like + -ing). 5) Один-два вопроса ему, со знаком вопроса, и подпись. Перед отправкой пройди по каждому существительному: что перед ним — a, the, my или ничего, и почему. Голого существительного в единственном числе быть не должно.',
 words: ["I'm back.", "It's a long story.", 'The King Fish is a book about…', 'The main character is a…', 'I think it is a kindness / a lie, because…', 'On a quiet evening I like …ing', "What's the point of…?"]
 },
 
