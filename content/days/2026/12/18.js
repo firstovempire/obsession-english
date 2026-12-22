@@ -136,12 +136,12 @@ phrases: [
 ],
 
 vocab: [
-{en:'jacket', tag:'дом и город', ru:'куртка', src:'перевод дня', ex:'My jacket is too big for me.'},
-{en:'wear', tag:'действия', ru:'носить (одежду)', src:'тест дня', ex:'I wear a hat in winter.'},
-{en:'dark', tag:'место', ru:'тёмный', src:'тест дня', ex:'The street is dark after six.'},
-{en:'wait', tag:'действия', ru:'ждать', src:'перевод дня', ex:'Please wait for me.'},
-{en:'salty', tag:'дом и город', ru:'солёный', src:'теория дня', ex:'This soup is salty.'},
-{en:'try', tag:'действия', ru:'пробовать, стараться', src:'фраза дня', ex:'I try to read every day.'}
+{en:'jacket', pos:'n', tag:'дом и город', ru:'куртка', src:'перевод дня', ex:'My jacket is too big for me.'},
+{en:'wear', pos:'v', tag:'действия', ru:'носить (одежду)', src:'тест дня', ex:'I wear a hat in winter.'},
+{en:'dark', pos:'adj', tag:'место', ru:'тёмный', src:'тест дня', ex:'The street is dark after six.'},
+{en:'wait', pos:'v', tag:'действия', ru:'ждать', src:'перевод дня', ex:'Please wait for me.'},
+{en:'salty', pos:'adj', tag:'дом и город', ru:'солёный', src:'теория дня', ex:'This soup is salty.'},
+{en:'try', pos:'v', tag:'действия', ru:'пробовать, стараться', src:'фраза дня', ex:'I try to read every day.'}
 ],
 
 letter: {

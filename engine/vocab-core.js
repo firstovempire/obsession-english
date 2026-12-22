@@ -145,6 +145,13 @@ export const glow = dx => Math.min(1, Math.abs(dx) / SWIPE.go);       // нас�
 /* ---------- коллекции ---------- */
 /* темы слов. Поле tag у слова модуля обязательно и берётся только из этого списка (build.js проверяет) */
 export const TAGS = ['люди', 'чувства', 'мысль', 'действия', 'время', 'место', 'дом и город', 'книги и кино', 'работа и деньги', 'связки'];
+/* части речи. Поле pos у слова модуля обязательно: код или два кода через «/» в порядке значений ru ('v/n' = влиять; влияние) */
+export const POS = { n: 'существительное', v: 'глагол', adj: 'прилагательное', adv: 'наречие', prep: 'предлог', conj: 'союз',
+  pron: 'местоимение', num: 'числительное', pv: 'фразовый глагол', phr: 'выражение' };
+const isPos = x => Object.prototype.hasOwnProperty.call(POS, x);
+export function posOk(p) { if (typeof p !== 'string' || !p) return false; const a = p.split('/'); return a.every(isPos) && new Set(a).size === a.length; }
+/* метка на карточке: фраза дня → «фраза», слово → части речи через «·», без pos (свои слова) → '' */
+export const posLabel = w => w.ph ? 'фраза' : posOk(w.pos) ? w.pos.split('/').map(x => POS[x]).join(' · ') : '';
 /* дата 'ГГГГ-ММ-ДД' → понедельник её недели и месяц 'ГГГГ-ММ'. Считаем в UTC, чтобы пояс не сдвигал день */
 export function weekOf(d) { const t = new Date(d + 'T00:00:00Z'), wd = (t.getUTCDay() + 6) % 7; return new Date(t - wd * DAY).toISOString().slice(0, 10); }
 export const monthOf = d => d.slice(0, 7);

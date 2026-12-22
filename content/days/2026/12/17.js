@@ -92,11 +92,11 @@ phrases: [
 ],
 
 vocab: [
-{en:'energy', tag:'чувства', ru:'энергия, силы', src:'тема дня', ex:'I have no energy after work.'},
-{en:'rest', tag:'действия', ru:'отдыхать; отдых', src:'тема дня', ex:'I want to rest this evening.'},
-{en:'tiny', tag:'связки', ru:'крошечный', src:'тема дня', ex:'Start with a tiny step.'},
-{en:'focus', tag:'действия', ru:'сосредоточиться', src:'тест дня', ex:'I cannot focus when it is noisy.'},
-{en:'lazy', tag:'чувства', ru:'ленивый', src:'тема дня', ex:'Our cat is very lazy in winter.'}
+{en:'energy', pos:'n', tag:'чувства', ru:'энергия, силы', src:'тема дня', ex:'I have no energy after work.'},
+{en:'rest', pos:'v/n', tag:'действия', ru:'отдыхать; отдых', src:'тема дня', ex:'I want to rest this evening.'},
+{en:'tiny', pos:'adj', tag:'связки', ru:'крошечный', src:'тема дня', ex:'Start with a tiny step.'},
+{en:'focus', pos:'v', tag:'действия', ru:'сосредоточиться', src:'тест дня', ex:'I cannot focus when it is noisy.'},
+{en:'lazy', pos:'adj', tag:'чувства', ru:'ленивый', src:'тема дня', ex:'Our cat is very lazy in winter.'}
 ],
 
 think: `

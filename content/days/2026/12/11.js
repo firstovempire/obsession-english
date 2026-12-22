@@ -271,19 +271,19 @@ phrases: [
 ],
 
 vocab: [
-{en:'ending', tag:'книги и кино', ru:'концовка, финал (книги, фильма)', src:'твоё письмо', ex:'The ending of the book is a surprise.'},
-{en:'recommend', tag:'действия', ru:'рекомендовать, советовать', src:'твоё письмо', ex:'I recommend this café.'},
-{en:'famous', tag:'книги и кино', ru:'известный, знаменитый', src:'твоё письмо', ex:"It isn't a famous book."},
-{en:'trick', tag:'мысль', ru:'уловка, трюк', src:'письмо Mr. X', ex:'Aristotle describes thirteen tricks.'},
-{en:'meaning', tag:'мысль', ru:'значение, смысл', src:'письмо Mr. X', ex:'One word has two meanings.'},
-{en:'argument', tag:'мысль', ru:'спор; довод', src:'письмо Mr. X', ex:'He changes the meaning in the middle of the argument.'},
-{en:'honest', tag:'чувства', ru:'честный', src:'письмо Mr. X', ex:"That's an honest answer."},
-{en:'invisible', tag:'место', ru:'невидимый', src:'письмо Mr. X', ex:'The strings are invisible.'},
-{en:'angry', tag:'чувства', ru:'злой, сердитый', src:'письмо Mr. X', ex:'The book is angry and funny.'},
-{en:'coat', tag:'дом и город', ru:'пальто', src:'письмо Mr. X', ex:'Plato is sleeping on her coat.'},
-{en:'so that', tag:'связки', ru:'чтобы (дальше новое подлежащее)', src:'твоё письмо', ex:"I write new words down so that I don't forget them."},
-{en:'fall for a trick', tag:'мысль', ru:'попасться на уловку', src:'твоё письмо', ex:"Smart people fall for this trick too."},
-{en:'probably', tag:'связки', ru:'наверное, вероятно', src:'частотные', ex:"He's probably at home."}
+{en:'ending', pos:'n', tag:'книги и кино', ru:'концовка, финал (книги, фильма)', src:'твоё письмо', ex:'The ending of the book is a surprise.'},
+{en:'recommend', pos:'v', tag:'действия', ru:'рекомендовать, советовать', src:'твоё письмо', ex:'I recommend this café.'},
+{en:'famous', pos:'adj', tag:'книги и кино', ru:'известный, знаменитый', src:'твоё письмо', ex:"It isn't a famous book."},
+{en:'trick', pos:'n', tag:'мысль', ru:'уловка, трюк', src:'письмо Mr. X', ex:'Aristotle describes thirteen tricks.'},
+{en:'meaning', pos:'n', tag:'мысль', ru:'значение, смысл', src:'письмо Mr. X', ex:'One word has two meanings.'},
+{en:'argument', pos:'n', tag:'мысль', ru:'спор; довод', src:'письмо Mr. X', ex:'He changes the meaning in the middle of the argument.'},
+{en:'honest', pos:'adj', tag:'чувства', ru:'честный', src:'письмо Mr. X', ex:"That's an honest answer."},
+{en:'invisible', pos:'adj', tag:'место', ru:'невидимый', src:'письмо Mr. X', ex:'The strings are invisible.'},
+{en:'angry', pos:'adj', tag:'чувства', ru:'злой, сердитый', src:'письмо Mr. X', ex:'The book is angry and funny.'},
+{en:'coat', pos:'n', tag:'дом и город', ru:'пальто', src:'письмо Mr. X', ex:'Plato is sleeping on her coat.'},
+{en:'so that', pos:'conj', tag:'связки', ru:'чтобы (дальше новое подлежащее)', src:'твоё письмо', ex:"I write new words down so that I don't forget them."},
+{en:'fall for a trick', pos:'phr', tag:'мысль', ru:'попасться на уловку', src:'твоё письмо', ex:"Smart people fall for this trick too."},
+{en:'probably', pos:'adv', tag:'связки', ru:'наверное, вероятно', src:'частотные', ex:"He's probably at home."}
 ],
 
 translate: [

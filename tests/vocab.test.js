@@ -1,7 +1,10 @@
 // Тесты логики тренажёра слов (engine/vocab-core.js). Запуск: npm test (node --test, без зависимостей).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom, track, MISS_OUT, withDir, shuffle, GAP, sessionMisses } from '../engine/vocab-core.js';
+import { readdirSync } from 'node:fs';
+import { join } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom, track, MISS_OUT, withDir, shuffle, GAP, sessionMisses, POS, posOk, posLabel } from '../engine/vocab-core.js';
 
 const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
 const day = i => D0 + i * DAY;
@@ -342,4 +345,29 @@ test('норма слов: старые по давности, новые по �
   const all = normQueue(V, D0, 100);
   assert.equal(all.length, NEW_DAY);
   assert.deepEqual(all.slice(0, 3).map(x => x.en), ['n0', 'n1', 'n2']);
+});
+
+test('часть речи: одна, две, фраза дня, свои слова без pos', () => {
+  assert.equal(posLabel({ en: 'trust', pos: 'v' }), 'глагол');
+  assert.equal(posLabel({ en: 'lie', pos: 'n/v' }), 'существительное · глагол');
+  assert.equal(posLabel({ en: "I'm back.", ph: 1 }), 'фраза');
+  assert.equal(posLabel({ en: 'own', own: 1 }), '');
+  assert.equal(posLabel({ en: 'x', pos: 'verb' }), '', 'неизвестный код не показываем');
+});
+
+test('pos: только коды из POS, без повторов и пустых частей', () => {
+  for (const p of ['n', 'adv', 'v/n', 'pv', 'phr']) assert.ok(posOk(p), p);
+  for (const p of ['', 'n/', 'n/n', 'noun', 'toString', 'n v', undefined, 3]) assert.ok(!posOk(p), String(p));
+  assert.ok(Object.keys(POS).length >= 8);
+});
+
+test('у каждого слова в модулях дня есть верная часть речи', async () => {
+  const root = fileURLToPath(new URL('../content/days/', import.meta.url)), bad = [];
+  const files = readdirSync(root, { recursive: true }).filter(x => /\.js$/.test(x));
+  for (const x of files) {
+    const d = (await import(pathToFileURL(join(root, x)).href)).default;
+    for (const w of d.vocab || []) if (!posOk(w.pos)) bad.push(`${x}: ${w.en}`);
+  }
+  assert.ok(files.length > 0);
+  assert.deepEqual(bad, []);
 });

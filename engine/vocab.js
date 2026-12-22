@@ -3,7 +3,7 @@
    Слова = CAT.words (поле vocab в модулях дня) + свои слова S.words (вкладка «Словарь», модуль дня).
    Прогресс: S.vocab[en] = {er, re, t}; журнал ответов S.vlog[время] = {e, d, g, c, up} (60 дней). */
 import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName } from './core.js';
-import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, track, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, NORM, MORE } from './vocab-core.js';
+import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, track, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, NORM, MORE, posLabel } from './vocab-core.js';
 
 const V = () => S.vocab || (S.vocab = {});
 /* все слова: из модулей и свои. Свои с теми же en перекрываются словами модуля */
@@ -152,7 +152,7 @@ function run(mode, kind, key) {
       <div class="vstage"><div class="vcard enter" id="vc">
         <div class="vin">
           <div class="vf vfront"><small class="mute">${typed ? 'Напиши по-английски' : re ? 'Скажи по-английски вслух' : w.ph ? 'Что значит фраза? Вспомни про себя' : 'Что значит? Вспомни про себя'}</small>
-            <p class="vword${w.ph && !re ? ' ph' : ''}">${esc(re ? w.ru : w.en)}</p>${typed ? `<input class="inp" id="vi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter = проверить">` : re ? '' : `<span>${sayBtns(w.en)}</span>`}
+            <p class="vword${w.ph && !re ? ' ph' : ''}">${esc(re ? w.ru : w.en)}</p>${posLabel(w) ? `<small class="vpos">${posLabel(w)}</small>` : ''}${typed ? `<input class="inp" id="vi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter = проверить">` : re ? '' : `<span>${sayBtns(w.en)}</span>`}
             <small class="mute vtip">${typed ? 'Enter: проверить и перевернуть' : 'Нажми на карточку, чтобы перевернуть'}</small></div>
           <div class="vf vback" id="vback"></div>
         </div>
@@ -172,7 +172,7 @@ function run(mode, kind, key) {
       if (inp) { inp.disabled = true; inp.blur(); } if (re) say(w.en);
       back.className = `vf vback${typed ? (ok ? ' ok' : ' bad') : ''}`;
       back.innerHTML = `<small class="mute">${re ? (ok ? 'Верно' : 'Ответ') : esc(w.en)}</small>
-        <p class="vword${w.ph ? ' ph' : ''}">${re ? (v && !ok ? diff(v, w.en) : esc(w.en)) : esc(w.ru)}</p>${re ? `<span>${sayBtns(w.en)}</span>` : ''}
+        <p class="vword${w.ph ? ' ph' : ''}">${re ? (v && !ok ? diff(v, w.en) : esc(w.en)) : esc(w.ru)}</p>${posLabel(w) ? `<small class="vpos">${posLabel(w)}</small>` : ''}${re ? `<span>${sayBtns(w.en)}</span>` : ''}
         ${w.ex ? `<p class="vex">${esc(w.ex)}</p>` : ''}
         <small class="mute vtip">${typed && v && !ok ? 'Опечатка в одну букву, а слово знал? Тогда честно «угадал». ' : ''}→ угадал · ← не угадал</small>`;
       wireCommon(back);
@@ -237,7 +237,7 @@ function all() {
   enrollWords(); const v = V(), rows = [...wordMap().values()].filter(w => v[w.en]).sort((a, b) => (v[b.en].t || 0) - (v[a.en].t || 0));
   const dir = r => !r ? '<span class="mute">закрыто</span>' : !r.n ? 'новое' : r.lv === 0 ? `учу ${r.k}/${STREAK}` : r.lv === 3 ? 'выучено' : `отдых до ${dayName(iso(new Date(r.due)))}`;
   show(`<h1>Все слова</h1><p class="mute">Всего ${rows.length}. Узнаю / пишу, сколько раз не угадал.</p><table class="ex">${rows.map(w => { const e = v[w.en], [t, c] = ST[status(e)];
-    return `<tr><td><b>${esc(w.en)}</b><small class="mute">${esc(w.ru)} · ${esc(w.src || '')}</small></td><td style="white-space:nowrap"><small>${dir(e.er)} · ${dir(e.re)}${(e.er.l || 0) + ((e.re || {}).l || 0) ? ` · промахов ${(e.er.l || 0) + ((e.re || {}).l || 0)}` : ''}</small></td><td style="width:1%"><span class="pill ${c}">${t}</span></td></tr>`; }).join('')}</table>`, cr('все слова'));
+    return `<tr><td><b>${esc(w.en)}</b><small class="mute">${posLabel(w) ? posLabel(w) + ' · ' : ''}${esc(w.ru)} · ${esc(w.src || '')}</small></td><td style="white-space:nowrap"><small>${dir(e.er)} · ${dir(e.re)}${(e.er.l || 0) + ((e.re || {}).l || 0) ? ` · промахов ${(e.er.l || 0) + ((e.re || {}).l || 0)}` : ''}</small></td><td style="width:1%"><span class="pill ${c}">${t}</span></td></tr>`; }).join('')}</table>`, cr('все слова'));
 }
 
 /* ---------- игры (games.js) ---------- */

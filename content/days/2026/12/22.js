@@ -236,18 +236,18 @@ phrases: [
 ],
 
 vocab: [
-{en:'miss', tag:'чувства', ru:'скучать (по кому-то)', src:'письмо дня', ex:'I miss my old school friends.'},
-{en:'trust', tag:'чувства', ru:'доверять', src:'письмо дня', ex:'I trust my sister.'},
-{en:'annoy', tag:'чувства', ru:'раздражать', src:'тема дня', ex:'Loud music annoys me.'},
-{en:'invite', tag:'действия', ru:'приглашать', src:'тема дня', ex:'We invite our friends to dinner.'},
-{en:'neighbour', tag:'люди', ru:'сосед, соседка', src:'письмо дня', ex:'Our neighbour feeds the cat when we travel.'},
-{en:'lie', tag:'мысль', ru:'ложь; лгать', src:'письмо дня', ex:'A small lie is still a lie.'},
-{en:'kindness', tag:'мысль', ru:'доброта', src:'письмо дня', ex:'Thank you for your kindness.'},
-{en:'soup', tag:'дом и город', ru:'суп', src:'письмо дня', ex:'My mom makes soup on cold days.'},
-{en:'umbrella', tag:'дом и город', ru:'зонт', src:'письмо дня', ex:"Take an umbrella, it's raining."},
-{en:'lady', tag:'люди', ru:'дама, женщина', src:'письмо дня', ex:'An old lady lives next door.'},
-{en:'strange', tag:'мысль', ru:'странный', src:'письмо дня', ex:'He has a strange name.'},
-{en:'village', tag:'дом и город', ru:'деревня', src:'тема дня', ex:'My grandma lives in a small village.'}
+{en:'miss', pos:'v', tag:'чувства', ru:'скучать (по кому-то)', src:'письмо дня', ex:'I miss my old school friends.'},
+{en:'trust', pos:'v', tag:'чувства', ru:'доверять', src:'письмо дня', ex:'I trust my sister.'},
+{en:'annoy', pos:'v', tag:'чувства', ru:'раздражать', src:'тема дня', ex:'Loud music annoys me.'},
+{en:'invite', pos:'v', tag:'действия', ru:'приглашать', src:'тема дня', ex:'We invite our friends to dinner.'},
+{en:'neighbour', pos:'n', tag:'люди', ru:'сосед, соседка', src:'письмо дня', ex:'Our neighbour feeds the cat when we travel.'},
+{en:'lie', pos:'n/v', tag:'мысль', ru:'ложь; лгать', src:'письмо дня', ex:'A small lie is still a lie.'},
+{en:'kindness', pos:'n', tag:'мысль', ru:'доброта', src:'письмо дня', ex:'Thank you for your kindness.'},
+{en:'soup', pos:'n', tag:'дом и город', ru:'суп', src:'письмо дня', ex:'My mom makes soup on cold days.'},
+{en:'umbrella', pos:'n', tag:'дом и город', ru:'зонт', src:'письмо дня', ex:"Take an umbrella, it's raining."},
+{en:'lady', pos:'n', tag:'люди', ru:'дама, женщина', src:'письмо дня', ex:'An old lady lives next door.'},
+{en:'strange', pos:'adj', tag:'мысль', ru:'странный', src:'письмо дня', ex:'He has a strange name.'},
+{en:'village', pos:'n', tag:'дом и город', ru:'деревня', src:'тема дня', ex:'My grandma lives in a small village.'}
 ],
 
 letter: {

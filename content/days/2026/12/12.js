@@ -263,19 +263,19 @@ phrases: [
 ],
 
 vocab: [
-{en:'extend', tag:'действия', ru:'продлевать; протягивать', src:'Infinity Train', ex:'I need to extend my visa.'},
-{en:'surface', tag:'мысль', ru:'поверхность; on the surface = на первый взгляд', src:'твоё письмо', ex:'On the surface, he is a happy man.'},
-{en:'desire', tag:'чувства', ru:'желание', src:'твоё письмо', ex:'Every choice starts with a desire.'},
-{en:'development', tag:'мысль', ru:'развитие', src:'твоё письмо', ex:'Reading is good for the development of children.'},
-{en:'influence', tag:'действия', ru:'влиять; влияние', src:'твоё письмо', ex:'Friends influence our choices.'},
-{en:'proof', tag:'мысль', ru:'доказательство', src:'твоё письмо', ex:'He says it, but he has no proof.'},
-{en:'weakness', tag:'чувства', ru:'слабость', src:'твоё письмо', ex:'Love is not a weakness.'},
-{en:'shadow', tag:'мысль', ru:'тень', src:'твоё письмо', ex:'Jung writes about the shadow in every person.'},
-{en:'plot', tag:'книги и кино', ru:'сюжет', src:'монолог', ex:'The game has a very interesting plot.'},
-{en:'put up with', tag:'действия', ru:'терпеть, мириться с', src:'твоё письмо', ex:"I can't put up with this noise."},
-{en:'violence', tag:'мысль', ru:'насилие', src:'монолог', ex:'Ivan asks: is violence okay for a great goal?'},
-{en:'have a lot in common', tag:'люди', ru:'иметь много общего', src:'монолог', ex:'My brother and I have a lot in common.'},
-{en:'power and madness', tag:'мысль', ru:'безумие власти (власть и безумие)', src:'монолог', ex:"Macbeth is a play about power and madness."}
+{en:'extend', pos:'v', tag:'действия', ru:'продлевать; протягивать', src:'Infinity Train', ex:'I need to extend my visa.'},
+{en:'surface', pos:'n', tag:'мысль', ru:'поверхность; on the surface = на первый взгляд', src:'твоё письмо', ex:'On the surface, he is a happy man.'},
+{en:'desire', pos:'n', tag:'чувства', ru:'желание', src:'твоё письмо', ex:'Every choice starts with a desire.'},
+{en:'development', pos:'n', tag:'мысль', ru:'развитие', src:'твоё письмо', ex:'Reading is good for the development of children.'},
+{en:'influence', pos:'v/n', tag:'действия', ru:'влиять; влияние', src:'твоё письмо', ex:'Friends influence our choices.'},
+{en:'proof', pos:'n', tag:'мысль', ru:'доказательство', src:'твоё письмо', ex:'He says it, but he has no proof.'},
+{en:'weakness', pos:'n', tag:'чувства', ru:'слабость', src:'твоё письмо', ex:'Love is not a weakness.'},
+{en:'shadow', pos:'n', tag:'мысль', ru:'тень', src:'твоё письмо', ex:'Jung writes about the shadow in every person.'},
+{en:'plot', pos:'n', tag:'книги и кино', ru:'сюжет', src:'монолог', ex:'The game has a very interesting plot.'},
+{en:'put up with', pos:'pv', tag:'действия', ru:'терпеть, мириться с', src:'твоё письмо', ex:"I can't put up with this noise."},
+{en:'violence', pos:'n', tag:'мысль', ru:'насилие', src:'монолог', ex:'Ivan asks: is violence okay for a great goal?'},
+{en:'have a lot in common', pos:'phr', tag:'люди', ru:'иметь много общего', src:'монолог', ex:'My brother and I have a lot in common.'},
+{en:'power and madness', pos:'phr', tag:'мысль', ru:'безумие власти (власть и безумие)', src:'монолог', ex:"Macbeth is a play about power and madness."}
 ],
 
 translate: [

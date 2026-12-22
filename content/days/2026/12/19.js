@@ -154,12 +154,12 @@ phrases: [
 ],
 
 vocab: [
-{en:'adult', tag:'люди', ru:'взрослый', src:'письмо дня', ex:'As an adult, I read more.'},
-{en:'choose', tag:'действия', ru:'выбирать', src:'письмо дня', ex:'I choose my books myself.'},
-{en:'piano', tag:'дом и город', ru:'пианино', src:'тест 18 декабря', ex:'Her son plays the piano every day.'},
-{en:'sing', tag:'действия', ru:'петь', src:'тест 18 декабря', ex:'I sing in the shower.'},
-{en:'badly', tag:'действия', ru:'плохо (как делает)', src:'тест дня', ex:'I sleep badly in winter.'},
-{en:'reply', tag:'люди', ru:'ответ (на письмо)', src:'фраза дня', ex:'Thanks for your reply.'}
+{en:'adult', pos:'n', tag:'люди', ru:'взрослый', src:'письмо дня', ex:'As an adult, I read more.'},
+{en:'choose', pos:'v', tag:'действия', ru:'выбирать', src:'письмо дня', ex:'I choose my books myself.'},
+{en:'piano', pos:'n', tag:'дом и город', ru:'пианино', src:'тест 18 декабря', ex:'Her son plays the piano every day.'},
+{en:'sing', pos:'v', tag:'действия', ru:'петь', src:'тест 18 декабря', ex:'I sing in the shower.'},
+{en:'badly', pos:'adv', tag:'действия', ru:'плохо (как делает)', src:'тест дня', ex:'I sleep badly in winter.'},
+{en:'reply', pos:'n', tag:'люди', ru:'ответ (на письмо)', src:'фраза дня', ex:'Thanks for your reply.'}
 ],
 
 letter: {

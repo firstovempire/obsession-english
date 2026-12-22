@@ -265,16 +265,16 @@ phrases: [
 ],
 
 vocab: [
-{en:'lawyer', tag: 'люди', ru:'адвокат, юрист', src:'письмо Mr. X', ex:'In the North End he needs a good lawyer.'},
-{en:'freedom', tag: 'мысль', ru:'свобода', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
-{en:'guilt', tag: 'чувства', ru:'чувство вины', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
-{en:'choice', tag: 'мысль', ru:'выбор', src:'письмо Mr. X', ex:'Can they change your choice?'},
-{en:'decide', tag: 'действия', ru:'решать, принимать решение', src:'письмо Mr. X', ex:'Who decides which ideas stay in your mind?'},
-{en:'everywhere', tag: 'место', ru:'везде', src:'письмо Mr. X', ex:"Other people's opinions are everywhere."},
-{en:'still', tag: 'время', ru:'всё ещё', src:'письмо Mr. X', ex:'Do you still use it?'},
-{en:'crowd', tag: 'люди', ru:'толпа', src:'твоя диктовка', ex:"I don't like crowds."},
-{en:'enough', tag: 'связки', ru:'достаточно', src:'частотные', ex:"I don't have enough time."},
-{en:'already', tag: 'время', ru:'уже', src:'частотные', ex:'I like him already.'}
+{en:'lawyer', pos:'n', tag: 'люди', ru:'адвокат, юрист', src:'письмо Mr. X', ex:'In the North End he needs a good lawyer.'},
+{en:'freedom', pos:'n', tag: 'мысль', ru:'свобода', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
+{en:'guilt', pos:'n', tag: 'чувства', ru:'чувство вины', src:'письмо Mr. X', ex:'Very big questions: God, freedom, guilt.'},
+{en:'choice', pos:'n', tag: 'мысль', ru:'выбор', src:'письмо Mr. X', ex:'Can they change your choice?'},
+{en:'decide', pos:'v', tag: 'действия', ru:'решать, принимать решение', src:'письмо Mr. X', ex:'Who decides which ideas stay in your mind?'},
+{en:'everywhere', pos:'adv', tag: 'место', ru:'везде', src:'письмо Mr. X', ex:"Other people's opinions are everywhere."},
+{en:'still', pos:'adv', tag: 'время', ru:'всё ещё', src:'письмо Mr. X', ex:'Do you still use it?'},
+{en:'crowd', pos:'n', tag: 'люди', ru:'толпа', src:'твоя диктовка', ex:"I don't like crowds."},
+{en:'enough', pos:'adv', tag: 'связки', ru:'достаточно', src:'частотные', ex:"I don't have enough time."},
+{en:'already', pos:'adv', tag: 'время', ru:'уже', src:'частотные', ex:'I like him already.'}
 ],
 
 translate: [

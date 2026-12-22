@@ -238,18 +238,18 @@ phrases: [
 ],
 
 vocab: [
-{en:'spell', tag:'действия', ru:'писать / называть по буквам', src:'тема дня', ex:'Can you spell your name, please?'},
-{en:'pronounce', tag:'действия', ru:'произносить', src:'тема дня', ex:'I can\'t pronounce this word.'},
-{en:'describe', tag:'действия', ru:'описывать', src:'тема дня', ex:'Can you describe your city?'},
-{en:'explain', tag:'действия', ru:'объяснять', src:'тема дня', ex:'Please explain this rule again.'},
-{en:'call', tag:'действия', ru:'называть; звонить', src:'тема дня', ex:'We call this room the library.'},
-{en:'question', tag:'мысль', ru:'вопрос', src:'тема дня', ex:'I have a question about the ending.'},
-{en:'answer', tag:'мысль', ru:'ответ; отвечать', src:'тема дня', ex:'The answer is in the last chapter.'},
-{en:'guess', tag:'мысль', ru:'угадывать; догадка', src:'тема дня', ex:'Can you guess his age?'},
-{en:'way', tag:'мысль', ru:'способ; путь', src:'тема дня', ex:'Reading is a good way to learn words.'},
-{en:'tired', tag:'чувства', ru:'уставший', src:'тема дня', ex:'I am very tired after work.'},
-{en:'weather', tag:'время', ru:'погода', src:'тема дня', ex:'The weather in Hamburg is often grey.'},
-{en:'surname', tag:'люди', ru:'фамилия', src:'тест дня', ex:'My surname is hard to spell.'}
+{en:'spell', pos:'v', tag:'действия', ru:'писать / называть по буквам', src:'тема дня', ex:'Can you spell your name, please?'},
+{en:'pronounce', pos:'v', tag:'действия', ru:'произносить', src:'тема дня', ex:'I can\'t pronounce this word.'},
+{en:'describe', pos:'v', tag:'действия', ru:'описывать', src:'тема дня', ex:'Can you describe your city?'},
+{en:'explain', pos:'v', tag:'действия', ru:'объяснять', src:'тема дня', ex:'Please explain this rule again.'},
+{en:'call', pos:'v', tag:'действия', ru:'называть; звонить', src:'тема дня', ex:'We call this room the library.'},
+{en:'question', pos:'n', tag:'мысль', ru:'вопрос', src:'тема дня', ex:'I have a question about the ending.'},
+{en:'answer', pos:'n/v', tag:'мысль', ru:'ответ; отвечать', src:'тема дня', ex:'The answer is in the last chapter.'},
+{en:'guess', pos:'v/n', tag:'мысль', ru:'угадывать; догадка', src:'тема дня', ex:'Can you guess his age?'},
+{en:'way', pos:'n', tag:'мысль', ru:'способ; путь', src:'тема дня', ex:'Reading is a good way to learn words.'},
+{en:'tired', pos:'adj', tag:'чувства', ru:'уставший', src:'тема дня', ex:'I am very tired after work.'},
+{en:'weather', pos:'n', tag:'время', ru:'погода', src:'тема дня', ex:'The weather in Hamburg is often grey.'},
+{en:'surname', pos:'n', tag:'люди', ru:'фамилия', src:'тест дня', ex:'My surname is hard to spell.'}
 ],
 
 letter: {

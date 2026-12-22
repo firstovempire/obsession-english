@@ -251,10 +251,10 @@ translate: [
 ],
 
 vocab: [
-{en:'noisy', tag:'дом и город', ru:'шумный', src:'повтор ошибок', ex:'I live on a noisy street.'},
-{en:'case', tag:'дом и город', ru:'чехол, футляр (сумка = bag)', src:'разминка', ex:'I need a new phone case.'},
-{en:'too', tag:'связки', ru:'слишком (перед прилагательным); тоже (в конце)', src:'разминка', ex:'This jacket is too small for me.'},
-{en:'Munich', tag:'место', ru:'Мюнхен (München по-немецки)', src:'перевод', ex:'My cousin studies in Munich.'}
+{en:'noisy', pos:'adj', tag:'дом и город', ru:'шумный', src:'повтор ошибок', ex:'I live on a noisy street.'},
+{en:'case', pos:'n', tag:'дом и город', ru:'чехол, футляр (сумка = bag)', src:'разминка', ex:'I need a new phone case.'},
+{en:'too', pos:'adv', tag:'связки', ru:'слишком (перед прилагательным); тоже (в конце)', src:'разминка', ex:'This jacket is too small for me.'},
+{en:'Munich', pos:'n', tag:'место', ru:'Мюнхен (München по-немецки)', src:'перевод', ex:'My cousin studies in Munich.'}
 ],
 
 letter: {

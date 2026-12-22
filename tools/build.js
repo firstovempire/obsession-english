@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
-import { dupes, TAGS } from '../engine/vocab-core.js';
+import { dupes, TAGS, POS, posOk } from '../engine/vocab-core.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = p => path.join(ROOT, 'content', p);
@@ -108,11 +108,12 @@ for (const f of walk(C('days')).sort()) {
     if (p.tag && !TAGS.includes(p.tag)) err(where, `фраза «${p.en}»: тема '${p.tag}' не из списка: ${TAGS.join(', ')}`);
     if (date >= PH_FROM && seenCards.get(norm(p.en)) === where) words.push({ en: p.en, ru: p.ru, src: label, day: date, ph: 1, ...(p.note ? { ex: p.note } : {}), ...(p.tag ? { tag: p.tag } : {}) });
   });
-  /* слова тренажёра: {en, ru, tag, src?, ex?, alt?}. tag — тема из TAGS (vocab-core.js), обязательна */
+  /* слова тренажёра: {en, pos, ru, tag, src?, ex?, alt?}. tag — тема из TAGS, pos — часть речи из POS (vocab-core.js), обе обязательны */
   (d.vocab || []).forEach((w, i) => {
     if (!w.en || !w.ru) return err(where, `слово ${i + 1}: нужны en и ru`);
     if (!TAGS.includes(w.tag)) err(where, `слово «${w.en}»: нужна тема tag из списка: ${TAGS.join(', ')}`);
-    words.push({ en: w.en, ru: w.ru, src: w.src || label, day: date, tag: w.tag, ...(w.ex ? { ex: w.ex } : {}), ...(w.alt ? { alt: w.alt } : {}) });
+    if (!posOk(w.pos)) err(where, `слово «${w.en}»: нужна часть речи pos: ${Object.keys(POS).join(', ')} или две через «/»`);
+    words.push({ en: w.en, pos: w.pos, ru: w.ru, src: w.src || label, day: date, tag: w.tag, ...(w.ex ? { ex: w.ex } : {}), ...(w.alt ? { alt: w.alt } : {}) });
   });
   days.push({ id: date, date, type: d.type, title: d.title, focus: d.focus || '', related: d.related || [], file: where,
     nTr: (d.translate || []).length, nPh: (d.phrases || []).length, hasLetter: !!d.letter, hasTasks: !!(d.tasks && d.tasks.length), tasks: (d.tasks || []).map(t => t.block), ...(d.plan ? { plan: d.plan } : {}) });
