@@ -1,5 +1,5 @@
 {
- "built": "2026-12-22T21:03:22.026Z",
+ "built": "2026-12-22T21:34:54.539Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -269,7 +269,48 @@
    "level": "A1",
    "group": "Основа предложения: глагол",
    "title": "There is / there are",
-   "ready": false
+   "desc": "Как сказать «где-то есть что-то»: новое, количество, вопросы, отрицания",
+   "file": "content/grammar/A1/there-is.js",
+   "ready": true,
+   "total": 61,
+   "modules": [
+    {
+     "id": "idea",
+     "title": "Зачем нужен there is",
+     "desc": "«В комнате есть кот»: новое и место",
+     "n": 10
+    },
+    {
+     "id": "is-are",
+     "title": "[is] или [are]: смотри на то, что дальше",
+     "desc": "Один, много, вещество, список",
+     "n": 11
+    },
+    {
+     "id": "negative",
+     "title": "Отрицание: isn't, aren't, no",
+     "desc": "Нет ничего, нет ни одного, нет вообще",
+     "n": 10
+    },
+    {
+     "id": "questions",
+     "title": "Вопросы: Is there…? Are there…?",
+     "desc": "Есть ли? Сколько? Краткие ответы",
+     "n": 10
+    },
+    {
+     "id": "vs",
+     "title": "There is, it is, have, the … is",
+     "desc": "Четыре похожих способа сказать «есть»",
+     "n": 8
+    },
+    {
+     "id": "mix",
+     "title": "Всё вместе",
+     "desc": "Смешанные ситуации и поиск ошибок",
+     "n": 12
+    }
+   ]
   },
   {
    "id": "can",
@@ -1297,6 +1338,67 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-23",
+   "date": "2026-12-23",
+   "type": "regular",
+   "title": "There is / there are",
+   "focus": "где-то есть новое → there is · is или are — по тому, что дальше · isn't a / aren't any / no · место в конце",
+   "related": [
+    "there-is/idea",
+    "there-is/is-are",
+    "there-is/negative"
+   ],
+   "file": "content/days/2026/12/23.js",
+   "nTr": 8,
+   "nPh": 3,
+   "hasLetter": true,
+   "hasTasks": true,
+   "tasks": [
+    "Сверх плана: чтение",
+    "Сверх плана: экстенсив-просмотр"
+   ],
+   "plan": {
+    "theme": "День грамматики: there is, около часа",
+    "note": "Тема новая, теории много — читай её не торопясь, с примерами вслух. Чтение и видео — только если останутся силы.",
+    "blocks": [
+     {
+      "min": 20,
+      "t": "Модуль дня: there is / there are",
+      "d": "Разбор → большая теория → тест дня с подсказками → разминка → 8 переводов.",
+      "g": "grammar",
+      "href": "#/day/next"
+     },
+     {
+      "min": 10,
+      "t": "Тренажёр автоматизма",
+      "d": "Тема there is: сначала раздел «Зачем нужен there is» на 80%+, потом тренажёр на время.",
+      "g": "grammar",
+      "href": "#/g/there-is"
+     },
+     {
+      "min": 8,
+      "t": "Повторение фраз",
+      "d": "Норма карточек. Не вспомнил — скажи вслух 3 раза.",
+      "g": "srs",
+      "href": "#/review"
+     },
+     {
+      "min": 5,
+      "t": "Слова",
+      "d": "Только норма тренажёра.",
+      "href": "#/vocab"
+     },
+     {
+      "min": 15,
+      "t": "Mr. X: письмо + говорение",
+      "d": "Ответить полноценным письмом из 5 частей, потом 1 минута голосом через Win+H.",
+      "g": "writing",
+      "href": "#/day/let"
+     }
+    ]
+   }
   }
  ],
  "cards": [
@@ -2147,6 +2249,27 @@
    "note": "point = смысл; the — смысл этой ситуации, он один",
    "src": "22 декабря · A или the: глубже",
    "day": "2026-12-22"
+  },
+  {
+   "en": "There's no rush.",
+   "ru": "Спешить некуда.",
+   "note": "rush = спешка; no rush = «не торопись»",
+   "src": "23 декабря · There is / there are",
+   "day": "2026-12-23"
+  },
+  {
+   "en": "Is there anything I can do?",
+   "ru": "Я могу чем-то помочь?",
+   "note": "anything в вопросе = «что-нибудь»",
+   "src": "23 декабря · There is / there are",
+   "day": "2026-12-23"
+  },
+  {
+   "en": "There's nothing to lose.",
+   "ru": "Терять нечего.",
+   "note": "nothing = ничего, уже отрицание",
+   "src": "23 декабря · There is / there are",
+   "day": "2026-12-23"
   }
  ],
  "words": [
@@ -3064,6 +3187,141 @@
    "day": "2026-12-22",
    "tag": "дом и город",
    "ex": "My grandma lives in a small village."
+  },
+  {
+   "en": "There's no rush.",
+   "ru": "Спешить некуда.",
+   "src": "23 декабря · There is / there are",
+   "day": "2026-12-23",
+   "ph": 1,
+   "ex": "rush = спешка; no rush = «не торопись»",
+   "tag": "время"
+  },
+  {
+   "en": "Is there anything I can do?",
+   "ru": "Я могу чем-то помочь?",
+   "src": "23 декабря · There is / there are",
+   "day": "2026-12-23",
+   "ph": 1,
+   "ex": "anything в вопросе = «что-нибудь»",
+   "tag": "люди"
+  },
+  {
+   "en": "There's nothing to lose.",
+   "ru": "Терять нечего.",
+   "src": "23 декабря · There is / there are",
+   "day": "2026-12-23",
+   "ph": 1,
+   "ex": "nothing = ничего, уже отрицание",
+   "tag": "мысль"
+  },
+  {
+   "en": "give up",
+   "pos": "pv",
+   "ru": "бросать (дело), сдаваться",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "действия",
+   "ex": "Don't give up, you are almost there."
+  },
+  {
+   "en": "evil",
+   "pos": "n/adj",
+   "ru": "зло; злой",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "мысль",
+   "ex": "A small lie is not always evil."
+  },
+  {
+   "en": "warm",
+   "pos": "adj",
+   "ru": "тёплый",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "чувства",
+   "ex": "Thank you for your warm words."
+  },
+  {
+   "en": "finish",
+   "pos": "v",
+   "ru": "заканчивать, дочитывать",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "действия",
+   "ex": "I want to finish this book before New Year."
+  },
+  {
+   "en": "inspired",
+   "pos": "adj",
+   "ru": "вдохновлённый",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "чувства",
+   "ex": "He was inspired by old films."
+  },
+  {
+   "en": "scared",
+   "pos": "adj",
+   "ru": "испуганный; I'm scared = я боюсь",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "чувства",
+   "ex": "I'm scared of dark rooms."
+  },
+  {
+   "en": "silent",
+   "pos": "adj",
+   "ru": "немой (о кино), тихий",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "книги и кино",
+   "ex": "Nosferatu is a silent film."
+  },
+  {
+   "en": "seat",
+   "pos": "n",
+   "ru": "место (сиденье)",
+   "src": "письмо дня",
+   "day": "2026-12-23",
+   "tag": "дом и город",
+   "ex": "There is only one free seat."
+  },
+  {
+   "en": "drawer",
+   "pos": "n",
+   "ru": "ящик (стола, шкафа)",
+   "src": "тема дня",
+   "day": "2026-12-23",
+   "tag": "дом и город",
+   "ex": "There are old letters in the drawer."
+  },
+  {
+   "en": "corner",
+   "pos": "n",
+   "ru": "угол",
+   "src": "тема дня",
+   "day": "2026-12-23",
+   "tag": "место",
+   "ex": "There is a lamp in the corner."
+  },
+  {
+   "en": "nearby",
+   "pos": "adv",
+   "ru": "поблизости, рядом",
+   "src": "тема дня",
+   "day": "2026-12-23",
+   "tag": "место",
+   "ex": "Is there a shop nearby?"
+  },
+  {
+   "en": "empty",
+   "pos": "adj",
+   "ru": "пустой",
+   "src": "тема дня",
+   "day": "2026-12-23",
+   "tag": "место",
+   "ex": "The fridge is empty."
   }
  ]
 }
