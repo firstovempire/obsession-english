@@ -18,7 +18,9 @@ export function parseReport(text) {
   const d = text.match(/=== Модуль дня (\d{4}-\d\d-\d\d)/);
   if (!d) throw new Error('нет строки «=== Модуль дня ГГГГ-ММ-ДД»');
   const best = (section(text, 'Тесты') || '').match(/лучший (\d+)%/g) || [];
-  const min = text.match(/Время за день: (\d+) мин/) || text.match(/Минут всего: (\d+)/);
+  /* число, вписанное руками в отчёт, главнее плана; «(из плана)», «?» или нет строки → берём итог плана */
+  const own = text.match(/^Минут всего: (\d+)(?! *\(из плана\)|\d)/m);
+  const min = own || text.match(/Время за день: (\d+) мин/) || text.match(/Минут всего: (\d+)/);
   const vid = (section(text, 'Видео ---') || '').match(/Ухо (\d+) \/ слово (\d+)/);
   const row = {
     date: d[1],
@@ -42,7 +44,7 @@ export function misses(text) {
     const h = l.match(/^--- (.+?) ---/); if (h) { part = h[1]; continue; }
     const q = l.match(/^\d+\. (.+)/); if (q) { ru = q[1]; continue; }
     const f = l.match(/^\s+первый ответ: (.+)/);
-    if (f && !f[1].includes('[совпало сразу]')) out.push({ part, ru, first: f[1].trim() });
+    if (f && !/\[(совпало сразу|не делал)[\],]/.test(f[1])) out.push({ part, ru, first: f[1].trim() });
   }
   return out;
 }

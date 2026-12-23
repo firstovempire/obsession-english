@@ -9,7 +9,7 @@ type: 'regular',
 id: '2026-12-24', date: '2026-12-24',
 related: ['there-is/questions', 'there-is/vs', 'there-is/mix'],
 title: 'Is there…? · there is или it',
-focus: 'есть ли → Is there a…? · какой, где → it is, where is · сколько → how many … are there · really like, а не very like',
+focus: 'есть ли → Is there a…? · какой, где → it is, where is · really like, а не very like',
 
 fix: {ru:'Сколько комнат в твоей квартире?', bad:'How many rooms in your flat?', a:['How many rooms are there in your flat?', 'How many rooms are there in your apartment?', 'How many rooms are in your flat?', 'How many rooms are in your apartment?'], note:'В русском вопросе глагола нет, в английском он нужен: How many rooms + are there + где.', from:'перевода, 23 декабря'},
 

@@ -21,14 +21,14 @@ export default {
 type: 'regular',                      // воскресенье: 'review' (без письма и фраз)
 id: 'ГГГГ-ММ-ДД', date: 'ГГГГ-ММ-ДД',
 related: ['тема/подтема', …],          // 3 подтемы из content/grammar/a1/*.js
-title: '…', focus: '… · … · …',
+title: '…', focus: '… · … · …',   // focus стоит над «Ошибкой дня»: ответ на неё не раскрывать
 fix: {ru, bad, a:[…], note, from},    // ошибка дня; без fix сайт берёт старую ошибку сам
 tasks: [{block, min, d, field, rows}],// блоки дня сверх основы, у каждого текстового — field
 warmup: [{ru, a:[…], topic, note}],   // 3 предложения на старые темы
 review: `…`,                          // разбор, см. ниже
 theory: `…`,                          // таблицы class="ex", ловушки class="trap"
 quiz: [{q, ru, err, a, w:{вариант:'почему'}}], // 12–14 вопросов, 6–8 вариантов
-phrases: [{en, ru, note, tag, ctx?}], // ровно 2 фразы; it/this/that → ctx:'ситуация → слово'; сами идут в тренажёр и в «Слова дня», в vocab не дублировать
+phrases: [{en, ru, note, tag, ctx?}], // ровно 2 фразы; it/this/that → ctx:'ситуация → слово'; сами идут в тренажёр и в «Слова и фразы дня», в vocab не дублировать
 vocab: [{en, pos, tag, ru, src, ex}], // ровно 6 слов; pos: n v adj adv prep conj pron num pv phr, две через «/» по порядку ru
 translate: [{ru, a:[…], note}],       // 8 новых предложений по ошибкам отчёта
 letter: {from:'Mr. X', text, gloss:[[en, ru], …]},

@@ -201,7 +201,7 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .dpbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.dpbar i{display:block;height:100%;background:var(--ok);border-radius:3px}
 .dprow{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
 .btn.sm{padding:6px 12px;font-size:14px}
-.sec{scroll-margin-top:72px}
+.sec{scroll-margin-top:115px} /* высота липкой шапки + воздух */
 .sec > h2 .st{flex:0 1 auto;font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;text-align:left;cursor:inherit}
 .sec.dn > h2 .st{cursor:pointer}.sec > h2 .st:focus-visible{outline:2px solid var(--a);outline-offset:3px;border-radius:4px}
 .secdone{font:inherit;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:20px;padding:3px 12px;white-space:nowrap}
@@ -219,6 +219,7 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 /* отчёт: поля */
 .rfs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0 10px}
 .rf{display:flex;flex-direction:column;gap:4px;margin:8px 0}.rf span{font-size:14px;color:var(--mute)}
+.rfd{border-top:1px solid var(--line);margin-top:12px}.rfd summary{font-size:17px;font-weight:700;color:var(--ink);padding:10px 0}.rfd summary .mute{font-weight:400}.rfd + h3{border-top:1px solid var(--line);margin-top:0;padding-top:14px}
 .rf.wide{grid-column:1/-1}.rf .inp,.rf .ta{width:100%;box-sizing:border-box}
 .miss{border-radius:10px;padding:10px 12px;margin:14px 0 0;font-size:15px;border:1px solid var(--line)}
 .miss.warn{background:var(--badbg);color:var(--ink);border-color:var(--bad)}.miss.warn b{color:var(--bad)}
@@ -355,7 +356,7 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .prevt .unk{color:var(--zero)}
 .prevt td small{display:block;margin-top:2px}
 .prevt .ico{font-size:13px;padding:0 4px}
-.rule.tkb{scroll-margin-top:70px;transition:border-color .4s}.rule.tkb.hl{border-color:var(--acc,#c9a227)}
+.rule.tkb{scroll-margin-top:115px;transition:border-color .4s}.rule.tkb.hl{border-color:var(--acc,#c9a227)}
 /* тренажёр слов: карточка переворачивается (3D) и свайпается. Внешний .vcard двигается, внутренний .vin переворачивается */
 .vstage{perspective:1200px;margin:8px 0 4px}
 html:has(.vstage),body:has(.vstage){overflow-x:clip}
