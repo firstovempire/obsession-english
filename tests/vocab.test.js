@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom, track, MISS_OUT, withDir, shuffle, GAP, sessionMisses, POS, posOk, posLabel } from '../engine/vocab-core.js';
+import { trackWord, suggest, DAY, STREAK, REST, NEW_DAY, fresh, grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, dupes, swipe, SWIPE, tilt, glow, weekOf, monthOf, collections, monthReviewDue, TAGS, pickRandom, track, MISS_OUT, withDir, shuffle, GAP, sessionMisses, POS, posOk, posLabel } from '../engine/vocab-core.js';
 
 const D0 = Date.UTC(2026, 11, 9); // полночь учебного дня
 const day = i => D0 + i * DAY;
@@ -419,4 +419,44 @@ test('у каждого слова в модулях дня есть верна�
   }
   assert.ok(files.length > 0);
   assert.deepEqual(bad, []);
+});
+
+test('статус фразы: «пишу» у неё нет, хватает «узнаю»', () => {
+  assert.equal(status({ p: 1, er: { lv: 0, n: 1 } }), 'learning');
+  assert.equal(status({ p: 1, er: { lv: 1, n: 3 } }), 'rest');
+  assert.equal(status({ p: 1, er: { lv: 3, n: 7 } }), 'learned');
+  assert.equal(status({ p: 1, er: { lv: 2, n: 5 }, re: { lv: 0, n: 1 } }), 'rest', '«пишу», открытое раньше по ошибке, не мешает');
+});
+
+test('не угаданные: выбранное направление убирает слово, промах которого в другом направлении', () => {
+  for (const [bad, d] of [['er', 're'], ['re', 'er']]) {
+    const e = { er: fresh(D0), re: fresh(D0) }, opt = { day: D0, drill: true, both: true };
+    track(e[bad], false, D0 + 1);
+    trackWord(e, d, true, D0 + 2, opt); assert.equal(missedList({ a: e }).length, 1, 'одного «угадал» мало');
+    trackWord(e, d, true, D0 + 3, opt); assert.equal(missedList({ a: e }).length, 0);
+  }
+});
+
+test('не угаданные: вперемешку направления считаются отдельно', () => {
+  const e = { er: fresh(D0), re: fresh(D0) };
+  track(e.er, false, D0 + 1);
+  for (let i = 2; i < 5; i++) trackWord(e, 're', true, D0 + i, { day: D0, drill: true, both: false });
+  assert.deepEqual(missedList({ a: e }), [{ en: 'a', d: 'er' }]);
+});
+
+test('не угаданные: промах в выбранном направлении не засчитывается второму как «угадал»', () => {
+  const e = { er: fresh(D0), re: fresh(D0) }, opt = { day: D0, drill: true, both: true };
+  track(e.er, false, D0 + 1); trackWord(e, 're', false, D0 + 2, opt);
+  assert.equal(e.er.hit, 0); assert.equal(missedList({ a: e }).length, 2);
+});
+
+test('фраза в прогоне «рус → англ»: ответ идёт в «узнаю», «пишу» не заводится', () => {
+  const e = { p: 1, er: fresh(D0) }, opt = { day: D0, drill: true, both: true };
+  trackWord(e, 're', false, D0 + 1, opt); assert.equal(missedList({ a: e }).length, 1); assert.equal(e.re, undefined);
+  trackWord(e, 're', true, D0 + 2, opt); assert.equal(e.er.hit, 1, 'один ответ = один шаг');
+  trackWord(e, 're', true, D0 + 3, opt); assert.equal(missedList({ a: e }).length, 0);
+});
+
+test('оценка сайта: написал верно → угадал, неверно → не угадал, не писал → решает ученик', () => {
+  assert.equal(suggest(true, true), 1); assert.equal(suggest(true, false), 0); assert.equal(suggest(false, false), null);
 });

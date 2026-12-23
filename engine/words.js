@@ -9,8 +9,8 @@
       Результат в S.vtest[дата] = {est, bands, fa}. Оценка примерная, ±500. */
 import { S, save, CAT, route, show, crumbs, esc, today, DAY, dayName, iso } from './core.js';
 import { cardMap, active, LEARNED } from './srs.js';
-import { wordMap, enrollWords, knownWords, learningWords, vtabs } from './vocab.js';
-import { status, TAGS, dupes } from './vocab-core.js';
+import { wordMap, enrollWords, knownWords, learningWords, vtabs, statLine, wordRows } from './vocab.js';
+import { TAGS, dupes } from './vocab-core.js';
 
 export const GOAL = 4000, GOAL_DATE = '2027-11-30';
 
@@ -100,35 +100,30 @@ function testPage() {
 }
 
 /* ---------- страница ---------- */
-const STATUS = e => ({ new: ['новое', ''], learning: ['учу', 'mid'], rest: ['на отдыхе', 'ok'], learned: ['выучено', 'ok'] })[status(e)] || ['нет', ''];
+const SHOWN = 15; // столько свежих слов видно сразу, остальные свёрнуты
 function page() {
-  const v = vocab(), n = snapshot(), lt = lastTest(), H = S.whist || {}, hk = Object.keys(H).sort();
-  const wk = hk.filter(k => k <= iso(new Date(Date.now() - 7 * DAY))).pop(), grow = wk != null ? n - H[wk] : null;
-  const own = Object.entries(S.words || {}).sort((a, b) => b[1].t - a[1].t);
+  const v = vocab(), n = snapshot(), lt = lastTest(), rows = wordRows();
   const daysLeft = Math.max(1, Math.round((new Date(GOAL_DATE) - new Date()) / DAY));
   const need = lt ? Math.max(0, Math.ceil((GOAL - lt.est) / daysLeft * 10) / 10) : null;
   const stale = !lt || Date.now() - new Date(lt.date + 'T12:00') > 30 * DAY;
-  show(`${vtabs('words')}<h1>Словарь</h1>
-  <div class="kpis">
-    <div class="kpi"><small class="mute">Словарный запас (тест)</small><b>${lt ? '≈ ' + lt.est : '—'}</b><small class="mute">${lt ? `тест ${dayName(lt.date)} · цель ${GOAL} к ноябрю 2027` : 'пройди тест ниже'}</small>${lt ? `<span class="pbar"><i style="width:${Math.min(100, lt.est / GOAL * 100)}%"></i></span>` : ''}</div>
-    <div class="kpi"><small class="mute">Знаю из повторения</small><b>${n}</b><small class="mute">слов держатся неделю и дольше</small>${grow != null ? `<small class="dl ${grow > 0 ? 'up' : ''}">${grow > 0 ? '▲ +' + grow : '= 0'} за 7 дней</small>` : ''}</div>
-    <div class="kpi"><small class="mute">Учу сейчас</small><b>${v.learning.size}</b><small class="mute">слов в карточках, которые ещё не держатся</small></div>
-    <div class="kpi"><small class="mute">Своих слов добавлено</small><b>${own.length}</b><small class="mute">за 7 дней: ${own.filter(([, w]) => w.t > Date.now() - 7 * DAY).length}</small></div>
-  </div>
-  ${lt ? `<p class="mute">Чтобы к ноябрю 2027 было ${GOAL}, нужно в среднем <b>+${need} слова в день</b>, которые остаются в памяти.${lt.fa > 15 ? ` <b>Внимание:</b> в последнем тесте ты отметил ${lt.fa}% выдуманных слов, оценка неточная. В следующий раз не угадывай.` : ''}</p>` : ''}
-  <div class="rule ${stale ? 'warn' : ''}"><b>Тест словарного запаса</b> раз в месяц, 3–5 минут. ${lt ? `Последний: ${dayName(lt.date)}, по полосам частотности: ${lt.bands.map((b, i) => `${i + 1}k ${b}%`).join(' · ')}.` : 'Ещё не проходил.'}
-    ${stale ? '<br><b>Пора пройти.</b>' : ''} <a class="btn sm ${stale ? '' : 'alt'}" href="#/words/test" style="margin-left:6px">Пройти тест</a></div>
-
+  show(`${vtabs('words')}<h1>Словарь</h1>${statLine()}
   <h2>Добавить слово</h2>
-  <p class="mute">Встретил незнакомое слово в мультике, книге или письме? Добавь: оно сразу попадёт в <a href="#/vocab">тренажёр слов</a>. Перевод бери из словаря, я проверю его по отчёту. Лучше добавлять с куском фразы: не <i>palate</i>, а <i>a gross palate</i>.</p>
-  <div class="wadd"><input class="inp" id="wen" placeholder="по-английски: a gross palate" autocomplete="off" spellcheck="false"><input class="inp" id="wru" placeholder="перевод: отвратительный вкус" autocomplete="off"><input class="inp" id="wsrc" placeholder="где встретил: Infinity Train, 2 серия" autocomplete="off"><select class="inp" id="wtag" title="Тема"><option value="">тема</option>${TAGS.map(t => `<option>${t}</option>`).join('')}</select><button class="btn" id="wgo">Добавить</button></div>
+  <p class="mute">Лучше с куском фразы: не <i>palate</i>, а <i>a gross palate</i>. Слово сразу попадёт в тренировку, перевод я проверю по отчёту.</p>
+  <div class="wadd"><input class="inp" id="wen" placeholder="по-английски" autocomplete="off" spellcheck="false"><input class="inp" id="wru" placeholder="перевод" autocomplete="off"><input class="inp" id="wsrc" placeholder="где встретил" autocomplete="off"><select class="inp" id="wtag" title="Тема"><option value="">тема</option>${TAGS.map(t => `<option>${t}</option>`).join('')}</select><button class="btn" id="wgo">Добавить</button></div>
   <p class="mute" id="wmsg" aria-live="polite"></p>
 
-  ${own.length ? `<h2>Мои добавленные (${own.length})</h2><table class="ex">${own.map(([en, w]) => { const [t, c] = STATUS((S.vocab || {})[en]); return `<tr><td><b>${esc(en)}</b><small class="mute">${esc(w.ru)}${w.src ? ' · ' + esc(w.src) : ''}</small></td><td style="width:1%;white-space:nowrap"><span class="pill ${c}">${t}</span> <button class="ico" data-del="${esc(en)}" title="Удалить слово">✕</button></td></tr>`; }).join('')}</table>` : ''}
+  <h2>Слова и фразы</h2>
+  ${rows.length ? `<table class="ex">${rows.slice(0, SHOWN).join('')}</table>${rows.length > SHOWN ? `<details><summary>Показать остальные (${rows.length - SHOWN})</summary><table class="ex">${rows.slice(SHOWN).join('')}</table></details>` : ''}` : '<p class="mute">Пока пусто: слова появятся с модулем дня.</p>'}
 
-  <details><summary>Как считается</summary><p><b>Знаю из повторения</b>: все слова из карточек (фразы дня, колоды, свои слова), приведённые к простой форме (likes, liked → like). Слово знаю, если оно есть хотя бы в одной карточке, которая держится неделю и дольше. Служебные слова (the, is, to) тоже считаются, это часть словаря.</p>
-  <p><b>Тест</b>: 120 слов из 6 частотных полос (самые частые 1000, следующие 1000 и т. д.) и 24 выдуманных. Доля знакомых в каждой полосе × 1000 с поправкой на угаданные выдуманные. Оценка примерная, ±500, но рост от месяца к месяцу она показывает честно.</p></details>
-  <details><summary>Все слова из повторения (${v.all.size})</summary><p class="wlist">${[...v.all].sort().map(w => `<span class="${v.known.has(w) ? 'k' : ''}">${esc(w)}</span>`).join(' ')}</p><p class="mute">Выделены те, что знаю.</p></details>`,
+  <h2>Тест словарного запаса</h2>
+  <p>${lt ? `Последний раз: <b>≈ ${lt.est}</b> слов, ${dayName(lt.date)}. Цель: ${GOAL} к ноябрю 2027.` : 'Ещё не проходил.'} <span class="mute">Раз в месяц, 3–5 минут.</span> <a class="btn sm ${stale ? '' : 'alt'}" href="#/words/test" style="margin-left:6px">${stale ? 'Пора пройти' : 'Пройти ещё раз'}</a></p>
+  ${lt && lt.fa > 15 ? `<p class="mute"><b>Внимание:</b> в последнем тесте ты отметил ${lt.fa}% выдуманных слов, оценка неточная. В следующий раз не угадывай.</p>` : ''}
+
+  <details><summary>Подробнее о счёте</summary>
+  ${lt ? `<p>По полосам частотности: ${lt.bands.map((b, i) => `${i + 1}k ${b}%`).join(' · ')}. До цели нужно в среднем <b>+${need} слова в день</b>, которые остаются в памяти.</p>` : ''}
+  <p><b>Тест</b>: 120 слов из 6 частотных полос (самые частые 1000, следующие 1000 и т. д.) и 24 выдуманных. Доля знакомых в каждой полосе × 1000 с поправкой на угаданные выдуманные. Оценка примерная, ±500, но рост от месяца к месяцу она показывает честно.</p>
+  <p><b>Отдельные слова внутри всех фраз и карточек</b> (likes, liked → like, служебные the, is, to тоже): знаю <b>${n}</b>, учу <b>${v.learning.size}</b>. Поэтому их больше, чем карточек в тренировке. Знаю = есть хотя бы в одной карточке, которая держится неделю и дольше.</p>
+  <p class="wlist">${[...v.all].sort().map(w => `<span class="${v.known.has(w) ? 'k' : ''}">${esc(w)}</span>`).join(' ')}</p></details>`,
     crumbs(['#/', 'Главная'], ['#/vocab', 'Слова'], 'словарь'));
   const msg = document.getElementById('wmsg'), en = document.getElementById('wen'), ru = document.getElementById('wru'), src = document.getElementById('wsrc');
   const go = () => { const e = addWord(en.value, ru.value, src.value, '', document.getElementById('wtag').value); if (e) { msg.textContent = e; return; } const w = en.value.trim(); en.value = ru.value = ''; page(); document.getElementById('wmsg').textContent = `Добавлено: ${w}. Источник остаётся заполненным для следующего слова.`; document.getElementById('wsrc').value = src.value; document.getElementById('wen').focus(); };

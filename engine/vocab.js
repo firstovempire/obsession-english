@@ -1,9 +1,10 @@
 /* Тренажёр слов (#/vocab): два направления, «легко / не угадал», отдых для угаданных, «гонять» не угаданные.
    Логика сроков в vocab-core.js. Здесь: какие слова есть, хранилище, экраны, отчёт.
    Слова = CAT.words (поле vocab в модулях дня) + свои слова S.words (вкладка «Словарь», модуль дня).
+   Список всех слов живёт в «Словаре» (words.js), коллекции и направление — в блоке «Свой набор» на «Тренировке».
    Прогресс: S.vocab[en] = {er, re, t}; журнал ответов S.vlog[время] = {e, d, g, c, up} (60 дней). */
-import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName } from './core.js';
-import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, track, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, latestWords, NORM, MORE, posLabel } from './vocab-core.js';
+import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName, redirect, refreshNav, rerender } from './core.js';
+import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, trackWord, suggest, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, latestWords, NORM, MORE, posLabel } from './vocab-core.js';
 
 const V = () => S.vocab || (S.vocab = {});
 /* все слова: из модулей и свои. Свои с теми же en перекрываются словами модуля */
@@ -29,11 +30,11 @@ const norm = () => normQueue(V(), today(), NORM + extra, has, latest());
 const waiting = () => { const n = new Set(norm().map(x => x.en + '|' + x.d)); return live(todayQueue(V(), today(), latest())).filter(x => !n.has(x.en + '|' + x.d)).length; };
 export const dueCount = () => { enrollWords(); return norm().length; };
 
-function answer(en, d, easy, drill) {
+function answer(en, d, easy, drill, both) {
   const e = V()[en]; if (!e) return { counted: false, up: 0 };
-  if (d === 're' && !e.re) e.re = fresh(today()); // «Рус → англ» выбран сам: «пишу» открывается сразу, и у фраз тоже
-  const r = e[d]; if (!r) return { counted: false, up: 0 };
-  const res = grade(r, easy, Date.now(), today()); track(r, easy, Date.now(), { day: today(), drill });
+  if (d === 're' && !e.re && !e.p) e.re = fresh(today()); // «Рус → англ» выбран сам: «пишу» у слова открывается сразу
+  const r = e[d], res = r ? grade(r, easy, Date.now(), today()) : { counted: false, up: 0 }; // фраза без «пишу»: сроки не двигаем
+  trackWord(e, d, easy, Date.now(), { day: today(), drill, both });
   if (d === 'er' && easy) unlockRe(e, today());
   const L = S.vlog || (S.vlog = {}), now = Date.now(), old = now - 60 * DAY;
   for (const k in L) if (+k < old) delete L[k];
@@ -44,11 +45,10 @@ function answer(en, d, easy, drill) {
 
 /* ---------- экраны ---------- */
 /* итог сессии: какие слова не угадал. Они остаются в «не угаданных» до «гонять» */
-const missHtml = (list, m) => list.length ? `<h3>Не угадал: ${list.length}</h3><table class="ex">${list.map(en => { const w = m.get(en) || { en, ru: '' }; return `<tr><td><b>${esc(w.en)}</b></td><td>${esc(w.ru)}</td></tr>`; }).join('')}</table><p class="mute">Они в «Гонять не угаданные» в меню слов. Уйдут оттуда после ${MISS_OUT} «угадал» подряд в этом режиме.</p>` : '';
-const ST = { new: ['новое', ''], learning: ['учу', 'mid'], rest: ['на отдыхе', 'ok'], learned: ['выучено', 'ok'] };
+const missHtml = (list, m) => list.length ? `<h3>Не угадал: ${list.length}</h3><table class="ex">${list.map(en => { const w = m.get(en) || { en, ru: '' }; return `<tr><td><b>${esc(w.en)}</b></td><td>${esc(w.ru)}</td></tr>`; }).join('')}</table><p class="mute">Они ждут в «Не угаданные» на «Тренировке». Уйдут оттуда после ${MISS_OUT} «угадал» подряд в этом режиме.</p>` : '';
 const cr = last => crumbs(['#/', 'Главная'], last ? ['#/vocab', 'Слова'] : 'Слова', ...(last ? [last] : []));
 /* ---------- вкладки раздела «Слова» ---------- */
-export const vtabs = on => `<nav class="vtabs">${[['vocab', 'Тренировка'], ['vocab/play', 'Игры'], ['vocab/sets', 'Коллекции'], ['words', 'Словарь']].map(([h, t]) => `<a href="#/${h}" class="${on === h ? 'on' : ''}">${t}</a>`).join('')}</nav>`;
+export const vtabs = on => `<nav class="vtabs">${[['vocab', 'Тренировка'], ['vocab/play', 'Игры'], ['words', 'Словарь']].map(([h, t]) => `<a href="#/${h}" class="${on === h ? 'on' : ''}">${t}</a>`).join('')}</nav>`;
 
 /* ---------- коллекции: день, неделя, месяц, тема, всё ---------- */
 const enrolled = () => { const v = V(); return [...wordMap().values()].filter(w => v[w.en]); };
@@ -71,55 +71,62 @@ export function monthBanner() {
   const k = monthDue(); if (!k) return '';
   return `<div class="rule warn"><b>Повтор месяца: ${KIND.month(k)}</b>, ${plural(setWords('month', k).length, 'слово', 'слова', 'слов')}. Один раз прогони все слова и фразы месяца карточками. <a class="btn sm" href="#/vocab/set/month/${k}" style="margin-left:6px">Гонять</a></div>`;
 }
-function sets() {
-  enrollWords(); const v = V(), ws = enrolled(), C = collections(ws), ph = new Set(ws.filter(w => w.ph).map(w => w.en));
-  const row = (kind, key, ens, title) => { const hold = ens.filter(en => ['rest', 'learned'].includes(status(v[en]))).length, p = ens.filter(en => ph.has(en)).length;
-    return `<a class="row" href="#/vocab/set/${kind}/${encodeURIComponent(key)}"><span class="num">${ens.length}</span><span><b>${esc(title || KIND[kind](key))}</b><small>держится ${hold} из ${ens.length}${p ? ` · фраз ${p}` : ''}${kind === 'month' && (S.vmonth || {})[key] ? ` · повтор месяца сделан: ${S.vmonth[key].ok} из ${S.vmonth[key].n}` : ''}</small></span><span class="badge">Гонять →</span></a>`; };
-  const block = (h, kind, n) => { const e = [...C[kind]].slice(0, n); return e.length ? `<h2>${h}</h2><div class="list">${e.map(([k, ens]) => row(kind, k, ens)).join('')}</div>` : ''; };
-  show(`${vtabs('vocab/sets')}<h1>Коллекции</h1>${monthBanner()}
-  <p class="mute">Гоняй любой набор карточками сколько хочешь: слово уходит из прогона после двух «угадал» подряд. Засчитывается первый ответ слова за день, как в тренировке. Раз в месяц, в первые 7 дней, прогони все слова прошлого месяца.</p>
-  ${ws.length ? `<div class="rule vrand"><b>Случайные.</b> Перемешать все слова и фразы и взять столько, сколько скажешь:
-    <span class="vrrow"><input class="inp" id="rn" type="number" min="1" max="${ws.length}" inputmode="numeric" value="${Math.min(S.vrand || 20, ws.length)}"><span class="mute">из ${ws.length}</span>${[10, 20, 30].map(n => `<button class="btn sm alt" data-rn="${n}">${n}</button>`).join('')}<button class="btn sm" id="rgo">Гонять</button></span></div>
-  ${dirBar()}<div class="list">${row('all', 'все', ws.map(w => w.en))}</div>` : '<p>Пока пусто: слова появятся с модулем дня.</p>'}
-  ${block('Месяцы', 'month', 24)}${block('Недели', 'week', 8)}${block('Дни', 'day', 14)}${block('Темы', 'tag', 99)}`, cr('коллекции'));
-  wireDir(sets);
-  const rn = document.getElementById('rn'); if (!rn) return;
-  const go = () => { const n = Math.max(1, Math.min(ws.length, Math.floor(+rn.value) || 20)); S.vrand = n; save(); location.hash = '#/vocab/set/rand/' + n; };
+/* «Свой набор»: направление, случайные, всё, месяцы и недели; дни и темы свёрнуты */
+let setOpen = false;
+function setHtml() {
+  const v = V(), ws = enrolled(), C = collections(ws), ph = new Set(ws.filter(w => w.ph).map(w => w.en));
+  const row = (kind, key, ens) => { const hold = ens.filter(en => ['rest', 'learned'].includes(status(v[en]))).length, p = ens.filter(en => ph.has(en)).length;
+    return `<a class="row" href="#/vocab/set/${kind}/${encodeURIComponent(key)}"><span class="num">${ens.length}</span><span><b>${esc(KIND[kind](key))}</b><small>держится ${hold} из ${ens.length}${p ? ` · фраз ${p}` : ''}${kind === 'month' && (S.vmonth || {})[key] ? ` · повтор месяца сделан: ${S.vmonth[key].ok} из ${S.vmonth[key].n}` : ''}</small></span><span class="badge">Гонять →</span></a>`; };
+  const rows = (kind, n) => [...C[kind]].slice(0, n).map(([k, ens]) => row(kind, k, ens)).join('');
+  const more = (t, kind, n) => C[kind].size ? `<details><summary>${t}</summary><div class="list">${rows(kind, n)}</div></details>` : '';
+  return `<details class="wkd vset" id="vset" ${setOpen ? 'open' : ''}><summary><b>Свой набор</b> <span class="mute">· случайные, неделя, месяц, тема</span></summary>
+    <p class="mute">Гоняй сколько хочешь: слово уходит из прогона после двух «угадал» подряд.</p>
+    ${dirBar()}
+    <div class="vrrow"><span class="mute">Случайные:</span><input class="inp" id="rn" type="number" min="1" max="${ws.length}" inputmode="numeric" aria-label="Сколько случайных слов" value="${Math.min(S.vrand || 20, ws.length)}"><span class="mute">из ${ws.length}</span><button class="btn sm" id="rgo">Гонять</button></div>
+    <div class="list">${row('all', 'все', ws.map(w => w.en))}${rows('month', 24)}${rows('week', 8)}</div>
+    ${more('По дням', 'day', 14)}${more('По темам', 'tag', 99)}</details>`;
+}
+function wireSet() {
+  const box = document.getElementById('vset'); if (!box) return;
+  box.ontoggle = () => { setOpen = box.open; };
+  document.querySelectorAll('[data-vd]').forEach(b => b.onclick = () => { S.vdir = b.dataset.vd; save(); rerender(); });
+  const rn = document.getElementById('rn'), max = +rn.max;
+  const go = () => { const n = Math.max(1, Math.min(max, Math.floor(+rn.value) || 20)); S.vrand = n; save(); location.hash = '#/vocab/set/rand/' + n; };
   document.getElementById('rgo').onclick = go;
   rn.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); go(); } };
-  document.querySelectorAll('[data-rn]').forEach(b => b.onclick = () => { rn.value = b.dataset.rn; go(); });
 }
+/* старый адрес #/vocab/sets и «К наборам» после прогона: «Тренировка» с открытым «Своим набором» */
+function sets() { setOpen = true; home(); }
 
-/* направление для «гонять» (не угаданные, трудные, коллекции, случайные); дневная норма всегда вперемешку */
+/* направление для «гонять» (не угаданные, трудные, свой набор); дневная норма всегда вперемешку */
 const VDIR_T = { mix: 'Вперемешку', er: 'Англ → рус', re: 'Рус → англ' };
 const vdir = () => VDIRS.includes(S.vdir) ? S.vdir : 'mix';
-const dirBar = () => `<div class="vrrow vdir"><span class="mute">Направление, кроме нормы на сегодня:</span>${VDIRS.map(k => `<button class="btn sm ${vdir() === k ? '' : 'alt'}" data-vd="${k}" aria-pressed="${vdir() === k}">${VDIR_T[k]}</button>`).join('')}</div>`;
-const wireDir = redraw => document.querySelectorAll('[data-vd]').forEach(b => b.onclick = () => { S.vdir = b.dataset.vd; save(); redraw(); });
+const dirBar = () => `<div class="vrrow vdir"><span class="mute">Направление:</span>${VDIRS.map(k => `<button class="btn sm ${vdir() === k ? '' : 'alt'}" data-vd="${k}" aria-pressed="${vdir() === k}">${VDIR_T[k]}</button>`).join('')}</div>`;
 
 function counts() {
   const v = V(), all = Object.keys(v).filter(en => wordMap().has(en)), by = s => all.filter(en => status(v[en]) === s).length;
-  return { all: all.length, due: norm().length, wait: waiting(), miss: live(missedList(v)).length, hard: live(hardList(v)).length, rest: by('rest'), learned: by('learned'), learning: by('learning'), fresh: by('new') };
+  return { all: all.length, due: norm().length, miss: live(missedList(v)).length, hard: live(hardList(v)).length, rest: by('rest'), learned: by('learned'), learning: by('learning'), fresh: by('new') };
 }
+/* одна строка счёта, одинаковая на «Тренировке» и в «Словаре» */
+export function statLine() { const c = counts(); return `<p class="mute vstat">Всего <b>${c.all}</b> · учу <b>${c.learning + c.fresh}</b> · на отдыхе <b>${c.rest}</b> · выучено <b>${c.learned}</b></p>`; }
 function home() {
-  enrollWords(); const c = counts();
+  enrollWords(); const c = counts(), d = vdir();
   show(`${vtabs('vocab')}<h1>Тренировка</h1>${monthBanner()}
-  <p class="mute">Каждое слово в двух направлениях. Фраза дня только в «узнаю». <b>Узнаю</b>: видишь английское, вспоминаешь перевод. <b>Пишу</b>: видишь русское, пишешь английское; открывается после первого «легко» в «узнаю». ${STREAK} раза подряд «легко» в разные дни → слово уходит на отдых на 14 дней, потом на 45, потом считается выученным. Промах возвращает его в начало.</p>
-  <div class="kpis">
-    <div class="kpi"><small class="mute">На сегодня</small><b>${c.due}</b><small class="mute">норма ${NORM}${c.wait ? `, ещё ${c.wait} ждут` : ''}</small></div>
-    <div class="kpi"><small class="mute">Не угаданные</small><b>${c.miss}</b><small class="mute">гонять сколько хочешь</small></div>
-    <div class="kpi"><small class="mute">Учу · на отдыхе</small><b>${c.learning + c.fresh} · ${c.rest}</b><small class="mute">из ${c.all} слов</small></div>
-    <div class="kpi"><small class="mute">Выучено</small><b>${c.learned}</b><small class="mute">держится полгода</small></div>
-  </div>
-  <div class="btns">${c.due ? `<a class="btn" href="#/vocab/go">Начать: ${c.due}</a>` : '<span class="badge ok">норма на сегодня сделана</span>'}
-    ${c.miss ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные: ${c.miss}</a>` : ''}${c.hard ? `<a class="btn alt" href="#/vocab/hard">Трудные: ${c.hard}</a>` : ''}<a class="btn alt" href="#/vocab/sets">Коллекции</a><a class="btn alt" href="#/vocab/all">Все слова</a></div>
-  ${dirBar()}
-  <p class="mute">Слово уходит из «не угаданных» после ${MISS_OUT} «угадал» подряд. В день промаха считаются только ответы в «Гонять не угаданные» и «Трудные», потом — в любом режиме. Засчитывается первый ответ слова за день. «Гонять» можно сколько угодно: до завтра сроки от этого не сдвинутся, но память закрепится. Своё слово из книги или видео добавь в модуле дня или во вкладке <a href="#/words">Словарь</a>.</p>`, cr());
-  wireDir(home);
+  <div class="btns">${c.due ? `<a class="btn" href="#/vocab/go">Начать: ${c.due}</a>` : '<span class="badge ok">✓ норма на сегодня сделана</span>'}
+    ${c.miss ? `<a class="btn alt" href="#/vocab/miss">Не угаданные: ${c.miss}</a>` : ''}${c.hard ? `<a class="btn alt" href="#/vocab/hard">Трудные: ${c.hard}</a>` : ''}</div>
+  ${d !== 'mix' && (c.miss || c.hard) ? `<p class="mute">«Не угаданные» и «Трудные» сейчас идут ${VDIR_T[d].toLowerCase()}. Поменять можно в «Своём наборе».</p>` : ''}
+  ${statLine()}
+  ${c.all ? setHtml() : '<p>Пока пусто: слова появятся с модулем дня.</p>'}
+  <details><summary>Как это работает</summary>
+    <p><b>Узнаю</b>: видишь английское, вспоминаешь перевод. <b>Пишу</b>: видишь русское, пишешь английское. «Пишу» открывается после первого «угадал» в «узнаю». У фраз дня «пишу» нет.</p>
+    <p><b>Отдых.</b> ${STREAK} раза подряд «угадал» в разные дни, и слово отдыхает 14 дней, потом 45, потом считается выученным. Промах возвращает его в начало. За день засчитывается только первый ответ.</p>
+    <p><b>Не угаданные.</b> Слово уходит отсюда после ${MISS_OUT} «угадал» подряд. В день промаха считаются только ответы в «Не угаданных» и «Трудных», потом в любом режиме. Трудные: 3 промаха и больше за всё время.</p></details>`, cr());
+  wireSet();
 }
 
 const MODE = {
   go: { t: 'Норма на сегодня', need: 1, list: norm },
-  miss: { t: 'Не угаданные', need: 2, list: () => missedList(V()) },
+  miss: { t: 'Не угаданные', need: MISS_OUT, list: () => missedList(V()) },
   hard: { t: 'Трудные', need: 2, list: () => hardList(V()) },
 };
 /* сессия карточками: тап или Enter переворачивает, после переворота свайп вправо = угадал, влево = не угадал.
@@ -133,17 +140,18 @@ function run(mode, kind, key) {
     list: () => kind === 'rand' ? pickRandom(enrolled().map(w => w.en), +key).map(en => ({ en, d: V()[en].re ? 're' : 'er' }))
       : setWords(kind, key).flatMap(en => [{ en, d: 'er' }, ...(V()[en].re ? [{ en, d: 're' }] : [])]) } : MODE[mode];
   const items = shuffle(live(withDir(M.list(), mode === 'go' ? 'mix' : vdir()))), ses = session(items, M.need), tot = [0, 0], ups = [];
+  const dir = mode === 'go' ? 'mix' : vdir(), drill = mode === 'miss' || mode === 'hard';
   if (!items.length) return mode === 'set' ? sets() : home();
   const firstTry = new Map(), log = []; // первый ответ карточки в этом прогоне — для итога повтора месяца
   const crumb = cr(M.t);
   function next() {
-    document.onkeydown = null;
+    document.onkeydown = null; refreshNav();
     const c = ses.next();
     if (!c) {
       let mres = '';
       if (M.month) { const ok = [...firstTry.values()].filter(Boolean).length; (S.vmonth || (S.vmonth = {}))[M.month] = { t: Date.now(), ok, n: firstTry.size }; save(); mres = `<div class="why ok"><b class="h">Повтор месяца засчитан</b>С первого раза: ${ok} из ${firstTry.size}.</div>`; }
       show(`<h1>${M.t}: готово</h1>${mres}<p class="mute">Ответов: ${ses.answers()}. Угадал ${tot[1]} · не угадал ${tot[0]}.${ups.length ? ` Ушли на отдых или выучены: <b>${ups.map(esc).join(', ')}</b>.` : ''}</p>${missHtml(sessionMisses(log), m)}
-        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${mode === 'go' && waiting() ? `<button class="btn alt" id="more">Есть силы: ещё ${Math.min(MORE, waiting())}</button>` : ''}${kind === 'rand' ? `<button class="btn alt" id="again">Ещё ${key} случайных</button>` : ''}${mode === 'set' ? '<a class="btn alt" href="#/vocab/sets">К коллекциям</a>' : ''}${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Гонять не угаданные</a>` : ''}</div>`, crumb);
+        <div class="btns"><a class="btn" href="#/vocab">К словам</a>${mode === 'go' && waiting() ? `<button class="btn alt" id="more">Есть силы: ещё ${Math.min(MORE, waiting())}</button>` : ''}${kind === 'rand' ? `<button class="btn alt" id="again">Ещё ${key} случайных</button>` : ''}${mode === 'set' ? '<a class="btn alt" href="#/vocab/sets">К наборам</a>' : ''}${live(missedList(V())).length && mode !== 'miss' ? `<a class="btn alt" href="#/vocab/miss">Не угаданные</a>` : ''}</div>`, crumb);
       const ag = document.getElementById('again'); if (ag) ag.onclick = () => run(mode, kind, key);
       const mb = document.getElementById('more'); if (mb) mb.onclick = () => { extra += MORE; run('go'); };
       return;
@@ -164,28 +172,28 @@ function run(mode, kind, key) {
     if (!re) say(w.en);
     const card = document.getElementById('vc'), back = document.getElementById('vback'), vb = document.getElementById('vb'), inp = document.getElementById('vi');
     const ovOk = card.querySelector('.vov.ok'), ovNo = card.querySelector('.vov.no');
-    let flipped = false, committing = false;
+    let flipped = false, committing = false, hint = null; // hint — оценка сайта, её принимает Enter
     requestAnimationFrame(() => requestAnimationFrame(() => card.classList.remove('enter')));
     if (inp) inp.focus();
 
     const flip = () => {
       if (flipped) return; flipped = true;
-      const v = inp ? inp.value.trim() : '', ok = typed && check(v, w);
+      const v = inp ? inp.value.trim() : '', ok = typed && check(v, w); hint = suggest(typed, ok);
       if (inp) { inp.disabled = true; inp.blur(); } if (re) say(w.en);
       back.className = `vf vback${typed ? (ok ? ' ok' : ' bad') : ''}`;
       back.innerHTML = `<small class="mute">${re ? (ok ? 'Верно' : 'Ответ') : esc(w.en)}</small>
         <p class="vword${w.ph ? ' ph' : ''}">${re ? (v && !ok ? diff(v, w.en) : esc(w.en)) : esc(w.ru)}</p>${posLabel(w) ? `<small class="vpos">${posLabel(w)}</small>` : ''}${re ? `<span>${sayBtns(w.en)}</span>` : ''}
         ${w.ex ? `<p class="vex">${esc(w.ex)}</p>` : ''}
-        <small class="mute vtip">${typed && v && !ok ? 'Опечатка в одну букву, а слово знал? Тогда честно «угадал». ' : ''}→ угадал · ← не угадал</small>`;
+        <small class="mute vtip">${typed && v && !ok ? 'Опечатка в одну букву, а слово знал? Тогда нажми →. ' : ''}${typed ? `Enter: ${ok ? 'угадал' : 'не угадал'} · ` : ''}→ угадал · ← не угадал</small>`;
       wireCommon(back);
       card.classList.add('flipped');
-      vb.innerHTML = `<button class="btn alt g" data-g="0">← Не угадал</button><button class="btn g" data-g="1">Угадал →</button>`;
+      vb.innerHTML = `<button class="btn ${hint === 0 ? '' : 'alt '}g" data-g="0">← Не угадал</button><button class="btn ${hint === 1 ? '' : 'alt '}g" data-g="1">Угадал →</button>`;
       vb.querySelectorAll('.g').forEach(b => b.onclick = () => commit(b.dataset.g === '1'));
     };
     const commit = easy => {
       if (!flipped || committing) return; committing = true;
       document.onkeydown = null;
-      const r = answer(c.en, c.d, easy, mode === 'miss' || mode === 'hard'); log.push({ en: c.en, easy }); tot[easy ? 1 : 0]++; const fk = c.en + '|' + c.d; if (!firstTry.has(fk)) firstTry.set(fk, easy); if (r.up) ups.push(w.en); ses.answer(easy);
+      const r = answer(c.en, c.d, easy, drill, dir !== 'mix'); log.push({ en: c.en, easy }); tot[easy ? 1 : 0]++; const fk = c.en + '|' + c.d; if (!firstTry.has(fk)) firstTry.set(fk, easy); if (r.up) ups.push(w.en); ses.answer(easy);
       if (navigator.vibrate) try { navigator.vibrate(easy ? 12 : 20); } catch (e) { /* нет вибро */ }
       const ms = reduced() ? 0 : FLY_MS;
       card.classList.add('fly', easy ? 'go-ok' : 'go-no');
@@ -227,6 +235,7 @@ function run(mode, kind, key) {
         if (!document.body.contains(card)) { document.onkeydown = null; return; }
         if (e.target === inp && !flipped) return;
         if (!flipped && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); flip(); }
+        else if (flipped && e.key === 'Enter' && hint !== null && !e.repeat && !(e.target.closest && e.target.closest('button,a'))) { e.preventDefault(); commit(hint === 1); }
         else if (flipped && (e.key === 'ArrowRight' || e.key === '2')) { e.preventDefault(); commit(true); }
         else if (flipped && (e.key === 'ArrowLeft' || e.key === '1')) { e.preventDefault(); commit(false); }
       };
@@ -235,11 +244,12 @@ function run(mode, kind, key) {
   next();
 }
 
-function all() {
-  enrollWords(); const v = V(), rows = [...wordMap().values()].filter(w => v[w.en]).sort((a, b) => (v[b.en].t || 0) - (v[a.en].t || 0));
-  const dir = r => !r ? '<span class="mute">закрыто</span>' : !r.n ? 'новое' : r.lv === 0 ? `учу ${r.k}/${STREAK}` : r.lv === 3 ? 'выучено' : `отдых до ${dayName(iso(new Date(r.due)))}`;
-  show(`<h1>Все слова</h1><p class="mute">Всего ${rows.length}. Узнаю / пишу, сколько раз не угадал.</p><table class="ex">${rows.map(w => { const e = v[w.en], [t, c] = ST[status(e)];
-    return `<tr><td><b>${esc(w.en)}</b><small class="mute">${posLabel(w) ? posLabel(w) + ' · ' : ''}${esc(w.ru)} · ${esc(w.src || '')}</small></td><td style="white-space:nowrap"><small>${dir(e.er)} · ${dir(e.re)}${(e.er.l || 0) + ((e.re || {}).l || 0) ? ` · промахов ${(e.er.l || 0) + ((e.re || {}).l || 0)}` : ''}</small></td><td style="width:1%"><span class="pill ${c}">${t}</span></td></tr>`; }).join('')}</table>`, cr('все слова'));
+/* строки «Словаря»: все слова тренажёра, свежие сверху, со статусом и сроками обоих направлений */
+const ST = { new: ['новое', ''], learning: ['учу', 'mid'], rest: ['на отдыхе', 'ok'], learned: ['выучено', 'ok'] };
+export function wordRows() {
+  enrollWords(); const v = V(), dir = r => !r ? 'закрыто' : !r.n ? 'новое' : r.lv === 0 ? `${r.k} из ${STREAK}` : r.lv === 3 ? 'выучено' : `отдых до ${dayName(iso(new Date(r.due)))}`;
+  return enrolled().sort((a, b) => (v[b.en].t || 0) - (v[a.en].t || 0)).map(w => { const e = v[w.en], [t, c] = ST[status(e)], l = (e.er.l || 0) + ((e.re || {}).l || 0);
+    return `<tr><td><b>${esc(w.en)}</b><small class="mute">${posLabel(w) ? posLabel(w) + ' · ' : ''}${esc(w.ru)}${w.src ? ' · ' + esc(w.src) : ''}</small></td><td style="width:1%;white-space:nowrap"><small class="mute">${t === ST.new[0] ? '' : `узнаю: ${dir(e.er)}${e.p ? '' : ` · пишу: ${dir(e.re)}`}${l ? ` · промахов ${l}` : ''}`}</small></td><td style="width:1%;white-space:nowrap"><span class="pill ${c}">${t}</span>${w.own ? ` <button class="ico" data-del="${esc(w.en)}" title="Удалить своё слово" aria-label="Удалить своё слово">✕</button>` : ''}</td></tr>`; });
 }
 
 /* ---------- игры (games.js) ---------- */
@@ -247,7 +257,7 @@ export const enrolledWords = () => { enrollWords(); return enrolled(); };
 /* ответ в игре: сроки повторов не двигает, но промах ставит слово в «не угаданные», а угадывание помогает выйти.
    d: er — узнал английское, re — вспомнил английское сам (если «пишу» ещё закрыт, считаем в er) */
 export function gameMark(en, d, ok) {
-  const e = V()[en]; if (!e) return; const r = e[d] || e.er; track(r, ok, Date.now(), { day: today(), drill: false }); save();
+  const e = V()[en]; if (!e) return; trackWord(e, d, ok, Date.now(), { day: today(), drill: false }); save();
 }
 /* итог игры в журнал: S.games.log[время] = {m, n, miss: [en]}; рекорд — S.games.best[m]. Журнал хранится 60 дней */
 export function gameLog(m, n, miss) {
@@ -282,7 +292,7 @@ export function vocabReport(from) {
 export function register() {
   route(/^vocab$/, home);
   route(/^vocab\/(go|miss|hard)$/, run);
-  route(/^vocab\/all$/, all);
+  route(/^vocab\/all$/, () => redirect('#/words')); // список переехал в «Словарь»
   route(/^vocab\/sets$/, sets);
   route(/^vocab\/set\/(day|week|month|tag|all|rand)\/(.+)$/, (k, key) => run('set', k, key));
 }

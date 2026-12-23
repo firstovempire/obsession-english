@@ -379,7 +379,7 @@ html:has(.vstage),body:has(.vstage){overflow-x:clip}
 .vbtns{margin-top:14px}.vbtns #vr{grid-column:span 2}
 @media(max-width:520px){.vcard{height:min(62vh,380px)}}
 @media(prefers-reduced-motion:reduce){.vcard,.vin{transition:none!important}}
-/* раздел «Слова»: вкладки Тренировка · Коллекции · Словарь; фраза на карточке мельче слова */
+/* раздел «Слова»: вкладки Тренировка · Игры · Словарь; фраза на карточке мельче слова */
 .vtabs{display:flex;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--line);overflow-x:auto}
 .vtabs a{padding:8px 14px 10px;text-decoration:none;color:var(--mute);font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
 .vtabs a.on{color:var(--ink);border-bottom-color:var(--a)}
@@ -415,3 +415,4 @@ html:has(.vstage),body:has(.vstage){overflow-x:clip}
 .btns.g2 .gno,.btns.g2 .gyes{font-size:18px;padding:14px}
 @media(max-width:520px){.gi{font-size:15px;padding:10px 6px}.gsent{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.gshake,.gl.bad{animation:none}.gl.ok{transition:none}}
+.vstat{margin:0 0 14px}.vset .vrrow{margin:10px 0}.vset .list{margin:14px 0}

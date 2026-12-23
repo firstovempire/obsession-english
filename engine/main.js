@@ -24,7 +24,7 @@ function todayPage() {
   <div class="list">
   ${last ? `<a class="row" href="#/day/${last.id}"><span class="num">☀</span><span><b>${dayName(last.date)} · ${esc(last.title)}</b><small>${esc(last.focus)}</small></span>${days.badge(last.id)}</a>` : ''}
   <a class="row" href="#/review"><span class="num">↻</span><span><b>Повторение фраз</b><small>Каждый день первым делом, до ${srs.CAP} фраз ≈ 10 минут</small></span><span class="badge ${due ? '' : 'ok'}">${due ? 'на сегодня: ' + due : 'норма сделана'}</span></a>
-  <a class="row" href="#/vocab"><span class="num">⇄</span><span><b>Слова</b><small>Карточки со свайпом ≈ 10 минут · коллекции дня, недели, месяца, тем · словарь и тест</small></span><span class="badge ${vdue ? '' : 'ok'}">${vdue ? 'на сегодня: ' + vdue : 'норма сделана'}</span></a>
+  <a class="row" href="#/vocab"><span class="num">⇄</span><span><b>Слова</b><small>Карточки со свайпом ≈ 10 минут · игры · свой набор · словарь и тест</small></span><span class="badge ${vdue ? '' : 'ok'}">${vdue ? 'на сегодня: ' + vdue : 'норма сделана'}</span></a>
   <a class="row" href="#/progress"><span class="num">↗</span><span><b>Мой прогресс</b><small>Ошибки, точность перевода, фразы, срезы</small></span><span class="badge ${errs ? '' : 'ok'}">активных ошибок: ${errs}</span></a>
   </div>`, '');
   method.wirePlan();

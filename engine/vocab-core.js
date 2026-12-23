@@ -41,6 +41,17 @@ export function track(rec, easy, now, opt) {
   if (opt && !opt.drill && rec.miss >= opt.day) return;
   rec.hit = (rec.hit || 0) + 1; if (rec.hit >= MISS_OUT) delete rec.out;
 }
+/* Ответ в слове целиком. both — направление выбрал ученик («Свой набор»): тогда «угадал» помогает выйти из «не угаданных»
+   и второму направлению, иначе слово, промах которого в другом направлении, не ушло бы никогда.
+   Фраза без «пишу» (entry.p) отвечает за «узнаю» и в прогоне «рус → англ» */
+export function trackWord(entry, d, easy, now, opt = {}) {
+  const rec = entry[d] || entry.er; track(rec, easy, now, opt);
+  if (!easy || !opt.both) return;
+  const other = DIRS.map(x => entry[x]).find(r => r && r !== rec);
+  if (other && inMissed(other)) track(other, true, now, opt);
+}
+/* что сайт предлагает после переворота: 1 угадал, 0 не угадал, null — слово не писали, решает ученик */
+export const suggest = (typed, ok) => (typed ? (ok ? 1 : 0) : null);
 /* промахи сессии для экрана «готово»: ответы [{en, easy}] → слова без повторов в порядке первого промаха */
 export const sessionMisses = answers => [...new Set(answers.filter(a => !a.easy).map(a => a.en))];
 /* запись без hit заведена до track: в списке, как раньше, если был промах и слово ещё не на отдыхе */
@@ -106,10 +117,10 @@ export function normQueue(V, dayStart, size = NORM, keep = () => true, latest = 
 export const missedList = V => recs(V, inMissed).sort((a, b) => b.r.miss - a.r.miss).map(({ en, d }) => ({ en, d }));
 /* трудные: 3 промаха и больше за всё время */
 export const hardList = V => recs(V, r => r.l >= 3).sort((a, b) => b.r.l - a.r.l).map(({ en, d }) => ({ en, d }));
-/* статус слова целиком: знаю = вспоминаю сам (re) и это уже держится (ступень ≥ 1) */
+/* статус слова целиком: знаю = вспоминаю сам (re) и это уже держится (ступень ≥ 1). У фразы (entry.p) «пишу» нет, хватает «узнаю» */
 export function status(e) {
   if (!e || !e.er || isNew(e.er)) return 'new';
-  const lv = Math.min(e.er.lv, e.re ? e.re.lv : 0);
+  const lv = e.p ? e.er.lv : Math.min(e.er.lv, e.re ? e.re.lv : 0);
   return lv >= 3 ? 'learned' : lv >= 1 ? 'rest' : 'learning';
 }
 export const isKnown = e => !!(e && e.re && e.re.lv >= 1);

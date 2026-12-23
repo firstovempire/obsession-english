@@ -102,6 +102,8 @@ export const go = h => { if (location.hash === h) render(); else location.hash =
 export const rerender = () => render(true);
 let navHook = () => {};
 export const setNavHook = f => { navHook = f; };
+/* обновить счётчики в меню без перехода на другую страницу */
+export const refreshNav = () => navHook(location.hash.replace(/^#\/?/, ''));
 /* «Назад» = туда, откуда пришёл: каждая запись истории помнит свою глубину внутри сайта (d) и прокрутку (y).
    d > 0 → history.back(); d = 0 (открыл по ссылке снаружи) → на уровень выше по адресу. */
 let curD = -1, curHash = '', yTimer = 0, pendD = null;
