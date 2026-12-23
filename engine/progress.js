@@ -33,14 +33,14 @@ export function goalsData(G = GOALS, now = new Date()) {
 }
 export function goalsHtml() {
   const g = goalsData(); if (!g) return '';
-  return `<section class="goals"><div class="gh"><b>${esc(g.G.title)}</b><a class="mute" href="#/progress">отчёт словами →</a></div>
+  return `<section class="goals"><div class="gh"><b>${esc(g.G.title)}</b><a class="mute" href="#/progress/words">отчёт словами →</a></div>
     ${g.over ? '<p class="mute">Неделя закончилась. Итоги и новые цели будут в отчёте словами после самоанализа.</p>' : ''}
     ${g.items.map(it => `<div class="grow ${it.ok ? 'ok' : it.bad ? 'bad' : ''}"><span class="gt">${esc(it.t)}</span><span class="gv"><b>${it.val}</b> <small class="mute">цель ${it.goal}</small></span><span class="gbar"><i style="width:${Math.round(it.ratio * 100)}%"></i></span><small class="gs mute">${it.ok ? '✓ взято · ' : ''}${esc(it.sub)}</small></div>`).join('')}</section>`;
 }
 
 const fig = (cap, note, svg) => `<figure class="cfig"><figcaption>${cap}${note ? ` <small class="mute">${note}</small>` : ''}</figcaption>${svg}</figure>`;
 
-function progress() {
+function progress(openWords) {
   const rows = reportRows('9999', factMin), cur = rows[rows.length - 1];
   const m = cardMap(), all = active(), learned = all.filter(k => S.srs[k].b >= LEARNED), fresh = all.filter(k => !S.srs[k].n);
   const hard = hardCards().map(x => x.k), wk7 = srsStats(Date.now() - 7 * 864e5), rec = wk7.cards ? Math.round((wk7.cnt[2] + wk7.cnt[3]) / wk7.cards * 100) : null;
@@ -50,14 +50,14 @@ function progress() {
 
 
   const notes = (NOTES || []).slice().sort((a, b) => a.date < b.date ? 1 : -1), note = notes[0];
-  const words = note ? `<section class="words"><h2>Отчёт словами <small class="mute">· ${dayName(note.date)} · ${esc(note.title)}</small></h2>${note.html}
-    ${notes.length > 1 ? `<details><summary>Прошлые отчёты (${notes.length - 1})</summary>${notes.slice(1).map(n => `<h3>${dayName(n.date)} · ${esc(n.title)}</h3>${n.html}`).join('')}</details>` : ''}</section>` : '';
+  const words = note ? `<details class="wkd words" id="words"${openWords ? ' open' : ''}><summary><b>Отчёт словами</b> <span class="mute">· ${dayName(note.date)} · ${esc(note.title)}</span></summary>${note.html}
+    ${notes.length > 1 ? `<details><summary>Прошлые отчёты (${notes.length - 1})</summary>${notes.slice(1).map(n => `<h3>${dayName(n.date)} · ${esc(n.title)}</h3>${n.html}`).join('')}</details>` : ''}</details>` : '';
   const col = (k, t, empty) => { const l = byS(k); return `<div class="ecol"><h3>${t} <span class="mute">${l.length}</span></h3>${l.length ? errorList(l, dates, train) : `<p class="mute">${empty}</p>`}</div>`; };
 
   show(`<h1>Мой прогресс</h1>
-  ${words}
   <h2>Последний отчёт</h2>
   ${rows.length ? headline(rows) + stats(rows, true) : '<p class="mute">Цифры появятся после первого отчёта.</p>'}
+  ${words}
 
   ${rows.length ? `<h2>Динамика по отчётам</h2>
   <div class="charts2">
@@ -94,5 +94,6 @@ function progress() {
   <li><b>Перевод с первой попытки растёт:</b> цель сейчас ${TARGET_TR}%, дальше 70% и выше на новых темах.</li>
   <li><b>Срезы раз в месяц:</b> меньше ошибок на 100 слов, длиннее текст за те же 2 минуты.</li></ol></details>`,
     crumbs(['#/', 'Главная'], 'Прогресс'));
+  if (openWords && note) document.getElementById('words').scrollIntoView();
 }
-export function register() { route(/^progress$/, progress); }
+export function register() { route(/^progress$/, () => progress(false)); route(/^progress\/words$/, () => progress(true)); }

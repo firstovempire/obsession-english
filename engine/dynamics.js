@@ -4,7 +4,7 @@
    Стиль: минимум рамок и цвета. Цвет только там, где он что-то значит (лучше / хуже, ошибка была / чисто).
    Данные: me/progress.js (DAILY и ERRORS веду я после каждого отчёта) + время из виджета плана. */
 import { esc, dayName } from './core.js';
-import { ERRORS, DAILY } from '../me/progress.js';
+import { ERRORS, DAILY, GOALS } from '../me/progress.js';
 
 /* состояние ошибки на дату (включая тексты этого дня 'ГГГГ-ММ-ДД.1') */
 export const errState = (e, upTo = '9999') => {
@@ -16,7 +16,8 @@ export const errState = (e, upTo = '9999') => {
 
 export const pct = r => r && r[1] ? Math.round(r[0] / r[1] * 100) : null;
 const short = d => +d.slice(8) + '.' + d.slice(5, 7);
-export const TARGET_TR = 60;   // цель недели по переводу с первой попытки, %
+/* цель по переводу с первой попытки, %: одна на весь сайт, из целей недели (GOALS) */
+export const TARGET_TR = (((GOALS || {}).items || []).find(x => x.k === 'tr') || {}).target || 50;
 export const PLAN_MIN = 90;    // дневной план, мин
 
 /* строки отчётов до даты (не включая её); минуты, если я их не вписал, берутся из виджета плана */
@@ -51,7 +52,7 @@ export function trend(rows, o) {
   const lastLab = lastI != null ? `<text x="${xc(lastI)}" y="${y(vals[lastI]) - 10}" class="vl">${vals[lastI]}${o.unit || ''}</text>` : '';
   const every = Math.ceil(n / 8); // подписи дат не чаще 8 на график
   const hits = rows.map((r, i) => { const v = vals[i], tip = `${short(r.date)}: ${v == null ? 'нет данных' : v + (o.unit || '')}${v != null && o.extra ? ' · ' + o.extra(r) : ''}`;
-    return `<g class="hit" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title><rect x="${xc(i) - step / 2}" y="${T}" width="${step}" height="${ih + B}"/>${i === lastI || v == null ? '' : `<text x="${xc(i)}" y="${Math.max(12, y(v) - 10)}" class="tip">${v}${o.unit || ''}</text>`}${i % every === 0 || i === n - 1 ? `<text x="${xc(i)}" y="${H - 6}" class="xl">${short(r.date)}</text>` : ''}</g>`; }).join('');
+    return `<g class="hit" tabindex="0" aria-label="${esc(tip)}"><title>${esc(tip)}</title><rect x="${xc(i) - step / 2}" y="${T}" width="${step}" height="${ih + B}"/>${i === lastI || v == null ? '' : `<text x="${xc(i)}" y="${Math.max(12, y(v) - 10)}" class="tip">${v}${o.unit || ''}</text>`}${(i % every === 0 && n - 1 - i >= every) || i === n - 1 ? `<text x="${xc(i)}" y="${H - 6}" class="xl">${short(r.date)}</text>` : ''}</g>`; }).join('');
   return `<svg viewBox="0 0 ${W} ${H}" class="trend" role="img" aria-label="${esc(o.title || '')}">${axis}${ref}${marks}${lastLab}${hits}</svg>`;
 }
 

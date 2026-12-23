@@ -1,5 +1,5 @@
 /* Грамматика: каталог по уровням, тема, теория модуля, тест, тренажёр автоматизма, экзамен. */
-import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, tag, cls, plain, loading, onLeave, dayName } from './core.js';
+import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, tag, cls, plain, loading, onLeave, dayName, plural } from './core.js';
 
 export const PASS = 85, MASTER = 3;
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -48,15 +48,15 @@ const G = (...p) => crumbs(['#/', 'Главная'], ['#/grammar', 'Грамма
 /* ---------- каталог ---------- */
 function catalog() {
   const lv = CAT.levels.filter(l => CAT.grammar.some(t => t.level === l));
-  show(`<h1>Грамматика</h1><p class="mute">Путь от A1 до B2. Серые темы появятся по плану, когда до них дойдём. В каждой теме: теория → тест (зачёт ${PASS}%) → тренажёр на скорость → экзамен.</p>` +
+  show(`<h1>Грамматика</h1><p class="mute">Путь от A1 до B2. Следующие темы откроются по плану. В каждой теме: теория → тест (зачёт ${PASS}%) → тренажёр на скорость → экзамен.</p>` +
     lv.map(l => {
-      const ts = CAT.grammar.filter(t => t.level === l), ready = ts.filter(t => t.ready).length;
+      const ts = CAT.grammar.filter(t => t.level === l), ready = ts.filter(t => t.ready).length, soon = ts.filter(t => !t.ready);
       return `<h2 class="lvl"><span class="lv">${l}</span> <span class="mute">готово тем: ${ready} из ${ts.length}</span></h2>` +
-        CAT.groups.filter(g => ts.some(t => t.group === g)).map(g => `<h3 class="grp">${g}</h3><div class="list">` + ts.filter(t => t.group === g).map(t => {
-          if (!t.ready) return `<div class="row soon"><span class="num">${CAT.grammar.indexOf(t) + 1}</span><span><b>${esc(t.title)}</b><small>скоро</small></span><span></span></div>`;
+        CAT.groups.filter(g => ts.some(t => t.ready && t.group === g)).map(g => `<h3 class="grp">${g}</h3><div class="list">` + ts.filter(t => t.ready && t.group === g).map(t => {
           const k = mastery(t), pass = t.modules.filter(m => modScore(t.id, m.id) >= PASS).length;
           return `<a class="row" href="#/g/${t.id}"><span class="num">${CAT.grammar.indexOf(t) + 1}</span><span><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></span><span class="badge ${k === t.total ? 'ok' : ''}">сдано ${pass}/${t.modules.length} · автомат ${k}/${t.total}</span></a>`;
-        }).join('') + '</div>').join('');
+        }).join('') + '</div>').join('') +
+        (soon.length ? `<details><summary>Скоро: ${plural(soon.length, 'тема', 'темы', 'тем')}</summary><div class="list">${soon.map(t => `<div class="row soon"><span class="num">${CAT.grammar.indexOf(t) + 1}</span><span><b>${esc(t.title)}</b><small>${esc(t.group)}</small></span><span></span></div>`).join('')}</div></details>` : '');
     }).join(''), G());
 }
 

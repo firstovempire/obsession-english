@@ -39,7 +39,7 @@ function settings() {
   <tr><td>Ответов в тестах</td><td>${n(S.tests.q)}</td></tr><tr><td>Модулей дня начато</td><td>${n(S.days)}</td></tr><tr><td>Карточек</td><td>${n(S.srs)}</td></tr></table>
   <div class="btns"><button class="btn" id="exp">⬇ Скачать прогресс</button><label class="btn alt" for="imp">Восстановить из файла</label><input type="file" id="imp" accept=".json,application/json" hidden></div>
   <p class="mute" id="msg" aria-live="polite"></p>
-  <h2>Перенос на другое устройство</h2><p class="mute">На старом: «Скачать прогресс» (или ⬇ в шапке). Перекинь файл на новое устройство (телефон, другой ПК). На новом: открой сайт и нажми «Восстановить из файла». Восстановление заменяет весь прогресс на этом устройстве.</p>`, '');
+  <h2>Перенос на другое устройство</h2><p class="mute">На старом: «Скачать прогресс» на этой странице. Перекинь файл на новое устройство (телефон, другой ПК). На новом: открой сайт и нажми «Восстановить из файла». Восстановление заменяет весь прогресс на этом устройстве.</p>`, '');
   const cm = document.getElementById('cmsg'), b = id => document.getElementById(id);
   if (b('cin')) b('cin').onclick = () => { cm.textContent = 'Открываю окно входа Google…'; cloudLogin().then(() => settings()).catch(e => { cm.textContent = 'Вход не удался: ' + (e.code || e.message); }); };
   if (b('csync')) b('csync').onclick = () => { cm.textContent = 'Синхронизирую…'; cloudSyncNow().then(() => { cm.textContent = 'Готово.'; }); };
@@ -81,9 +81,7 @@ offlineSetup();
   route(/^([\w-]+)(\/.*)?$/, (id, rest) => { if (CAT.grammar.some(t => t.id === id && t.ready)) redirect('#/g/' + id + (rest || '')); else redirect('#/'); });
   setNavHook(nav);
   // значок облака в шапке
-  const dl = document.createElement('button'); dl.className = 'dlbtn'; dl.innerHTML = '⬇<span> Скачать прогресс</span>'; dl.title = 'Скачать прогресс в файл'; dl.setAttribute('aria-label', 'Скачать прогресс в файл');
-  dl.onclick = () => { exportState(); dl.innerHTML = '✓<span> Скачано</span>'; setTimeout(() => dl.innerHTML = '⬇<span> Скачать прогресс</span>', 1500); };
-  const ci = document.createElement('a'); ci.id = 'cloud'; ci.href = '#/settings'; document.querySelector('.bar1').append(dl, ci);
+  const ci = document.createElement('a'); ci.id = 'cloud'; ci.href = '#/settings'; document.querySelector('.bar1').append(ci);
   const paint = s => { ci.textContent = { ok: '☁', saving: '⟳', offline: '⚠', error: '⚠', signedout: '☁?' }[s] || ''; ci.title = STATUS[s] || ''; ci.className = 'cloud ' + s; };
   onCloud(s => { paint(s); if (location.hash === '#/settings' && !document.activeElement.matches('input,textarea')) settings(); });
   cloudStart(() => { if (!document.activeElement.matches('input,textarea')) render(true); });

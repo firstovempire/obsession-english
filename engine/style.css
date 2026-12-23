@@ -129,7 +129,7 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:i
 .nav{display:flex;gap:2px;overflow-x:auto;margin:8px -8px 0;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
 .nav a{position:relative;white-space:nowrap;text-decoration:none;font-size:15px;font-weight:600;color:var(--mute);padding:8px 10px 10px;border-bottom:3px solid transparent}
 .nav a:hover{color:var(--ink)}.nav a.on{color:var(--ink);border-bottom-color:var(--a)}
-.nav .dot{display:inline-block;margin-left:5px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--a);color:#fff;font-size:11.5px;line-height:18px;text-align:center}
+.nav .dot{display:inline-block;margin-left:5px;min-width:18px;padding:0 5px;border-radius:9px;background:var(--a);color:var(--card);font-size:11.5px;line-height:18px;text-align:center}
 .crumbs-wrap{max-width:800px;margin:0 auto;padding:12px 18px 0}
 #crumbs{font-size:14px}
 main{padding-top:14px}
@@ -144,9 +144,6 @@ label.btn{display:inline-block}
 @media(max-width:520px){.top{padding:8px 12px 0}.nav a{padding:8px 8px 10px;font-size:14px}}
 .bar1 .cloud{margin-left:auto;text-decoration:none;font-size:18px;line-height:1;padding:4px 8px;border-radius:8px;border:1px solid var(--line);color:var(--ok)}
 .bar1 .cloud:empty{display:none}.bar1 .cloud.saving{color:var(--a)}.bar1 .cloud.offline,.bar1 .cloud.error,.bar1 .cloud.signedout{color:var(--bad)}
-.bar1 .dlbtn{margin-left:auto;font:inherit;font-size:14px;font-weight:600;line-height:1;padding:5px 9px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
-.bar1 .dlbtn:hover{border-color:var(--ink)}.bar1 .dlbtn+.cloud{margin-left:0}
-@media(max-width:520px){.bar1 .dlbtn span{display:none}}
 /* минуты в плане и график времени */
 .pw-hint{font-size:14px;margin:8px 0 0}
 .pmw{display:flex;align-items:center;gap:4px}.pmw small{font-size:13px;color:var(--mute)}
@@ -329,7 +326,7 @@ h2.bst .pill{font-size:13px;vertical-align:middle}
 .rnow{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;margin:24px 0}
 .rnow h2{margin:4px 0}
 .lep{margin:26px 0 0}.lep h3{font-size:17px;margin:0 0 6px;padding-bottom:6px;border-bottom:2px solid var(--c)}
-.lep .lv{color:var(--c);font-weight:700}
+.lep .lv{color:var(--c);background:none;border:1px solid var(--c);font-weight:700}
 .lrow{display:grid;grid-template-columns:72px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .lrow .medal{justify-self:center}.lrow small{display:block;font-size:14px}
 .lrow.far b{color:var(--mute)}
