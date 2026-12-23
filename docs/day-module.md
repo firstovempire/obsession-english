@@ -50,16 +50,12 @@ think: `…`
 
 ## Запас слов и фраз
 
-Берётся в ближайший модуль первым (24.12), после переноса строки отсюда удалить.
+Берётся в ближайший модуль первым, после переноса строки отсюда удалить.
 
 ```js
-{en:"There's nothing to lose.", ru:'Терять нечего.', note:'nothing = ничего, уже отрицание', tag:'мысль'}
-{en:'give up', pos:'pv', tag:'действия', ru:'бросать (дело), сдаваться', src:'письмо дня', ex:"Don't give up, you are almost there."},
-{en:'evil', pos:'n/adj', tag:'мысль', ru:'зло; злой', src:'письмо дня', ex:'A small lie is not always evil.'},
-{en:'warm', pos:'adj', tag:'чувства', ru:'тёплый', src:'письмо дня', ex:'Thank you for your warm words.'},
-{en:'finish', pos:'v', tag:'действия', ru:'заканчивать, дочитывать', src:'письмо дня', ex:'I want to finish this book before New Year.'},
-{en:'inspired', pos:'adj', tag:'чувства', ru:'вдохновлённый', src:'письмо дня', ex:'He was inspired by old films.'},
-{en:'scared', pos:'adj', tag:'чувства', ru:'испуганный; I\'m scared = я боюсь', src:'письмо дня', ex:"I'm scared of dark rooms."},
+{en:'art', pos:'n', tag:'книги и кино', ru:'искусство', src:'письмо дня', ex:'Old films are art.'},
+{en:'everything', pos:'pron', tag:'связки', ru:'всё', src:'письмо дня', ex:'There is everything I need here.'},
+{en:'title', pos:'n', tag:'книги и кино', ru:'название (книги, фильма)', src:'письмо дня', ex:'I forget the titles of films.'},
 ```
 
 ## Разбор (review)

@@ -1,5 +1,5 @@
 {
- "built": "2026-12-23T07:48:39.600Z",
+ "built": "2026-12-23T09:11:46.328Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -1399,6 +1399,67 @@
      }
     ]
    }
+  },
+  {
+   "id": "2026-12-24",
+   "date": "2026-12-24",
+   "type": "regular",
+   "title": "Is there…? · there is или it",
+   "focus": "есть ли → Is there a…? · какой, где → it is, where is · сколько → how many … are there · really like, а не very like",
+   "related": [
+    "there-is/questions",
+    "there-is/vs",
+    "there-is/mix"
+   ],
+   "file": "content/days/2026/12/24.js",
+   "nTr": 8,
+   "nPh": 2,
+   "hasLetter": true,
+   "hasTasks": true,
+   "tasks": [
+    "Чтение",
+    "Сверх плана: shadowing"
+   ],
+   "plan": {
+    "theme": "Чтение и вторая половина there is, около часа",
+    "note": "Сочельник. Если времени мало, сделай модуль и письмо, остальное подождёт.",
+    "blocks": [
+     {
+      "min": 25,
+      "t": "Модуль дня: Is there…? и порядок слов",
+      "d": "Разбор → теория → тест дня → разминка → 8 переводов.",
+      "g": "grammar",
+      "href": "#/day/next"
+     },
+     {
+      "min": 8,
+      "t": "Повторение фраз",
+      "d": "Норма карточек. Не вспомнил — скажи вслух 3 раза.",
+      "g": "srs",
+      "href": "#/review"
+     },
+     {
+      "min": 5,
+      "t": "Слова",
+      "d": "Только норма тренажёра: 6 слов и 2 фразы дня уже внутри.",
+      "href": "#/vocab"
+     },
+     {
+      "min": 15,
+      "t": "Mr. X: письмо + говорение",
+      "d": "Ответить полноценным письмом из 5 частей, потом 1 минута голосом через Win+H.",
+      "g": "writing",
+      "href": "#/day/let"
+     },
+     {
+      "min": 10,
+      "t": "Чтение",
+      "d": "The Phantom of the Opera, 10 минут без остановок. Потом 3 предложения.",
+      "g": "reading",
+      "href": "#/method/books"
+     }
+    ]
+   }
   }
  ],
  "cards": [
@@ -2263,6 +2324,21 @@
    "note": "anything в вопросе = «что-нибудь»",
    "src": "23 декабря · There is / there are",
    "day": "2026-12-23"
+  },
+  {
+   "en": "There's nothing to lose.",
+   "ru": "Терять нечего.",
+   "note": "nothing = ничего, уже отрицание",
+   "src": "24 декабря · Is there…? · there is или it",
+   "day": "2026-12-24"
+  },
+  {
+   "en": "I really like it.",
+   "ru": "Мне это очень нравится.",
+   "note": "really + глагол; very с глаголом не ставят",
+   "ctx": "друг спросил, как тебе «Носферату» → it",
+   "src": "24 декабря · Is there…? · there is или it",
+   "day": "2026-12-24"
   }
  ],
  "words": [
@@ -3252,6 +3328,78 @@
    "day": "2026-12-23",
    "tag": "место",
    "ex": "The fridge is empty."
+  },
+  {
+   "en": "There's nothing to lose.",
+   "ru": "Терять нечего.",
+   "src": "24 декабря · Is there…? · there is или it",
+   "day": "2026-12-24",
+   "ph": 1,
+   "ex": "nothing = ничего, уже отрицание",
+   "tag": "мысль"
+  },
+  {
+   "en": "I really like it.",
+   "ru": "Мне это очень нравится.",
+   "src": "24 декабря · Is there…? · there is или it",
+   "day": "2026-12-24",
+   "ph": 1,
+   "ex": "really + глагол; very с глаголом не ставят",
+   "tag": "чувства"
+  },
+  {
+   "en": "give up",
+   "pos": "pv",
+   "ru": "бросать (дело), сдаваться",
+   "src": "письмо дня",
+   "day": "2026-12-24",
+   "tag": "действия",
+   "ex": "Don't give up, you are almost there."
+  },
+  {
+   "en": "evil",
+   "pos": "n/adj",
+   "ru": "зло; злой",
+   "src": "письмо дня",
+   "day": "2026-12-24",
+   "tag": "мысль",
+   "ex": "A small lie is not always evil."
+  },
+  {
+   "en": "warm",
+   "pos": "adj",
+   "ru": "тёплый",
+   "src": "письмо дня",
+   "day": "2026-12-24",
+   "tag": "чувства",
+   "ex": "Thank you for your warm words."
+  },
+  {
+   "en": "finish",
+   "pos": "v",
+   "ru": "заканчивать, дочитывать",
+   "src": "письмо дня",
+   "day": "2026-12-24",
+   "tag": "действия",
+   "ex": "I want to finish this book before New Year."
+  },
+  {
+   "en": "inspired",
+   "pos": "adj",
+   "ru": "вдохновлённый",
+   "src": "письмо дня",
+   "day": "2026-12-24",
+   "tag": "чувства",
+   "ex": "He was inspired by old films."
+  },
+  {
+   "en": "scared",
+   "pos": "adj",
+   "ru": "испуганный; I'm scared = я боюсь",
+   "src": "письмо дня",
+   "day": "2026-12-24",
+   "tag": "чувства",
+   "ex": "I'm scared of dark rooms."
   }
  ]
 }
