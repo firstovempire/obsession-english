@@ -329,7 +329,7 @@ test('норма слов: отвеченные сегодня уменьшаю�
   assert.equal(more.length, MORE);
   const seen = new Set(first.map(x => x.en));
   assert.ok(more.every(x => !seen.has(x.en)));
-  assert.deepEqual(kinds(more), { o: 10, n: 5, m: 5 });
+  assert.deepEqual(kinds(more), { o: 15, n: 0, m: 5 }, 'новые на сегодня кончились, их места занимают старые');
 });
 
 test('норма слов: групп не хватает → добирают другие; мало слов → отдаёт все; keep отсекает удалённые', () => {
@@ -345,6 +345,55 @@ test('норма слов: старые по давности, новые по �
   const all = normQueue(V, D0, 100);
   assert.equal(all.length, NEW_DAY);
   assert.deepEqual(all.slice(0, 3).map(x => x.en), ['n0', 'n1', 'n2']);
+});
+
+/* ---------- слова последнего модуля в норме ---------- */
+import { latestWords } from '../engine/vocab-core.js';
+// 8 карточек последнего модуля, добавлены позже всех остальных
+function withLatest(V) { const L = new Set(); for (let i = 0; i < 8; i++) { V['z' + i] = { er: fresh(D0), t: 1000 + i }; L.add('z' + i); } return L; }
+const count = (q, c) => q.filter(x => x.en[0] === c).length;
+
+test('последний модуль: при завале все 8 в норме, плюс 2 ранних новых, 20 старых и 10 не угаданных', () => {
+  const V = bank(100, 30, 30), L = withLatest(V), q = normQueue(V, D0, NORM, () => true, L);
+  assert.equal(q.length, NORM);
+  assert.deepEqual(['z', 'n', 'o', 'm'].map(c => count(q, c)), [8, 2, 20, 10]);
+});
+
+test('последний модуль: остаток нормы мал или исчерпан — непоказанные слова всё равно приходят', () => {
+  const V = bank(100, 0, 0), L = withLatest(V);
+  normQueue(V, D0, NORM).filter(x => x.en[0] === 'o').slice(0, 30).forEach(x => grade(V[x.en][x.d], true, D0 + 9, D0));
+  for (const size of [30, 35]) {
+    const q = normQueue(V, D0, size, () => true, L);
+    assert.equal(q.length, 8); assert.equal(count(q, 'z'), 8);
+  }
+  L.forEach(en => grade(V[en].er, true, D0 + 9, D0));
+  assert.deepEqual(normQueue(V, D0, 30, () => true, L), [], 'показанные сегодня второй раз не приходят');
+});
+
+test('последний модуль: вместе с ранними новыми не больше NEW_DAY за день', () => {
+  const V = bank(0, 30, 0), L = withLatest(V), q = normQueue(V, D0, 100, () => true, L);
+  assert.equal(q.length, NEW_DAY); assert.equal(count(q, 'z'), 8);
+});
+
+test('последний модуль: удалённое из каталога слово не приходит; нет новых — норма из старых', () => {
+  const V = bank(100, 0, 0), L = withLatest(V);
+  assert.equal(count(normQueue(V, D0, NORM, en => en !== 'z0', L), 'z'), 7);
+  assert.equal(count(normQueue(bank(100, 0, 0), D0, NORM, () => true, L), 'o'), NORM);
+});
+
+test('непройденное «пишу» идёт со старыми по сроку и не занимает места новых', () => {
+  const V = bank(30, 20, 0);
+  for (let i = 0; i < 40; i++) V['r' + i] = { er: { lv: 0, k: 1, due: day(2), n: 1, l: 0, first: day(-9) }, re: fresh(day(-9)), t: i };
+  const q = normQueue(V, D0);
+  assert.equal(count(q, 'n'), 10);
+  assert.ok(count(q, 'r') > 0 && count(q, 'o') > 0);
+  assert.equal(count(q, 'r') + count(q, 'o'), 30);
+});
+
+test('latestWords: самый поздний открытый модуль, без закрытых дней и своих слов', () => {
+  const ws = [{ en: 'a', day: '2026-12-22' }, { en: 'b', day: '2026-12-23' }, { en: 'c', day: '2026-12-23' }, { en: 'd', day: '2026-12-24' }, { en: 'own', day: '2026-12-23', own: 1 }, { en: 'nod', day: '' }];
+  assert.deepEqual([...latestWords(ws, d => d <= '2026-12-23')], ['b', 'c']);
+  assert.equal(latestWords([], () => true).size, 0);
 });
 
 test('часть речи: одна, две, фраза дня, свои слова без pos', () => {

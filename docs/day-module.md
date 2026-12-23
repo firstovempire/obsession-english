@@ -28,8 +28,8 @@ warmup: [{ru, a:[…], topic, note}],   // 3 предложения на ста�
 review: `…`,                          // разбор, см. ниже
 theory: `…`,                          // таблицы class="ex", ловушки class="trap"
 quiz: [{q, ru, err, a, w:{вариант:'почему'}}], // 12–14 вопросов, 6–8 вариантов
-phrases: [{en, ru, note, tag, ctx?}], // 3 фразы; it/this/that → ctx:'ситуация → слово'; сами идут в тренажёр и в «Слова дня», в vocab не дублировать
-vocab: [{en, pos, tag, ru, src, ex}], // 11–12 слов; pos: n v adj adv prep conj pron num pv phr, две через «/» по порядку ru
+phrases: [{en, ru, note, tag, ctx?}], // ровно 2 фразы; it/this/that → ctx:'ситуация → слово'; сами идут в тренажёр и в «Слова дня», в vocab не дублировать
+vocab: [{en, pos, tag, ru, src, ex}], // ровно 6 слов; pos: n v adj adv prep conj pron num pv phr, две через «/» по порядку ru
 translate: [{ru, a:[…], note}],       // 8 новых предложений по ошибкам отчёта
 letter: {from:'Mr. X', text, gloss:[[en, ru], …]},
 write: {task, words:[…]},
@@ -45,6 +45,22 @@ think: `…`
 - vocab: `pos` только из POS в `engine/vocab-core.js` (одна часть речи или две через «/»).
 - vocab: `tag` только из TAGS в `engine/vocab-core.js` (люди, чувства, мысль, действия, время, место, дом и город, книги и кино, работа и деньги, связки). Слово не повторяет слово прошлого модуля.
 - vocab `ex` должен содержать `en` подряд, иначе слово не попадёт в игру «Пропуск в примере».
+
+- С 23.12 больше 6 слов или 2 фраз в модуле → предупреждение. Слова сверх нормы — в «Запас» ниже, а не в модуль.
+
+## Запас слов и фраз
+
+Берётся в ближайший модуль первым (24.12), после переноса строки отсюда удалить.
+
+```js
+{en:"There's nothing to lose.", ru:'Терять нечего.', note:'nothing = ничего, уже отрицание', tag:'мысль'}
+{en:'give up', pos:'pv', tag:'действия', ru:'бросать (дело), сдаваться', src:'письмо дня', ex:"Don't give up, you are almost there."},
+{en:'evil', pos:'n/adj', tag:'мысль', ru:'зло; злой', src:'письмо дня', ex:'A small lie is not always evil.'},
+{en:'warm', pos:'adj', tag:'чувства', ru:'тёплый', src:'письмо дня', ex:'Thank you for your warm words.'},
+{en:'finish', pos:'v', tag:'действия', ru:'заканчивать, дочитывать', src:'письмо дня', ex:'I want to finish this book before New Year.'},
+{en:'inspired', pos:'adj', tag:'чувства', ru:'вдохновлённый', src:'письмо дня', ex:'He was inspired by old films.'},
+{en:'scared', pos:'adj', tag:'чувства', ru:'испуганный; I\'m scared = я боюсь', src:'письмо дня', ex:"I'm scared of dark rooms."},
+```
 
 ## Разбор (review)
 

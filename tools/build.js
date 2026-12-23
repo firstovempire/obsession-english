@@ -65,6 +65,7 @@ const ordered = roadmap.map(r => topicIndex[r.id] || { ...r, ready: false })
 /* ---------- модули дня ---------- */
 const refOk = r => { const [tid, mid] = r.split('/'), t = topicIndex[tid]; return t && (!mid || mid === 'exam' || t.modules.some(m => m.id === mid)); };
 const days = [], cards = [], seenCards = new Map(), words = [];
+const LIMIT_FROM = '2026-12-23', MAX_WORDS = 6, MAX_PHRASES = 2; // норма новых в день, просьба ученика 23.12
 const PH_FROM = '2026-12-09'; // фразы дня в тренажёре слов — с этого модуля (старые уже в повторении фраз)
 const addCard = (c, src, where, day) => {
   if (!c.en || !c.ru) return err(where, 'карточка без en или ru');
@@ -101,6 +102,10 @@ for (const f of walk(C('days')).sort()) {
     const full = q.q.includes('___') ? q.q.replace('___', q.a === '—' ? '' : q.a) : q.a;
     if (full.split(' ').length >= 3 && known.has(norm(full))) err(where, `${qw}: «${full}» совпадает с теорией или фразами дня`);
   });
+  if (date >= LIMIT_FROM) {
+    if ((d.vocab || []).length > MAX_WORDS) warn(where, `слов ${d.vocab.length}, норма ${MAX_WORDS}`);
+    if ((d.phrases || []).length > MAX_PHRASES) warn(where, `фраз ${d.phrases.length}, норма ${MAX_PHRASES}`);
+  }
   const label = `${+m[3]} ${MONG[+m[2] - 1]} · ${d.title}`;
   /* фразы дня: в повторение (cards) и, с 09.12, в карточки тренажёра слов — только «узнаю» (ph: 1) */
   (d.phrases || []).forEach(p => {

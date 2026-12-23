@@ -251,17 +251,10 @@ translate: [
 
 phrases: [
 {en:"There's no rush.", ru:'Спешить некуда.', note:'rush = спешка; no rush = «не торопись»', tag:'время'},
-{en:'Is there anything I can do?', ru:'Я могу чем-то помочь?', note:'anything в вопросе = «что-нибудь»', tag:'люди'},
-{en:"There's nothing to lose.", ru:'Терять нечего.', note:'nothing = ничего, уже отрицание', tag:'мысль'}
+{en:'Is there anything I can do?', ru:'Я могу чем-то помочь?', note:'anything в вопросе = «что-нибудь»', tag:'люди'}
 ],
 
 vocab: [
-{en:'give up', pos:'pv', tag:'действия', ru:'бросать (дело), сдаваться', src:'письмо дня', ex:"Don't give up, you are almost there."},
-{en:'evil', pos:'n/adj', tag:'мысль', ru:'зло; злой', src:'письмо дня', ex:'A small lie is not always evil.'},
-{en:'warm', pos:'adj', tag:'чувства', ru:'тёплый', src:'письмо дня', ex:'Thank you for your warm words.'},
-{en:'finish', pos:'v', tag:'действия', ru:'заканчивать, дочитывать', src:'письмо дня', ex:'I want to finish this book before New Year.'},
-{en:'inspired', pos:'adj', tag:'чувства', ru:'вдохновлённый', src:'письмо дня', ex:'He was inspired by old films.'},
-{en:'scared', pos:'adj', tag:'чувства', ru:'испуганный; I\'m scared = я боюсь', src:'письмо дня', ex:"I'm scared of dark rooms."},
 {en:'silent', pos:'adj', tag:'книги и кино', ru:'немой (о кино), тихий', src:'письмо дня', ex:'Nosferatu is a silent film.'},
 {en:'seat', pos:'n', tag:'дом и город', ru:'место (сиденье)', src:'письмо дня', ex:'There is only one free seat.'},
 {en:'drawer', pos:'n', tag:'дом и город', ru:'ящик (стола, шкафа)', src:'тема дня', ex:'There are old letters in the drawer.'},

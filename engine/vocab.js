@@ -3,7 +3,7 @@
    Слова = CAT.words (поле vocab в модулях дня) + свои слова S.words (вкладка «Словарь», модуль дня).
    Прогресс: S.vocab[en] = {er, re, t}; журнал ответов S.vlog[время] = {e, d, g, c, up} (60 дней). */
 import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName } from './core.js';
-import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, track, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, NORM, MORE, posLabel } from './vocab-core.js';
+import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, track, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, latestWords, NORM, MORE, posLabel } from './vocab-core.js';
 
 const V = () => S.vocab || (S.vocab = {});
 /* все слова: из модулей и свои. Свои с теми же en перекрываются словами модуля */
@@ -13,18 +13,20 @@ export function wordMap() {
   for (const w of (CAT && CAT.words) || []) m.set(w.en, w);
   return m;
 }
+const isOpen = day => day <= iso(new Date()) || !!S.days[day];
 /* слово попадает в тренажёр, когда его день наступил или модуль этого дня уже открыт (учебный день часто впереди календаря) */
 export function enrollWords() {
-  const t = iso(new Date()), v = V(); let ch = false;
-  for (const w of wordMap().values()) if (!v[w.en] && (w.own || !w.day || w.day <= t || S.days[w.day])) { v[w.en] = { er: fresh(today()), t: Date.now(), ...(w.ph ? { p: 1 } : {}) }; ch = true; }
+  const v = V(); let ch = false;
+  for (const w of wordMap().values()) if (!v[w.en] && (w.own || !w.day || isOpen(w.day))) { v[w.en] = { er: fresh(today()), t: Date.now(), ...(w.ph ? { p: 1 } : {}) }; ch = true; }
   if (ch) save();
 }
 const live = list => { const m = wordMap(); return list.filter(x => m.has(x.en)); };
 /* норма слов на сегодня: NORM карточек, «ещё» добавляет MORE только до перезагрузки страницы */
 let extra = 0;
 const has = en => wordMap().has(en);
-const norm = () => normQueue(V(), today(), NORM + extra, has);
-const waiting = () => { const n = new Set(norm().map(x => x.en + '|' + x.d)); return live(todayQueue(V(), today())).filter(x => !n.has(x.en + '|' + x.d)).length; };
+const latest = () => latestWords([...wordMap().values()], isOpen);
+const norm = () => normQueue(V(), today(), NORM + extra, has, latest());
+const waiting = () => { const n = new Set(norm().map(x => x.en + '|' + x.d)); return live(todayQueue(V(), today(), latest())).filter(x => !n.has(x.en + '|' + x.d)).length; };
 export const dueCount = () => { enrollWords(); return norm().length; };
 
 function answer(en, d, easy, drill) {

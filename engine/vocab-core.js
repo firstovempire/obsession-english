@@ -10,7 +10,7 @@ export const DAY = 864e5;
 export const STREAK = 3;                 // столько «легко» подряд (в разные дни) → слово уходит на отдых
 export const LEARN_GAP = [0, 1, 2];      // пока учишь: после k-го «легко» подряд слово вернётся через LEARN_GAP[k] дней
 export const REST = [14, 45, 180];       // отдых после ступеней 1, 2, 3
-export const NEW_DAY = 15;               // новых слов и фраз в день, не больше (в модуле 11 слов + 3–4 фразы)
+export const NEW_DAY = 10;               // новых в день: 6 слов + 2 фразы последнего модуля и до 2 более ранних
 export const DIRS = ['er', 're'];
 export const MISS_OUT = 2;               // столько «угадал» подряд после промаха → слово уходит из «не угаданных»
 
@@ -57,13 +57,21 @@ export function check(input, word) { const v = clean(input); return !!v && [word
 /* очереди. V = {en: {er, re, t}}, words = Map(en → слово). Элемент очереди: {en, d} */
 const recs = (V, f) => { const out = []; for (const en in V) for (const d of DIRS) { const r = V[en][d]; if (r && f(r, en)) out.push({ en, d, r }); } return out; };
 export const isNew = r => !r.n;
-/* на сегодня: все, у кого подошёл срок; новые (ещё ни разу не отвеченные) не больше NEW_DAY за день */
-export function todayQueue(V, dayStart) {
-  const due = recs(V, r => r.due <= dayStart && !isNew(r) && !(r.last >= dayStart)).sort((a, b) => a.r.due - b.r.due);
+/* слова последнего открытого модуля: Set(en). words = [{en, day, own?}], open(day) — модуль дня уже открыт.
+   Свои слова (own) последний модуль не определяют и в набор не входят */
+export function latestWords(words, open) {
+  const ws = words.filter(w => !w.own && w.day && open(w.day)), last = ws.reduce((a, w) => (w.day > a ? w.day : a), '');
+  return new Set(ws.filter(w => w.day === last).map(w => w.en));
+}
+/* на сегодня: все, у кого подошёл срок, и новые (слово ещё ни разу не показано).
+   latest = Set слов последнего модуля: они идут первыми и все, более ранние новые — пока новых за день меньше NEW_DAY.
+   «Пишу» без ответов — вторая ступень знакомого слова, а не новое: стоит в очереди по сроку вместе со старыми */
+export function todayQueue(V, dayStart, latest = new Set()) {
+  const due = recs(V, (r, en) => r.due <= dayStart && !(isNew(r) && V[en].er === r) && !(r.last >= dayStart)).sort((a, b) => a.r.due - b.r.due);
   const introduced = recs(V, (r, en) => r.first >= dayStart && V[en].er === r).length;
-  const fresh = recs(V, r => isNew(r) && r.due <= dayStart).sort((a, b) => (V[a.en].t || 0) - (V[b.en].t || 0));
-  const newEr = fresh.filter(x => x.d === 'er').slice(0, Math.max(0, NEW_DAY - introduced)), newRe = fresh.filter(x => x.d === 're');
-  return [...due, ...newRe, ...newEr].map(({ en, d }) => ({ en, d }));
+  const fresh = recs(V, (r, en) => isNew(r) && V[en].er === r && r.due <= dayStart).sort((a, b) => (V[a.en].t || 0) - (V[b.en].t || 0));
+  const must = fresh.filter(x => latest.has(x.en)), rest = fresh.filter(x => !latest.has(x.en));
+  return [...due, ...must, ...rest.slice(0, Math.max(0, NEW_DAY - introduced - must.length))].map(({ en, d }) => ({ en, d }));
 }
 /* Дневная норма слов (жалоба 19.12: к повтору приходило ~100 карточек при плане 10 минут).
    NORM карточек в день: смесь старых, новых и не угаданных по шаблону, «ещё» добавляет MORE той же смеси.
@@ -74,22 +82,23 @@ export const NORM_PATTERN = ['old', 'new', 'miss', 'old'];
 const NORM_FILL = ['old', 'miss', 'new'];
 /* сколько карточек нормы уже отвечено сегодня (засчитанный ответ = last в этот учебный день) */
 export const doneToday = (V, dayStart) => recs(V, r => r.last >= dayStart).length;
-/* keep(en) — слово ещё есть в каталоге (удалённые из контента не считаются) */
-export function normQueue(V, dayStart, size = NORM, keep = () => true) {
-  const left = size - doneToday(V, dayStart); if (left <= 0) return [];
+/* keep(en) — слово ещё есть в каталоге (удалённые из контента не считаются).
+   latest — слова последнего модуля: ещё не показанные приходят все, даже если модуль открыт после выполненной нормы */
+export function normQueue(V, dayStart, size = NORM, keep = () => true, latest = new Set()) {
   const touched = new Set(recs(V, r => r.last >= dayStart).map(x => x.en));
   const best = new Map();
-  for (const x of todayQueue(V, dayStart)) {
+  for (const x of todayQueue(V, dayStart, latest)) {
     if (touched.has(x.en) || !keep(x.en)) continue;
     const was = best.get(x.en), r = V[x.en][x.d];
     if (!was || r.due < V[x.en][was.d].due || (r.due === V[x.en][was.d].due && x.d === 're')) best.set(x.en, x);
   }
   const groups = { old: [], new: [], miss: [] }; // порядок внутри групп — из todayQueue: давние раньше, новые по добавлению
-  for (const x of best.values()) { const r = V[x.en][x.d]; groups[isNew(r) ? 'new' : inMissed(r) ? 'miss' : 'old'].push(x); }
+  for (const x of best.values()) { const r = V[x.en][x.d]; groups[isNew(r) && x.d === 'er' ? 'new' : inMissed(r) ? 'miss' : 'old'].push(x); }
+  const out = groups.new.filter(x => latest.has(x.en)); groups.new = groups.new.filter(x => !latest.has(x.en));
+  const left = size - doneToday(V, dayStart); // может быть меньше out.length: слова последнего модуля приходят сверх остатка
   const quota = { old: 0, new: 0, miss: 0 };
   for (let i = 0; i < left; i++) quota[NORM_PATTERN[i % NORM_PATTERN.length]]++;
-  const out = [];
-  for (const g of NORM_FILL) out.push(...groups[g].splice(0, quota[g]));
+  for (const g of NORM_FILL) out.push(...groups[g].splice(0, Math.min(quota[g], left - out.length)));
   for (const g of NORM_FILL) out.push(...groups[g].splice(0, left - out.length));
   return out;
 }
