@@ -1,5 +1,5 @@
 /* Точка входа: главная «Сегодня», настройки (бэкап), верхнее меню, запуск. */
-import { S, CAT, loadCatalog, route, render, show, esc, dayName, exportState, importState, hasData, setNavHook, DAY, plural, redirect } from './core.js';
+import { S, CAT, loadCatalog, route, render, show, esc, exportState, importState, hasData, setNavHook, DAY, plural, redirect } from './core.js';
 import * as grammar from './grammar.js';
 import * as srs from './srs.js';
 import * as days from './days.js';
@@ -15,18 +15,12 @@ import { cloudStart, cloudLogin, cloudLogout, cloudSyncNow, cloudAfterImport, cl
 const BACKUP_DAYS = 7;
 const STATUS = { ok: '☁ всё сохранено', saving: '⟳ сохраняю…', offline: '⚠ нет интернета, сохраню позже', error: '⚠ ошибка синхронизации', signedout: 'не выполнен вход', off: 'выключено' };
 
+/* порядок: модуль и план дня → цели недели → звание. Повторение, слова и прогресс есть в меню и в блоках плана */
 function todayPage() {
-  const last = days.latest(), due = srs.todayList().length, vdue = vocab.dueCount(), errs = progress.activeErrors();
   const every = cloudUser() ? 30 : BACKUP_DAYS; // с облаком файл — запасной вариант, раз в месяц
   const stale = hasData() && Date.now() - (S.backupAt || S.created || Date.now()) > every * DAY; // первые дни не напоминаем
   show(`${stale ? `<div class="trap warn"><b>Сделай бэкап прогресса.</b> ${S.backupAt ? 'Последний был ' + plural(Math.floor((Date.now() - S.backupAt) / DAY), 'день', 'дня', 'дней') + ' назад.' : 'Ты ещё ни разу его не делал.'} ${cloudUser() ? 'Облако сохраняет прогресс, файл — запасная копия.' : 'Прогресс хранится только в этом браузере.'} <a href="#/settings">Скачать прогресс →</a></div>` : ''}
-  <h1>Сегодня</h1>${rank.rankLine()}${vocab.monthBanner()}${progress.goalsHtml()}${method.planWidget()}
-  <div class="list">
-  ${last ? `<a class="row" href="#/day/${last.id}"><span class="num">☀</span><span><b>${dayName(last.date)} · ${esc(last.title)}</b><small>${esc(last.focus)}</small></span>${days.badge(last.id)}</a>` : ''}
-  <a class="row" href="#/review"><span class="num">↻</span><span><b>Повторение фраз</b><small>Каждый день первым делом, до ${srs.CAP} фраз ≈ 10 минут</small></span><span class="badge ${due ? '' : 'ok'}">${due ? 'на сегодня: ' + due : 'норма сделана'}</span></a>
-  <a class="row" href="#/vocab"><span class="num">⇄</span><span><b>Слова</b><small>Карточки со свайпом ≈ 10 минут · игры · свой набор · словарь и тест</small></span><span class="badge ${vdue ? '' : 'ok'}">${vdue ? 'на сегодня: ' + vdue : 'норма сделана'}</span></a>
-  <a class="row" href="#/progress"><span class="num">↗</span><span><b>Мой прогресс</b><small>Ошибки, точность перевода, фразы, срезы</small></span><span class="badge ${errs ? '' : 'ok'}">активных ошибок: ${errs}</span></a>
-  </div>`, '');
+  <h1>Сегодня</h1>${vocab.monthBanner()}${method.planWidget()}${progress.goalsHtml()}${rank.rankLine()}`, '');
   method.wirePlan();
 }
 

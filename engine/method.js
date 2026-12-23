@@ -4,7 +4,7 @@ import { WEEK, MIN_DAY } from '../content/method/week.js';
 import { GUIDES, RETRO_Q } from '../content/method/guides.js';
 import PLAN from '../content/method/plan.js';
 import BOOKS, { RULES, WHERE } from '../content/method/books.js';
-import { latest } from './days.js';
+import { latest, isDone, dayState } from './days.js';
 import { CAT } from './core.js';
 import { FIXES } from '../me/progress.js';
 
@@ -64,6 +64,13 @@ const studyDay = () => { const t = new Date(), k = iso(t), y = new Date(t); y.se
   if (!hasModule(k) && hasModule(iso(y)) && !(S.plan[iso(y)] || {}).closed) return y;
   if (!(S.plan[k] || {}).closed) return t; const n = new Date(t); n.setDate(t.getDate() + 1); return hasModule(iso(n)) ? n : t; };
 const selDate = () => sel ? new Date(sel + 'T12:00') : studyDay();
+/* крупный вход в модуль того дня, чей план показан; модуля нет → последний модуль и что делать */
+function moduleCard(k, isToday) {
+  const d = CAT.days.find(x => x.id === k), last = latest();
+  if (!d) return isToday && last ? `<p class="mute pw-nomod">Модуля на сегодня ещё нет: он появится после отчёта. <a href="#/day/${last.id}">Последний модуль: ${esc(last.title)}</a></p>` : '';
+  const done = isDone(k), s = dayState(k), began = s && Object.keys(s.sec || {}).length;
+  return `<a class="pw-mod ${done ? 'done' : ''}" href="#/day/${k}${done ? '' : '/next'}"><span><small>${done ? '✓ Модуль сделан' : 'Модуль дня'}</small><b>${esc(d.title)}</b></span><span class="pw-go">${done ? 'Открыть' : began ? 'Продолжить' : 'Начать'} →</span></a>`;
+}
 export function planWidget() {
   applyFixes();
   const today = studyDay(), tk = iso(today); if (sel === tk) sel = null;
@@ -77,6 +84,7 @@ export function planWidget() {
   return `<div class="plan-w ${closed ? 'closed' : ''}">
     ${isToday ? '' : `<div class="pw-other"><span>${future ? 'Это план на будущий день: смотреть можно, отмечать нельзя.' : ahead ? 'По календарю этот день ещё впереди, но модуль на него уже есть: отмечай блоки и минуты здесь.' : 'Ты смотришь прошедший день. Можно дописать минуты задним числом и закрыть его.'}</span><button class="lnk" id="ptoday">← к сегодня</button></div>`}
     <div class="pw-head"><div><b>${isToday ? '' : esc(dayName(k)) + ', '}${esc(w.name)} · ${esc(st.min ? 'Минимум (тяжёлый день)' : w.theme)}</b><small class="mute">${st.min ? 'Пропуск хуже короткого дня. Сделай хотя бы это.' : esc(w.note)}</small></div><span class="badge ${fact >= tot ? 'ok' : ''}" id="pwsum">${fact} / ${tot} мин</span></div>
+    ${moduleCard(k, isToday)}
     ${lock ? '' : '<p class="mute pw-hint">Отмечай блок галочкой и пиши справа, сколько минут <b>на самом деле</b> ушло. В конце нажми «Закончить день», даже если успел не всё.</p>'}
     <div class="pw-list">${bl.map((b, i) => `<div class="pb ${st.done[i] ? 'on' : ''}"><label><input type="checkbox" data-pb="${i}" ${st.done[i] ? 'checked' : ''} ${lock ? 'disabled' : ''}><span class="pm">${b.min}′</span><span><b>${esc(b.t)}</b>${b.d ? `<small>${esc(b.d)}</small>` : ''}</span></label>${inp(i, b.min)}<span class="pa">${fixHref(b.href, k, b.t) ? `<a class="ico" href="${fixHref(b.href, k, b.t)}" title="Открыть">→</a>` : ''}${b.g ? `<button class="ico" data-guide="${b.g}" title="Как делать правильно">?</button>` : ''}</span></div>`).join('')}
     ${readingNow().length ? `<div class="pb rd"><span class="pm">📖</span><span><small>Сейчас читаешь</small><b>${readingNow().map(b => esc(b.title)).join(', ')}</b></span><span class="pa"><a class="ico" href="#/method/books" title="Что читать">→</a></span></div>` : ''}

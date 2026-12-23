@@ -94,6 +94,10 @@ kbd{border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-family:i
 /* план недели */
 .plan-w{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:16px 0 12px}
 .pw-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.pw-head small{display:block;font-size:15px}
+.pw-mod{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:14px 0 12px;padding:14px 18px;border-radius:12px;background:var(--ink);color:var(--card);text-decoration:none}
+.pw-mod small{display:block;font-size:14px;opacity:.8}.pw-mod b{font-size:19px;line-height:1.3}.pw-go{font-weight:700;white-space:nowrap}
+.pw-mod:hover .pw-go{text-decoration:underline}.pw-mod:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.pw-mod.done{background:var(--okbg);color:var(--ink)}.pw-mod.done small{color:var(--ok);opacity:1}
 .pw-list{margin:10px 0 4px}
 .pb{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}
 .pb label{display:flex;gap:10px;align-items:flex-start;flex:1;cursor:pointer}.pb input{margin-top:5px;width:18px;height:18px;accent-color:var(--ok)}

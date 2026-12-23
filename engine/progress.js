@@ -6,26 +6,25 @@ import { cardMap, active, LEARNED, srsStats, hardCards } from './srs.js';
 import { mastery, modScore, PASS, topicEntry } from './grammar.js';
 import { isDone } from './days.js';
 import { timeChart, factMin, fullDay } from './method.js';
+import { fullGoal } from './goals-core.js';
 import { errState as errAt, reportRows, stats, headline, trend, pct, TARGET_TR, PLAN_MIN, liveErrors, errorList, dotsLegend } from './dynamics.js';
 
 const errState = e => errAt(e) || ['активна', 'bad', 0];
-export const activeErrors = () => ERRORS.filter(e => errState(e)[2] === 0).length;
 
 /* ---------- цели недели на главной: считаются из сохранённого состояния сразу, не дожидаясь моего отчёта ---------- */
 const isoD = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 export function goalsData(G = GOALS, now = new Date()) {
   if (!G) return null;
   const todayK = isoD(now), days = []; for (let d = new Date(G.from + 'T12:00'); isoD(d) <= G.to; d.setDate(d.getDate() + 1)) days.push(isoD(d));
-  const left = days.filter(k => k > todayK).length;
-  return { G, left, over: todayK > G.to, items: G.items.map(it => {
+  return { G, over: todayK > G.to, items: G.items.map(it => {
     if (it.k === 'tr') {
       const v = CAT.days.filter(d => d.date >= G.from && d.date <= G.to).flatMap(d => Object.values((S.days[d.id] || {}).tr || {}).filter(x => x.first));
       const p = v.length ? Math.round(v.filter(x => x.fo).length / v.length * 100) : null;
       return { ...it, val: p == null ? '—' : p + '%', sub: v.length ? `${v.filter(x => x.fo).length} из ${v.length} предложений` : 'переводов на этой неделе ещё нет', ratio: p == null ? 0 : Math.min(1, p / it.target), ok: p != null && p >= it.target, goal: it.target + '%' };
     }
     if (it.k === 'full') {
-      const n = days.filter(k => k <= todayK && fullDay(k)).length, can = n + left;
-      return { ...it, val: n, sub: can < it.target ? `уже не успеть: максимум ${can}` : `осталось дней: ${left}`, ratio: Math.min(1, n / it.target), ok: n >= it.target, bad: can < it.target, goal: `${it.target} из ${days.length}` };
+      const f = fullGoal(days, it, todayK, fullDay, k => !!(S.plan[k] || {}).closed);
+      return { ...it, val: f.n, sub: f.bad ? `уже не успеть: максимум ${f.can}` : `ещё можно успеть дней: ${f.left}`, ratio: Math.min(1, f.n / it.target), ok: f.ok, bad: f.bad, goal: `${it.target} из ${f.total}` };
     }
     const st = it.ids.map(id => { const e = ERRORS.find(x => x.id === id); return e ? [e, errState(e)] : null; }).filter(Boolean);
     const going = st.filter(([, s]) => s[2] >= 1).length;
