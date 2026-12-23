@@ -2,9 +2,10 @@
    без интернета (или если сеть не ответила за 4 секунды) открывается последняя сохранённая.
    Каждый раз, когда приходит свежий content/catalog.json, докачиваются новые модули дня и темы, которых ещё нет в кэше.
    Чужие адреса (Firebase и т. п.) не трогаем. */
-const CACHE = 'english-v1', TIMEOUT = 4000;
+const CACHE = 'english-v1', TIMEOUT = 4000, SLOW_FOR = 30000;
+let slowUntil = 0; // сеть только что тормозила: полминуты отдаём сохранённое сразу, а не ждём 4 с на каждом файле
 const CORE = ['./', 'index.html', 'engine/style.css', 'engine/main.js', 'engine/core.js', 'engine/answer.js', 'engine/grammar.js', 'engine/srs.js', 'engine/srs-core.js', 'engine/constr.js',
-  'engine/days.js', 'engine/method.js', 'engine/progress.js', 'engine/goals-core.js', 'engine/search.js', 'engine/sync.js', 'engine/dynamics.js', 'engine/words.js', 'engine/vocab.js', 'engine/vocab-core.js', 'engine/games.js', 'engine/games-core.js', 'engine/rank.js',
+  'engine/days.js', 'engine/method.js', 'engine/progress.js', 'engine/goals-core.js', 'engine/search.js', 'engine/sync.js', 'engine/sync-core.js', 'engine/dynamics.js', 'engine/words.js', 'engine/vocab.js', 'engine/vocab-core.js', 'engine/games.js', 'engine/games-core.js', 'engine/rank.js',
   'engine/firebase-config.js', 'content/method/week.js', 'content/method/guides.js', 'content/method/plan.js', 'content/method/books.js',
   'me/progress.js', 'content/catalog.json', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'icon-maskable.png', 'apple-touch-icon.png'];
 
@@ -57,10 +58,11 @@ self.addEventListener('fetch', e => {
     const cached = () => caches.open(CACHE).then(c => c.match(key(req)).then(hit => hit || (req.mode === 'navigate' ? c.match(key('index.html')) : undefined)));
     const offline = () => new Response('Нет интернета, и этот файл ещё не сохранён офлайн.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
     /* сеть быстрее таймера → свежий ответ; сеть упала или тормозит → кэш; кэша нет → ждём сеть до конца */
-    const timer = new Promise(r => setTimeout(r, TIMEOUT, 'slow'));
+    const timer = new Promise(r => setTimeout(r, Date.now() < slowUntil ? 0 : TIMEOUT, 'slow'));
     try {
       const first = await Promise.race([net, timer]);
       if (first !== 'slow') return first;
+      if (Date.now() >= slowUntil) slowUntil = Date.now() + SLOW_FOR;
       return (await cached()) || await net;
     } catch (err) {
       return (await cached()) || offline();

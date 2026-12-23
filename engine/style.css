@@ -464,3 +464,6 @@ main > .inp,main > .wadd .inp,main > .trrow .inp{background:var(--card)}main .vf
 .book.reading{border-color:var(--a)}.book.done{border-color:var(--ok)}
 @media(max-width:560px){.sec,.plan-w,.goals{padding-left:16px;padding-right:16px;border-radius:20px}.nav{justify-content:flex-start;border-radius:18px}.pw-mod{flex-wrap:wrap}.pw-mod>span:first-child{max-width:none}}
 .gtiles .gk,.gslots .gk{background:var(--soft)}.letter{border:0;border-radius:20px;padding:12px 22px}
+/* ответы перестали сохраняться */
+.trouble{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;gap:16px;align-items:center;width:min(720px,calc(100vw - 32px));box-sizing:border-box;padding:14px 20px;border-radius:20px;background:var(--badbg);color:var(--ink);border:2px solid var(--bad)}
+.trouble[hidden]{display:none}.trouble span{flex:1}.trouble .btn{flex:none;margin:0}

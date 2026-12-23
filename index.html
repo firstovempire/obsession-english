@@ -6,12 +6,41 @@
 <title>English на автомате</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📘</text></svg>">
 <link rel="stylesheet" href="engine/style.css">
+<!-- все файлы запрашиваются сразу, а не цепочкой; полноту списка проверяет tests/load.test.js -->
+<link rel="preload" as="fetch" crossorigin href="content/catalog.json">
+<link rel="modulepreload" href="engine/main.js">
+<link rel="modulepreload" href="engine/core.js">
+<link rel="modulepreload" href="engine/answer.js">
+<link rel="modulepreload" href="engine/grammar.js">
+<link rel="modulepreload" href="engine/srs.js">
+<link rel="modulepreload" href="engine/constr.js">
+<link rel="modulepreload" href="engine/srs-core.js">
+<link rel="modulepreload" href="engine/days.js">
+<link rel="modulepreload" href="engine/method.js">
+<link rel="modulepreload" href="content/method/week.js">
+<link rel="modulepreload" href="content/method/guides.js">
+<link rel="modulepreload" href="content/method/plan.js">
+<link rel="modulepreload" href="content/method/books.js">
+<link rel="modulepreload" href="me/progress.js">
+<link rel="modulepreload" href="engine/dynamics.js">
+<link rel="modulepreload" href="engine/words.js">
+<link rel="modulepreload" href="engine/vocab.js">
+<link rel="modulepreload" href="engine/vocab-core.js">
+<link rel="modulepreload" href="engine/progress.js">
+<link rel="modulepreload" href="engine/goals-core.js">
+<link rel="modulepreload" href="engine/search.js">
+<link rel="modulepreload" href="engine/games.js">
+<link rel="modulepreload" href="engine/games-core.js">
+<link rel="modulepreload" href="engine/rank.js">
+<link rel="modulepreload" href="engine/sync.js">
+<link rel="modulepreload" href="engine/sync-core.js">
+<link rel="modulepreload" href="engine/firebase-config.js">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#f0eae3">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
-<!-- Этот файл не меняется. Весь контент лежит в content/, оглавление собирает node tools/build.js -->
+<!-- Весь контент лежит в content/, оглавление собирает node tools/build.js -->
 <header class="top">
   <div class="bar1"><a class="back" id="back">← Назад</a><a class="logo" href="#/">English <span>на автомате</span></a></div>
   <nav id="nav" class="nav"></nav>

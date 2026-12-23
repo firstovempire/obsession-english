@@ -1,5 +1,5 @@
 /* Точка входа: главная «Сегодня», настройки (бэкап), верхнее меню, запуск. */
-import { S, CAT, loadCatalog, route, render, show, esc, exportState, importState, hasData, setNavHook, DAY, plural, redirect } from './core.js';
+import { S, CAT, loadCatalog, route, render, show, esc, exportState, importState, hasData, setNavHook, DAY, plural, redirect, onTrouble } from './core.js';
 import * as grammar from './grammar.js';
 import * as srs from './srs.js';
 import * as days from './days.js';
@@ -68,6 +68,18 @@ function offlineSetup() {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || local)) navigator.serviceWorker.register('sw.js').catch(e => console.warn('офлайн недоступен', e));
 }
 offlineSetup();
+
+/* плашка, когда ответы перестали сохраняться */
+function troubleBar() {
+  const bar = document.createElement('div'); bar.className = 'trouble'; bar.setAttribute('role', 'alert'); bar.hidden = true; document.body.append(bar);
+  onTrouble(t => {
+    bar.hidden = !t; if (!t) return;
+    bar.innerHTML = t === 'stale' ? '<span><b>Сайт открыт в другой вкладке.</b> Там есть новые ответы. Здесь ничего не сохраняется, пока не обновишь.</span><button class="btn sm">Обновить</button>'
+      : '<span><b>Ответы не сохраняются:</b> в браузере кончилось место. Скачай прогресс и пришли мне в чат.</span><button class="btn sm">Скачать прогресс</button>';
+    bar.querySelector('button').onclick = () => t === 'stale' ? location.reload() : exportState();
+  });
+}
+troubleBar();
 
 (async function start() {
   try { await loadCatalog(); } catch (e) {

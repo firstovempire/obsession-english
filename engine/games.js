@@ -1,6 +1,6 @@
 /* Игры со словами (#/vocab/play): пары линией, пропуск в примере, собери слово, собери фразу, спринт.
    Логика в games-core.js. Игры сроки повторов не двигают: промах ставит слово в «не угаданные» (gameMark). */
-import { S, save, route, show, crumbs, esc, say, sayBtns, wireCommon } from './core.js';
+import { S, save, route, show, crumbs, esc, say, sayBtns, wireCommon, onLeave } from './core.js';
 import { vtabs, enrolledWords, gameMark, gameLog } from './vocab.js';
 import { shuffle } from './vocab-core.js';
 import { pairsRound, pairsScore, PAIR_ROUNDS, MISS_PENALTY, cloze, clozeCheck, lettersOk, scramble, lettersCheck, phraseTasks, phrasePieces, phraseCheck,
@@ -83,7 +83,7 @@ function pairs() {
         p.style.strokeDasharray = len; p.style.strokeDashoffset = len; requestAnimationFrame(() => { p.style.strokeDashoffset = 0; });
         l.classList.add('done', 'c' + (done.length % 5)); rr.classList.add('done', 'c' + (done.length % 5)); l.disabled = rr.disabled = true; done.push([l, rr, p]);
         gameMark(l.dataset.en, 'er', true); say(l.dataset.en);
-        if (done.length === r.left.length) { stop(); stop = () => {}; setTimeout(next, 650); }
+        if (done.length === r.left.length) { stop(); const t = setTimeout(next, 650); stop = () => clearTimeout(t); }
       } else {
         const p = line('gl bad', curve(anchor(l), anchor(rr))); setTimeout(() => p.remove(), 450);
         shake(l); shake(rr); misses++; miss.push(l.dataset.en); gameMark(l.dataset.en, 'er', false);
@@ -232,5 +232,5 @@ function sprint() {
 const GAME = { pairs, cloze: clozeGame, letters, phrase, sprint };
 export function register() {
   route(/^vocab\/play$/, menu);
-  route(/^vocab\/play\/(pairs|cloze|letters|phrase|sprint)$/, m => GAME[m]());
+  route(/^vocab\/play\/(pairs|cloze|letters|phrase|sprint)$/, m => { GAME[m](); onLeave(leave); });
 }

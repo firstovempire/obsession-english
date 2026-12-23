@@ -24,9 +24,8 @@ export function enrollWords() {
 const live = list => { const m = wordMap(); return list.filter(x => m.has(x.en)); };
 /* норма слов на сегодня: NORM карточек, «ещё» добавляет MORE только до перезагрузки страницы */
 let extra = 0;
-const has = en => wordMap().has(en);
-const latest = () => latestWords([...wordMap().values()], isOpen);
-const norm = () => normQueue(V(), today(), NORM + extra, has, latest());
+const latest = (m = wordMap()) => latestWords([...m.values()], isOpen);
+const norm = () => { const m = wordMap(); return normQueue(V(), today(), NORM + extra, en => m.has(en), latest(m)); }; // карта слов одна на весь подсчёт
 const waiting = () => { const n = new Set(norm().map(x => x.en + '|' + x.d)); return live(todayQueue(V(), today(), latest())).filter(x => !n.has(x.en + '|' + x.d)).length; };
 export const dueCount = () => { enrollWords(); return norm().length; };
 
@@ -104,7 +103,7 @@ const vdir = () => VDIRS.includes(S.vdir) ? S.vdir : 'mix';
 const dirBar = () => `<div class="vrrow vdir"><span class="mute">Направление:</span>${VDIRS.map(k => `<button class="btn sm ${vdir() === k ? '' : 'alt'}" data-vd="${k}" aria-pressed="${vdir() === k}">${VDIR_T[k]}</button>`).join('')}</div>`;
 
 function counts() {
-  const v = V(), all = Object.keys(v).filter(en => wordMap().has(en)), by = s => all.filter(en => status(v[en]) === s).length;
+  const v = V(), m = wordMap(), all = Object.keys(v).filter(en => m.has(en)), by = s => all.filter(en => status(v[en]) === s).length;
   return { all: all.length, due: norm().length, miss: live(missedList(v)).length, hard: live(hardList(v)).length, rest: by('rest'), learned: by('learned'), learning: by('learning'), fresh: by('new') };
 }
 /* одна строка счёта, одинаковая на «Тренировке» и в «Словаре» */

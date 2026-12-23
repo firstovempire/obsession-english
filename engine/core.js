@@ -20,7 +20,18 @@ function loadState() {
 export const S = loadState();
 let saveHook = () => {};
 export const setSaveHook = f => { saveHook = f; };
-export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { console.error(e); } saveHook(); };
+/* проблемы хранения, о которых должен узнать ученик: 'full' — запись не удалась, 'stale' — прогресс изменён в другой вкладке, '' — всё в порядке */
+let trouble = '', troubleHook = () => {};
+export const onTrouble = f => { troubleHook = f; f(trouble); };
+const setTrouble = t => { if (t !== trouble) { trouble = t; troubleHook(t); } };
+/* вкладка со старой копией прогресса больше ничего не пишет, иначе она сотрёт ответы из другой вкладки */
+export const isStale = () => trouble === 'stale';
+export const save = () => {
+  if (isStale()) return;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); setTrouble(''); } catch (e) { console.error(e); setTrouble('full'); }
+  saveHook();
+};
+if (typeof addEventListener === 'function') addEventListener('storage', e => { if (e.key === KEY && e.newValue) setTrouble('stale'); });
 try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
 export const hasData = () => Object.keys(S.tests.q).length + Object.keys(S.days).length + Object.values(S.srs).filter(r => r.n).length > 0;
 export function exportState() {
