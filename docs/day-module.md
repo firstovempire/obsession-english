@@ -53,11 +53,7 @@ think: `…`
 
 Берётся в ближайший модуль первым, после переноса строки отсюда удалить.
 
-```js
-{en:'art', pos:'n', tag:'книги и кино', ru:'искусство', src:'письмо дня', ex:'Old films are art.'},
-{en:'everything', pos:'pron', tag:'связки', ru:'всё', src:'письмо дня', ex:'There is everything I need here.'},
-{en:'title', pos:'n', tag:'книги и кино', ru:'название (книги, фильма)', src:'письмо дня', ex:'I forget the titles of films.'},
-```
+Сейчас пусто: последние три слова ушли в модуль 25.12.
 
 ## Разбор (review)
 
