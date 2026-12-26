@@ -82,7 +82,7 @@ function progress(openWords) {
       <div class="kpis k3">${[['всего', all.length], ['выучено', learned.length], ['не начаты', fresh.length]].map(([t, v]) => `<div class="kpi"><small class="mute">${t}</small><b>${v}</b></div>`).join('')}</div>
       <p class="mute">Выучено = держится неделю и дольше. <a href="#/review/all">Все фразы →</a></p>
       <p>За 7 дней: ${wk7.cards ? `повторил <b>${wk7.cards}</b>, вспомнил <b>${rec}%</b> <span class="mute">(легко ${wk7.cnt[3]} · с трудом ${wk7.cnt[2]} · частично ${wk7.cnt[1]} · не вспомнил ${wk7.cnt[0]})</span>` : '<span class="mute">повторений не было</span>'}</p>
-      ${hard.length ? `<details><summary>Трудные (${hard.length})</summary><p class="mute">Не вспомнил + частично, от 3 раз.</p><table class="ex">${hard.slice(0, 15).map(k => `<tr><td>${esc(k)}</td><td>${esc(m.get(k).ru)} · не вспомнил ${S.srs[k].l || 0}× · частично ${S.srs[k].p || 0}×</td></tr>`).join('')}</table></details>` : ''}</div>
+      ${hard.length ? `<details><summary>Самые трудные (${hard.length})</summary><p class="mute">От 3 промахов. <a href="#/review/hard">Гонять →</a></p><table class="ex">${hard.slice(0, 15).map(k => `<tr><td>${esc(k)}</td><td>${esc(m.get(k).ru)} · не вспомнил ${S.srs[k].l || 0}× · частично ${S.srs[k].p || 0}×</td></tr>`).join('')}</table></details>` : ''}</div>
   </div>
 
   <h2 id="time">Время по блокам плана</h2><p class="mute">Из виджета плана на главной. Модулей дня сделано: ${CAT.days.filter(d => isDone(d.id)).length} из ${CAT.days.length}.</p>${timeChart()}
