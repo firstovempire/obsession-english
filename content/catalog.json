@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T17:30:07.012Z",
+ "built": "2026-12-26T22:02:06.499Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -359,7 +359,24 @@
    "level": "A2",
    "group": "Времена",
    "title": "Present Continuous",
-   "ready": false
+   "desc": "Что происходит прямо сейчас: am / is / are + -ing",
+   "file": "content/grammar/A2/present-continuous.js",
+   "ready": true,
+   "total": 22,
+   "modules": [
+    {
+     "id": "idea",
+     "title": "Am / is / are + -ing",
+     "desc": "Действие идёт прямо сейчас",
+     "n": 12
+    },
+    {
+     "id": "spelling",
+     "title": "Как писать -ing",
+     "desc": "making, sitting, lying: три правила",
+     "n": 10
+    }
+   ]
   },
   {
    "id": "simple-vs-continuous",
@@ -1599,6 +1616,52 @@
       "min": 7,
       "t": "Слова",
       "d": "Норма тренажёра. Новых слов сегодня нет, только те, что ты уже учишь.",
+      "href": "#/vocab"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-27",
+   "date": "2026-12-27",
+   "type": "regular",
+   "title": "Что происходит прямо сейчас: Present Continuous",
+   "focus": "прямо сейчас → глагол с -ing · каждый день → простой глагол · предмет один и любой → a",
+   "related": [
+    "present-continuous/idea",
+    "present-continuous/spelling",
+    "articles-1/a-use"
+   ],
+   "file": "content/days/2026/12/27.js",
+   "nTr": 8,
+   "nPh": 0,
+   "hasLetter": false,
+   "hasTasks": true,
+   "tasks": [
+    "Сверх плана: у друзей"
+   ],
+   "plan": {
+    "theme": "Полчаса и к друзьям",
+    "note": "Письма сегодня нет. Новых слов и фраз тоже нет. Повторение стоит первым: вчера до него не дошло. Обзор недели завтра.",
+    "blocks": [
+     {
+      "min": 8,
+      "t": "Повторение фраз",
+      "d": "Только норма дня, а не все 75. Не вспомнил — скажи вслух 3 раза.",
+      "g": "srs",
+      "href": "#/review"
+     },
+     {
+      "min": 17,
+      "t": "Модуль дня: Present Continuous",
+      "d": "Разбор письма → теория → тест дня → разминка → 8 переводов.",
+      "g": "grammar",
+      "href": "#/day/next"
+     },
+     {
+      "min": 5,
+      "t": "Слова",
+      "d": "Сколько успеешь за 5 минут, потом стоп.",
       "href": "#/vocab"
      }
     ]
