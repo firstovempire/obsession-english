@@ -151,7 +151,7 @@ quiz: [
 
 phrases: [
 {en:'Can you wait for me?', ru:'Можешь меня подождать?', note:'wait for = ждать кого-то; can you = просьба'},
-{en:'Could you help me, please?', ru:'Можешь мне помочь, пожалуйста?', note:'could you = вежливая просьба; may you не бывает'},
+{en:'Could you help me, please?', ru:'Не мог бы ты мне помочь, пожалуйста?', note:'«не мог бы» → could you, «можешь» → can you; may you не бывает'},
 {ctx:'показываешь на что-то рядом с собой → this', en:'Look at this!', ru:'Посмотри на это!', note:'look всегда с at'}
 ],
 

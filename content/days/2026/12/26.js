@@ -3,21 +3,22 @@
    Ошибки: Is there toilet, the ticket (= любой билет), There are children and the dog in the garden (= Дети и собака в саду), the sugars.
    «Нет места» вместо «нет масла» — прочитал задание не до конца. Опечатки: pharmacer, Mu, fridje, butterin.
    Чисто: can во всех переводах, likes sleeping, has, is нигде не пропал.
-   Тема: can/mix, конец темы can. Следующая по дорожной карте — present-continuous. Письмо стоит первым: два дня подряд до него не дошло. */
+   Письмо пятничное (просьба ученика 26.12), субботнее лежит в content/characters/mr-x-draft.md. Новых слов и фраз нет: ученик хочет доучить старые.
+   Тема: could (просьба ученика: в повторении путает can / could) и can/mix, конец темы can. Следующая по дорожной карте — present-continuous. Письмо стоит первым: два дня подряд до него не дошло. */
 export default {
 type: 'regular',
 id: '2026-12-26', date: '2026-12-26',
-related: ['can/mix', 'articles-1/a-use', 'there-is/vs'],
-title: 'Can, there is, have: выбери по смыслу',
-focus: 'умею → can · есть где-то → there is · есть у меня → have · предмет один и любой → проверь артикль',
+related: ['can/could', 'can/mix', 'articles-1/a-use'],
+title: 'Can или could, there is или have',
+focus: 'можешь → can · не мог бы → could · есть где-то → there is · есть у меня → have · предмет один и любой → проверь артикль',
 
 fix: {ru:'В этом парке есть туалет?', bad:'Is there toilet in this park?', a:['Is there a toilet in this park?', 'Is there a restroom in this park?', 'Is there a bathroom in this park?', 'Are there any toilets in this park?'], note:'Туалет можно посчитать, и он любой → a. После Is there почти всегда идёт a или any.', from:'перевода, 25 декабря'},
 
-plan: {theme:'Письмо первым, 55 минут', note:'Два дня подряд до письма не доходили руки, поэтому сегодня оно стоит первым. Долги сняты. Сил мало — сделай письмо и модуль.', blocks:[
-  {min:15, t:'Mr. X: письмо + говорение', d:'Что он подарил Анне. Ответить письмом из 5 частей, потом 1 минута голосом через Win+H.', g:'writing', href:'#/day/let'},
-  {min:25, t:'Модуль дня: can, there is, have', d:'Разбор → теория → тест дня → разминка → 8 переводов.', g:'grammar', href:'#/day/next'},
+plan: {theme:'Письмо первым, час', note:'Письмо пятничное, про коробку и Анну. Новых слов и фраз сегодня нет, доучиваем старые. Долги сняты. Сил мало — сделай письмо и модуль.', blocks:[
+  {min:15, t:'Mr. X: письмо + говорение', d:'Он открыл коробку. Ответить письмом из 5 частей, потом 1 минута голосом через Win+H.', g:'writing', href:'#/day/let'},
+  {min:30, t:'Модуль дня: can / could, there is, have', d:'Разбор → теория → тест дня → разминка → 8 переводов.', g:'grammar', href:'#/day/next'},
   {min:8, t:'Повторение фраз', d:'Норма карточек. Не вспомнил — скажи вслух 3 раза.', g:'srs', href:'#/review'},
-  {min:7, t:'Слова', d:'Только норма тренажёра. Два дня пропуска, начни с неё, если не хочется писать.', href:'#/vocab'},
+  {min:7, t:'Слова', d:'Норма тренажёра. Новых слов сегодня нет, только те, что ты уже учишь.', href:'#/vocab'},
 ]},
 
 tasks: [
@@ -55,6 +56,20 @@ review: `
 <p><b>Тесты темы.</b> Полная форма can't — <b>cannot</b>, одним словом. На вопрос с can отвечает can: <i>Can you…? — No, I can't.</i> Второй раз ты прошёл этот раздел на 100%.</p>`,
 
 theory: `
+<h2>Can you или Could you</h2>
+<p>Ты писал Can you help me, а карточка ждала Could you. <b>Твой вариант был верным.</b> Виновата карточка: в ней стояло «Можешь», а это can. Две такие карточки исправлены, теперь там «Не мог бы ты».</p>
+<p>Смысл один — просьба. Разница в тоне.</p>
+<table class="ex">
+<tr><td>Можешь…? Другу, брату</td><td><b>Can you</b> close the door?</td></tr>
+<tr><td>Не мог бы ты…? Не могли бы вы…? Незнакомому, на работе</td><td><b>Could you</b> close the door, please?</td></tr>
+<tr><td>Можно мне…?</td><td><b>Can I</b> sit here?</td></tr>
+<tr><td>Можно мне…? Вежливее</td><td><b>Could I</b> sit here?</td></tr>
+</table>
+<p>Грамматика та же, что у can: could вперёд, без do, дальше голый глагол.</p>
+<div class="trap">В «<b>не</b> мог бы ты» есть «не», а в английском его нет. <s>Couldn't you close the door?</s> звучит как упрёк. <s>Could you to close</s> — лишнее to. <s>May you close</s> — так не просят.</div>
+<p>На просьбу отвечают просто: <i>Sure. · Of course. · Sorry, I can't.</i> Не <s>Yes, I could</s>.</p>
+<p class="mute">Could бывает и прошедшим: «мог, умел». Это будет позже, сейчас учи только просьбу.</p>
+
 <h2>Русское «есть» и «можно»: четыре разных предложения</h2>
 <p>Все куски ты уже знаешь. Сегодня учимся выбирать. Сначала пойми смысл, потом бери слово.</p>
 <table class="ex">
@@ -136,13 +151,13 @@ quiz: [
   'My boss is':'Начальница не телефоны.',
   'At my boss there are':'Калька с русского «у начальницы».',
   'My boss can':'Can = «умеет», и пропал глагол.'}},
-{hint:'Подсказка: у неё не получается или она так решила?', q:"My aunt ___ TV. She thinks it's boring.", ru:'Моя тётя не смотрит телевизор. Ей скучно.', err:'can', a:"doesn't watch", w:{
-  "doesn't watch":'Это её выбор → doesn\'t + голый глагол.',
-  "can't watch":'= «не может смотреть». А она просто не хочет.',
-  "don't watch":'Aunt = she → doesn\'t.',
-  "doesn't watches":'После doesn\'t нет -s.',
-  "isn't watch":'Is и watch вместе не ставят.',
-  "doesn't can watch":'Doesn\'t и can вместе не ставят.'}},
+{hint:'Подсказка: русское «не» здесь отрицание или вежливость?', q:'Ты в поезде. Как вежливо сказать незнакомому: «Не могли бы вы передвинуть сумку?»', err:'can', a:'Could you move your bag, please?', w:{
+  'Could you move your bag, please?':'«Не могли бы вы» → Could you + голый глагол.',
+  "Couldn't you move your bag, please?":'Звучит как упрёк. Русское «не» тут не переводится.',
+  'Could you to move your bag, please?':'После could нет to.',
+  'Do you could move your bag, please?':'Do с could не ставят.',
+  'May you move your bag, please?':'May you в просьбах не говорят.',
+  'Could I move your bag, please?':'Так ты предлагаешь передвинуть сам.'}},
 {hint:'Подсказка: есть ли в этом предложении действие?', q:'Winter nights here can ___ very long.', ru:'Зимние ночи здесь бывают очень длинными.', err:'be-missing', a:'be', w:{
   be:'Long — не действие. После can голая форма → be.',
   are:'После can голая форма, поэтому не are.',
@@ -157,13 +172,13 @@ quiz: [
   "He like drawing, but he can't draw horses.":'He → likes.',
   "He likes drawing, but he doesn't can draw horses.":'Doesn\'t и can вместе не ставят.',
   "He likes drawing, but can't he draw horses.":'Это порядок вопроса.'}},
-{hint:'Подсказка: где в вопросе стоит can и кто действует?', q:'Ты в кафе и ищешь, где зарядить телефон. Что спросишь?', err:'question-form', a:'Where can I charge my phone?', w:{
-  'Where can I charge my phone?':'Where → can → I → глагол.',
-  'Where I can charge my phone?':'Порядок утверждения.',
-  'Where can charge my phone?':'Пропало I.',
-  'Where do I can charge my phone?':'Do с can не ставят.',
-  'Where can I charging my phone?':'После can голый глагол.',
-  'Where is can I charge my phone?':'Is и can вместе не ставят.'}},
+{hint:'Подсказка: кто будет действовать и какой глагол идёт после could?', q:'___ your pen for a minute?', ru:'Можно мне вашу ручку на минуту? (вежливо)', err:'question-form', a:'Could I use', w:{
+  'Could I use':'Действуешь ты → Could I + голый глагол.',
+  'Could you use':'Так ты просишь его самого писать своей ручкой.',
+  'I could use':'Порядок утверждения.',
+  'Could I to use':'После could нет to.',
+  'Could I using':'После could голый глагол.',
+  'Do I could use':'Do с could не ставят.'}},
 {hint:'Подсказка: сколько раз предмет уже назвали?', q:'There is a key in the box. ___ is very small.', ru:'В коробке есть ключ. Ключ очень маленький.', err:'article-the', a:'The key', w:{
   'The key':'Ключ уже назвали → тот самый → the.',
   'A key':'A = какой-то новый ключ.',
@@ -171,13 +186,13 @@ quiz: [
   'There key':'There тут не нужен: говорим, какой ключ.',
   'The keys':'Ключ один, и глагол is.',
   'An key':'Key начинается с согласного звука, и нужен the.'}},
-{hint:'Подсказка: разрешают тебе или ты просишь другого?', q:'Соседи шумят. Ты просишь их говорить тише. Что скажешь?', err:'can', a:'Can you speak quietly, please?', w:{
-  'Can you speak quietly, please?':'Действуют они → Can you. Как говорить → quietly.',
-  'Can I speak quietly, please?':'Так ты просишь разрешения сам.',
-  'Can you speak quiet, please?':'Как говорить? → quietly, с -ly.',
-  'Can you to speak quietly, please?':'После can нет to.',
-  'Do you can speak quietly, please?':'Do лишний.',
-  'You can speak quietly, please?':'Порядок утверждения.'}},
+{hint:'Подсказка: на просьбу отвечают согласием, а не временем глагола.', q:'Could you carry this box? — ___', ru:'Не мог бы ты отнести эту коробку? — Конечно.', err:'can', a:'Sure, no problem.', w:{
+  'Sure, no problem.':'Обычный ответ на просьбу.',
+  'Yes, I could.':'Так на просьбу не отвечают: выходит «да, мог бы».',
+  'Yes, I do.':'Отвечает на Do you…?',
+  'Yes, I am.':'Отвечает на Are you…?',
+  'Yes, you could.':'Просили тебя, а не его.',
+  'Yes, I can to.':'После can нет to, и глагол оборван.'}},
 {hint:'Подсказка: проверь число у обоих слов.', q:'There ___ on my desk.', ru:'На моём столе две чашки и ноутбук.', err:'plural-noun', a:'are two cups and a laptop', w:{
   'are two cups and a laptop':'Первыми идут чашки, их две → are. Ноутбук один → a.',
   'are two cup and a laptop':'Две → cups.',
@@ -207,58 +222,44 @@ translate: [
 {ru:'Собака на кухне, а кошки на диване.', a:['The dog is in the kitchen, and the cats are on the sofa.', 'The dog is in the kitchen, and the cats are on the couch.', 'The dog is in the kitchen, but the cats are on the sofa.', 'The dog is in the kitchen, but the cats are on the couch.'], note:'Говорим, где они → The … is, the … are. У каждой половины свой глагол.'},
 {ru:'Мой папа не умеет готовить, но он может заказать пиццу.', a:["My dad can't cook, but he can order a pizza.", "My dad can't cook, but he can order pizza.", "My father can't cook, but he can order a pizza.", "My father can't cook, but he can order pizza."], note:'После can и can\'t голый глагол, без -s.'},
 {ru:'В этом чае нет сахара.', a:['There is no sugar in this tea.', "There isn't any sugar in this tea."], note:'Сахар — вещество → is, без -s.'},
-{ru:'Летом здесь бывает очень жарко.', a:['It can be very hot here in summer.', 'It can be very hot here in the summer.', 'In summer it can be very hot here.', 'In the summer it can be very hot here.', 'It can be really hot here in summer.', 'Summer here can be very hot.', 'Summers here can be very hot.'], note:'«Бывает» → can be. Подлежащее для погоды — it.'},
+{ru:'Не могли бы вы открыть окно, пожалуйста?', a:['Could you open the window, please?', 'Could you please open the window?', 'Please, could you open the window?'], note:'«Не могли бы вы» → Could you, без not. Окно в этой комнате → the.'},
 {ru:'Я не ем мясо, но люблю рыбу.', a:["I don't eat meat, but I like fish.", "I don't eat meat, but I love fish."], note:'Это выбор → don\'t, а не can\'t. Мясо и рыба вообще → без артикля.'},
-{ru:'Я не вижу твою машину. Где она?', a:["I can't see your car. Where is it?", "I don't see your car. Where is it?"], note:'Не получается увидеть → can\'t see. Машина уже названа → it.'}
-],
-
-phrases: [
-{en:'Can you give me a hand?', ru:'Поможешь мне? (руками, с делом)', note:'дословно «можешь дать мне руку»; действуешь ты → Can you', tag:'люди'},
-{en:'You never know.', ru:'Никогда не знаешь (как повернётся).', note:'так говорят, когда шанс есть; never без don\'t', tag:'мысль'}
-],
-
-vocab: [
-{en:'own', pos:'adj', tag:'связки', ru:'собственный, свой', src:'письмо дня', ex:'I have my own room.'},
-{en:'teach', pos:'v', tag:'действия', ru:'учить (кого-то), преподавать', src:'письмо дня', ex:'Can you teach me?'},
-{en:'note', pos:'n', tag:'книги и кино', ru:'записка, заметка', src:'письмо дня', ex:'There is a note on the door.'},
-{en:'crime', pos:'n', tag:'мысль', ru:'преступление', src:'письмо дня', ex:'Is it a crime to sleep all day?'},
-{en:'pharmacy', pos:'n', tag:'дом и город', ru:'аптека', src:'твой перевод 25.12', ex:'The pharmacy is next to the bank.'},
-{en:'fridge', pos:'n', tag:'дом и город', ru:'холодильник', src:'твой перевод 25.12', ex:'There is some milk in the fridge.'}
+{ru:'Можешь подождать меня здесь?', a:['Can you wait for me here?', 'Could you wait for me here?'], note:'«Можешь» → Can you. Could тоже верно, только вежливее. Ждать кого-то → wait for.'}
 ],
 
 letter: {
 from: 'Mr. X',
 text: `Hi, my young bro!
 
-It's Saturday, and the shop is full. People come back with books they already have. One man says: "My aunt gives me the same book every year." He isn't angry. He just wants coffee.
+Merry Christmas! The shop is closed today, so I'm at home with Plato. There is snow on the window, and there is hot coffee in my cup. It's a good morning.
 
-Now, Anna. It's six in the morning, and I still have no gift for her. I look at three thousand books, and I can't choose one. They all have a price. Then I look at my own shelf at home. There is an old book there: "The Old Man and the Sea", the one for a dollar. There are notes in it. A boy of eighteen wrote them, and he knows everything about life.
+Now, the box. I know you want to know. I opened it very slowly, because Plato was on my knees and he can't wait for anything. Inside there is a small silver bell. And there is a note: "For Plato. Now you can always hear him. Anna."
 
-At ten Anna comes in. I give her the book and say: "You can't buy this one." She opens it and reads my notes. She doesn't say a word. Then she laughs. On page twenty there is a note: "This fish is my math teacher." I don't remember this at all, but I think the boy was right.
+Anna! So now I know her name. After three weeks of coffee.
 
-Do you write in your books? Some of my customers say it's a crime. For me, a book with notes is a letter from an old friend.
+Plato hates the bell. He can open doors, he can steal fish, he can sleep on any book in the shop. But he can't walk quietly now. He looks at me like I am the bad man in this story.
 
-And here is the big news. Anna can dance. She teaches children in a small school near the church. I tell her that I can't dance at all. She looks at my shoes for a long time and says: "I can teach you. Monday, at seven." I say: "I'm 42, and I have two left feet." She says: "You never know."
+Anna doesn't talk much, but she sees everything. It's a small gift, and it's perfect. I think the best gifts are like that. They don't say "look how much money I have". They say "I see you". Do you have a gift like that at home, one you can't throw away?
 
-So now I'm a little scared. You told me that you start again every winter, with small steps. I like that. What do you say to yourself on the first day, when nothing works?
+But now I have a problem. Anna comes tomorrow at ten, and I have nothing for her. I can give her a book, of course. I have three thousand of them. But can a bookseller give a book? Or is it too easy? You can be honest with me.
 
-Plato is under the table. He doesn't move, because then the bell can't ring. He is a smart cat.
+I can't make anything with my hands. I can't cook, I can't dance, and you know about my guitar. But I can make good coffee, and I can listen. My grandfather always said: "One thing you do well is enough." I like that, but I'm not sure he was right. I still want to learn to dance. Don't laugh. What about you? You can do things with computers that look like magic to me. Is there something you can't do, but really want to?
 
-There is no new letter from you on my table. It's OK, holidays are holidays. But my coffee is better with your letters. How are you these days? Five sentences are enough for me.
+My last letter is still with you. You can answer it, or you can leave it. No debts at Christmas.
 
-Your scared old bro,
+Warm evenings to you,
 X`,
-gloss: [['books they already have','книги, которые у них уже есть'],['They all have a price','У них у всех есть цена'],['the one for a dollar','та, что за доллар'],['A boy of eighteen wrote them','их написал восемнадцатилетний парень (прошлое)'],["She doesn't say a word",'она не говорит ни слова'],['my math teacher','мой учитель математики'],["I don't remember this at all",'я совсем этого не помню'],['the boy was right','парень был прав (прошлое)'],['customers','покупатели'],['a crime','преступление'],['two left feet','«две левые ноги» — так говорят о том, кто не умеет танцевать'],['a little scared','немного напуган'],['You told me','ты говорил мне (прошлое)'],['when nothing works','когда ничего не получается'],["the bell can't ring",'колокольчик не может звенеть'],['holidays are holidays','праздники есть праздники']]
+gloss: [['I opened it very slowly','я открыл её очень медленно (прошлое)'],['on my knees','у меня на коленях'],['a small silver bell','маленький серебряный колокольчик'],['a note','записка'],['After three weeks of coffee','После трёх недель кофе'],['hates','ненавидит'],['quietly','тихо'],['like I am the bad man in this story','как будто я злодей в этой истории'],['look how much money I have','смотри, сколько у меня денег'],['one you can\'t throw away','такой, который ты не можешь выбросить'],['a bookseller','продавец книг'],['with my hands','своими руками'],['you know about my guitar','про мою гитару ты знаешь'],['One thing you do well is enough','Одного дела, которое ты делаешь хорошо, достаточно'],['I\'m not sure he was right','я не уверен, что он был прав'],['Don\'t laugh','Не смейся'],['that look like magic to me','которые для меня похожи на магию'],['No debts at Christmas','Никаких долгов в Рождество']]
 },
 
 write: {
-task: 'Письмо Mr. X, 80–120 слов, 5 частей. 1) Приветствие и как ты в эти дни. 2) Его подарок Анне: что ты об этом думаешь. 3) Пишешь ли ты в своих книгах и почему. 4) Что ты говоришь себе в первый день, когда начинаешь заново. Дай ему совет про танцы. 5) Твой вопрос ему и подпись. Нет сил — напиши пять предложений, по одному на часть. Это лучше пустого поля. Перед отправкой проверь каждый предмет: a, the или ничего.',
-words: ['Sorry for the late reply.', 'I think your gift is…', 'I write / I don\'t write in my books, because…', 'On the first day I say to myself: …', 'You can start with…', 'You never know.', 'Can you…?']
+task: 'Полноценное письмо Mr. X, 80–120 слов, 5 частей. 1) Приветствие, поздравь с Рождеством, как прошёл твой сочельник (можно в настоящем времени). 2) Коробка: что думаешь об Анне и колокольчике. 3) Подарок, который ты не можешь выбросить. 4) Совет: можно ли продавцу книг дарить книгу, что ещё он может ей подарить. 5) Чего ты не умеешь, но очень хочешь, твой вопрос ему и подпись. Перед отправкой проверь каждый can: после него голый глагол.',
+words: ['Merry Christmas!', 'I think Anna is…', 'I have a … from my … I can\'t throw it away.', 'You can give her a…', 'I can …, but I can\'t …', 'I really want to learn to…', 'Can you…?']
 },
 
 speak: {
-task: '1 минута через Win+H: «My first day of something new». Как ты начинаешь новое: что трудно, что помогает.',
-plan: ['Начни: It\'s hard for me to start.', 'В первый день: On the first day I can\'t…', 'Что помогает: There is one thing that helps me: …', 'Что ты уже умеешь: Now I can…', 'Итог: Small steps are better than… ']
+task: '1 минута через Win+H: «What I can and can\'t do». Что ты умеешь, чего не умеешь, чему хочешь научиться.',
+plan: ['Начни: I can do some things well.', 'Умею: I can… I can also…', "Не умею: I can't… because…", 'Хочу: I really want to learn to…', 'Итог: I think one thing you do well is enough. / is not enough.']
 },
 
 think: `

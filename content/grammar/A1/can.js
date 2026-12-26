@@ -250,6 +250,64 @@ questions: [
 ]},
 
 /* ============ 4 ============ */
+{ id:'could', title:'Could you…? Вежливая просьба', desc:'Можешь → can, не мог бы → could',
+theory: `
+<p>Can you…? и Could you…? — обе просьбы верные. Could звучит мягче.</p>
+${ex([
+ ['Можешь…? Другу','<b>Can you</b> turn off the TV?'],
+ ['Не мог бы ты…? Не могли бы вы…?','<b>Could you</b> turn off the TV, please?'],
+ ['Можно мне…? Вежливо','<b>Could I</b> take this chair?'],
+])}
+<h2>Строится как can</h2>
+<p>Could вперёд, потом кто, потом голый глагол. Без do и без to.</p>
+<div class="trap"><b>Ловушка.</b> В «не мог бы» есть «не», в английском его нет: <s>Couldn't you turn off…?</s> → Could you turn off…?</div>
+<h2>Ответ</h2>
+<p>Sure. · Of course. · Sorry, I can't. Не <s>Yes, I could</s>.</p>
+<div class="rule"><b>Проверка:</b> «можешь» → can. «Не мог бы, не могли бы» → could.</div>`,
+questions: [
+{q:'Excuse me, ___ me the way to the station?',a:'could you show',ru:'Извините, не могли бы вы показать мне дорогу к вокзалу?',w:{
+ 'could you show':'«Не могли бы вы» → could you + голый глагол.',
+ 'could you to show':'После could нет to.',
+ "couldn't you show":'Звучит как упрёк. «Не» тут не переводится.',
+ 'do you could show':'Do с could не ставят.'}},
+{q:'Ты просишь официанта принести меню. Что вежливее?',a:'Could you bring the menu, please?',w:{
+ 'Could you bring the menu, please?':'Could и please — вежливая просьба.',
+ 'Bring the menu.':'Это приказ.',
+ 'May you bring the menu, please?':'May you в просьбах не говорят.',
+ 'You could bring the menu, please?':'Порядок утверждения.'}},
+{q:'___ your phone, please? Mine is dead.',a:'Could I use',ru:'Можно мне ваш телефон? Мой разрядился.',w:{
+ 'Could I use':'Действую я → Could I.',
+ 'Could you use':'Так ты просишь его самого звонить.',
+ 'I could use':'Порядок утверждения.',
+ 'Could I using':'После could голый глагол.'}},
+{q:'Could you wait a minute? — ___',a:'Of course.',ru:'Не могли бы вы подождать минуту? — Конечно.',w:{
+ 'Of course.':'Обычное согласие на просьбу.',
+ 'Yes, I could.':'На просьбу так не отвечают.',
+ 'Yes, I do.':'Отвечает на Do you…?',
+ 'Yes, I am.':'Отвечает на Are you…?'}},
+{q:'Could your brother ___ us with the car?',a:'help',ru:'Не мог бы твой брат помочь нам с машиной?',w:{
+ help:'После could голый глагол.',
+ helps:'После could нет -s.',
+ 'to help':'После could нет to.',
+ helping:'-ing после could не ставят.'}},
+{q:'Найди предложение БЕЗ ошибки.',a:'Could you write your name here, please?',w:{
+ 'Could you write your name here, please?':'Could + you + голый глагол.',
+ 'Could you writes your name here, please?':'После could нет -s.',
+ 'Could write your name here, please?':'Пропало you.',
+ 'Are you could write your name here, please?':'Are и could вместе не ставят.'}},
+{q:'Can you lend me ten euros? Это верная просьба к другу?',a:'Да, другу так и говорят.',w:{
+ 'Да, другу так и говорят.':'Can you — обычная просьба.',
+ 'Нет, просьба бывает только с could.':'Could вежливее, но can тоже верно.',
+ 'Нет, нужно May you.':'May you в просьбах не говорят.',
+ 'Нет, нужно Do you can.':'Do с can не ставят.'}},
+{q:'Could you help me? — Sorry, I ___. I am busy.',a:"can't",ru:'Не мог бы ты мне помочь? — Извини, не могу. Я занят.',w:{
+ "can't":'Отказ говорят через can\'t.',
+ "don't":'= «не помогаю». Нужно «не могу».',
+ "am not":'Отвечает на Are you…?',
+ "couldn't":'= «не мог» в прошлом.'}},
+]},
+
+/* ============ 5 ============ */
 { id:'mix', title:'Всё вместе', desc:'Can, can\'t, don\'t, there is: выбери по смыслу',
 theory: `
 <p>Три вопроса, и can стоит на месте.</p>
