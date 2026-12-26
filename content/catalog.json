@@ -1,5 +1,5 @@
 {
- "built": "2026-12-26T17:06:44.295Z",
+ "built": "2026-12-26T17:30:07.012Z",
  "groups": [
   "Основа предложения: глагол",
   "Времена",
@@ -1611,35 +1611,54 @@
    "ru": "Я пытаюсь понять, как устроено общество.",
    "note": "try to + глагол",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "I try to understand how society works."
+   ]
   },
   {
    "en": "I keep reading, even when it's hard.",
    "ru": "Я продолжаю читать, даже когда трудно.",
    "note": "keep + -ing, even when",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "I keep reading even if it's hard.",
+    "I keep reading even when it's difficult.",
+    "I continue reading even when it's hard.",
+    "I continue to read even when it's hard."
+   ]
   },
   {
    "en": "I make an effort to speak every day.",
    "ru": "Я стараюсь (прилагаю усилия) говорить каждый день.",
    "note": "make an effort to + глагол, а не -ing",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "I try to speak every day.",
+    "I make an effort to talk every day."
+   ]
   },
   {
    "en": "I want to learn to think in English.",
    "ru": "Я хочу научиться думать на английском.",
    "note": "learn to + глагол = научиться",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "I want to learn how to think in English."
+   ]
   },
   {
    "en": "I practice speaking every morning.",
    "ru": "Я практикую говорение каждое утро.",
    "note": "practice + -ing",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "I practise speaking every morning."
+   ]
   },
   {
    "en": "You've got to read this book.",
@@ -1647,21 +1666,33 @@
    "note": "",
    "ctx": "книга у тебя в руках → this",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "You have to read this book.",
+    "You must read this book.",
+    "You need to read this book."
+   ]
   },
   {
    "en": "Don't worry about mistakes.",
    "ru": "Не переживай из-за ошибок.",
    "note": "worry about",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "Don't worry about your mistakes.",
+    "Don't worry about making mistakes."
+   ]
   },
   {
    "en": "I don't care about money.",
    "ru": "Мне всё равно на деньги.",
    "note": "care about",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "Money doesn't matter to me."
+   ]
   },
   {
    "en": "It's worth it.",
@@ -1669,7 +1700,10 @@
    "note": "",
    "ctx": "про дело, о котором уже говорили: it = «оно»",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "It's worth the effort."
+   ]
   },
   {
    "en": "It's better to start over.",
@@ -1677,70 +1711,114 @@
    "note": "it's better to + глагол",
    "ctx": "it без конкретной вещи: «лучше…»",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "It's better to start again.",
+    "It's better to begin again.",
+    "It's better to start from scratch."
+   ]
   },
   {
    "en": "I'm looking for a good book about Aristotle.",
    "ru": "Я ищу хорошую книгу об Аристотеле.",
    "note": "look for = искать",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "I'm looking for a good book on Aristotle."
+   ]
   },
   {
    "en": "Health is more important than money.",
    "ru": "Здоровье важнее денег.",
    "note": "more important than",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "Health matters more than money."
+   ]
   },
   {
    "en": "According to my plan, I study for an hour a day.",
    "ru": "Согласно моему плану, я занимаюсь час в день.",
    "note": "",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "According to my plan, I study an hour a day.",
+    "According to my plan, I study one hour a day.",
+    "According to my plan, I study for one hour a day.",
+    "According to my plan, I study for an hour every day.",
+    "According to my plan, I study an hour every day."
+   ]
   },
   {
    "en": "What is the cause of the problem?",
    "ru": "В чём причина проблемы?",
    "note": "the cause of",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "What's the reason for the problem?",
+    "What causes the problem?",
+    "What is the cause of this problem?"
+   ]
   },
   {
    "en": "I get distracted easily.",
    "ru": "Я легко отвлекаюсь.",
    "note": "",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "I get easily distracted.",
+    "I'm easily distracted."
+   ]
   },
   {
    "en": "You need willpower to learn a language.",
    "ru": "Чтобы выучить язык, нужна сила воли.",
    "note": "",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "To learn a language, you need willpower.",
+    "Learning a language takes willpower.",
+    "It takes willpower to learn a language."
+   ]
   },
   {
    "en": "Learning gives me pleasure.",
    "ru": "Учёба доставляет мне удовольствие.",
    "note": "",
    "src": "Из твоих отчётов",
-   "day": ""
+   "day": "",
+   "alt": [
+    "Studying gives me pleasure.",
+    "I enjoy learning.",
+    "I enjoy studying."
+   ]
   },
   {
    "en": "What a nice way to spend our last day!",
    "ru": "Какой приятный способ провести наш последний день!",
    "note": "Over the Garden Wall, 6 серия · What a + прилагательное + существительное",
    "src": "Из видео",
-   "day": ""
+   "day": "",
+   "alt": [
+    "What a pleasant way to spend our last day!",
+    "What a lovely way to spend our last day!"
+   ]
   },
   {
    "en": "He's an outcast.",
    "ru": "Он изгой. Его отвергли все.",
    "note": "Over the Garden Wall, 6 серия",
    "src": "Из видео",
-   "day": ""
+   "day": "",
+   "alt": [
+    "He's an outcast. Everyone rejected him."
+   ]
   },
   {
    "en": "It's finally over.",
@@ -1748,7 +1826,12 @@
    "note": "Over the Garden Wall, 6 серия",
    "ctx": "про долгое дело, о котором все знают (неделя, экзамен) → it",
    "src": "Из видео",
-   "day": ""
+   "day": "",
+   "alt": [
+    "Finally, it's over.",
+    "It's over at last.",
+    "At last it's over."
+   ]
   },
   {
    "en": "It's not my fault.",
@@ -1763,7 +1846,12 @@
    "ru": "Приятно познакомиться.",
    "note": "",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "It's nice to meet you.",
+    "Pleased to meet you.",
+    "Good to meet you."
+   ]
   },
   {
    "en": "I live in Germany.",
@@ -1777,35 +1865,56 @@
    "ru": "Я учу английский.",
    "note": "запомни целиком",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "I'm studying English.",
+    "I study English."
+   ]
   },
   {
    "en": "My English isn't very good yet.",
    "ru": "Мой английский пока не очень хороший.",
    "note": "yet в конце = «пока ещё»",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "My English is not so good yet.",
+    "My English isn't that good yet.",
+    "My English isn't really good yet."
+   ]
   },
   {
    "en": "I'm at a beginner level, but I'm making progress.",
    "ru": "Я на начальном уровне, но я прогрессирую.",
    "note": "",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "I'm a beginner, but I'm making progress.",
+    "I'm at the beginner level, but I'm making progress."
+   ]
   },
   {
    "en": "What do you do?",
    "ru": "Чем ты занимаешься? (работа, дело)",
    "note": "Не «что ты делаешь сейчас»: это вопрос о профессии",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "What do you do for a living?",
+    "What do you do for work?"
+   ]
   },
   {
    "en": "I'm interested in philosophy.",
    "ru": "Мне интересна философия.",
    "note": "interested IN, и обязательно am",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "Philosophy interests me.",
+    "I find philosophy interesting."
+   ]
   },
   {
    "en": "I want to read Aristotle in English.",
@@ -1819,14 +1928,22 @@
    "ru": "Чем ты увлекаешься?",
    "note": "разговорное",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "What are you interested in?",
+    "What are your hobbies?"
+   ]
   },
   {
    "en": "How about you?",
    "ru": "А ты? А как насчёт тебя?",
    "note": "возвращаешь вопрос собеседнику",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "What about you?",
+    "And you?"
+   ]
   },
   {
    "en": "That's a good question. Let me think.",
@@ -1834,7 +1951,11 @@
    "note": "выигрываешь время, чтобы собрать фразу",
    "ctx": "тебе задали вопрос, отвечаешь на чужие слова → that",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "Good question. Let me think.",
+    "That's a good question. Let me think about it."
+   ]
   },
   {
    "en": "Could you say that again, please?",
@@ -1842,21 +1963,43 @@
    "note": "",
    "ctx": "про то, что сейчас сказал собеседник → that",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "Can you say that again, please?",
+    "Can you repeat that, please?",
+    "Could you repeat that, please?",
+    "Could you please repeat that?",
+    "Could you please say that again?",
+    "Could you repeat, please?",
+    "Could you repeat it, please?"
+   ]
   },
   {
    "en": "Could you speak more slowly, please?",
    "ru": "Не могли бы вы говорить помедленнее?",
    "note": "",
    "src": "26 ноября · Кто я и чем занимаюсь",
-   "day": "2026-11-26"
+   "day": "2026-11-26",
+   "alt": [
+    "Can you speak more slowly, please?",
+    "Can you speak slower, please?",
+    "Could you speak more slowly?",
+    "Could you please speak more slowly?",
+    "Could you speak slower, please?",
+    "Could you speak slower?",
+    "Could you speak a bit more slowly, please?"
+   ]
   },
   {
    "en": "I work for an IT company.",
    "ru": "Я работаю в IT-компании.",
    "note": "for an: IT читается «ай-ти»",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "I work at an IT company.",
+    "I work in an IT company."
+   ]
   },
   {
    "en": "I automate business processes.",
@@ -1870,14 +2013,25 @@
    "ru": "Я обычно встаю в семь.",
    "note": "usually стоит перед глаголом",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "I usually wake up at seven.",
+    "I usually get up at 7.",
+    "I usually get up at seven o'clock.",
+    "Usually I get up at seven."
+   ]
   },
   {
    "en": "I don't have much free time.",
    "ru": "У меня мало свободного времени.",
    "note": "",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "I have little free time.",
+    "I don't have a lot of free time.",
+    "I haven't got much free time."
+   ]
   },
   {
    "en": "It's hard, but it's worth it.",
@@ -1885,28 +2039,46 @@
    "note": "",
    "ctx": "про учёбу, она уже названа → it",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "It's difficult, but it's worth it.",
+    "It's tough, but it's worth it."
+   ]
   },
   {
    "en": "Studying every day isn't easy.",
    "ru": "Заниматься каждый день непросто.",
    "note": "действие как подлежащее = -ing",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "It's not easy to study every day.",
+    "Learning every day isn't easy."
+   ]
   },
   {
    "en": "Learning a language takes time.",
    "ru": "Изучение языка требует времени.",
    "note": "takes с -s: подлежащее одно действие",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "It takes time to learn a language.",
+    "Learning a language requires time.",
+    "Learning languages takes time."
+   ]
   },
   {
    "en": "I watch TV series in English.",
    "ru": "Я смотрю сериалы на английском.",
    "note": "series, не serials",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "I watch series in English.",
+    "I watch TV shows in English.",
+    "I watch shows in English."
+   ]
   },
   {
    "en": "I'm not sure about that.",
@@ -1914,14 +2086,21 @@
    "note": "",
    "ctx": "про то, что сказал собеседник → that",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "I'm not sure about it.",
+    "I'm not certain about that."
+   ]
   },
   {
    "en": "What does your day look like?",
    "ru": "Как выглядит твой день?",
    "note": "",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "What's your day like?"
+   ]
   },
   {
    "en": "It depends.",
@@ -1929,7 +2108,11 @@
    "note": "",
    "ctx": "ответ «смотря как»: it без конкретной вещи",
    "src": "27 ноября · Мой обычный день",
-   "day": "2026-11-27"
+   "day": "2026-11-27",
+   "alt": [
+    "That depends.",
+    "Depends."
+   ]
   },
   {
    "en": "Me too. / Me neither.",
@@ -1943,56 +2126,88 @@
    "ru": "У меня сбит режим сна.",
    "note": "не mode, не mood",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "My sleep schedule is messed up.",
+    "My sleep schedule is off."
+   ]
   },
   {
    "en": "I'm trying to fix my sleep schedule.",
    "ru": "Я пытаюсь наладить режим.",
    "note": "",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "I'm trying to fix my schedule.",
+    "I'm trying to fix my routine."
+   ]
   },
   {
    "en": "I work from home.",
    "ru": "Я работаю из дома, удалённо.",
    "note": "",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "I work remotely.",
+    "I work remotely from home."
+   ]
   },
   {
    "en": "He works at a factory.",
    "ru": "Он работает на заводе.",
    "note": "factory, не fabric (это ткань)",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "He works in a factory."
+   ]
   },
   {
    "en": "What do you do on weekends?",
    "ru": "Что ты делаешь по выходным?",
    "note": "",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "What do you do on the weekend?",
+    "What do you do on the weekends?",
+    "What do you do at the weekend?",
+    "What do you do at weekends?"
+   ]
   },
   {
    "en": "See you on Monday!",
    "ru": "Увидимся в понедельник!",
    "note": "",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "See you Monday!"
+   ]
   },
   {
    "en": "I'm at work right now.",
    "ru": "Я сейчас на работе.",
    "note": "at work, не on work",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "I'm at work now.",
+    "I'm at work at the moment.",
+    "Right now I'm at work."
+   ]
   },
   {
    "en": "I go to the gym after work.",
    "ru": "После работы я хожу в зал.",
    "note": "the gym, но after work",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "After work I go to the gym."
+   ]
   },
   {
    "en": "in my free time",
@@ -2006,14 +2221,21 @@
    "ru": "Я увлекаюсь видеоиграми.",
    "note": "",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "I enjoy video games.",
+    "I like video games."
+   ]
   },
   {
    "en": "Maybe.",
    "ru": "Может быть.",
    "note": "одним словом",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "Perhaps."
+   ]
   },
   {
    "en": "What do you think about it?",
@@ -2021,7 +2243,13 @@
    "note": "",
    "ctx": "фильм или идея уже названы → it",
    "src": "28 ноября · Где и когда",
-   "day": "2026-11-28"
+   "day": "2026-11-28",
+   "alt": [
+    "What do you think of it?",
+    "What do you think about this?",
+    "What do you think of this?",
+    "What do you think about that?"
+   ]
   },
   {
    "en": "What's that called in English?",
@@ -2029,7 +2257,11 @@
    "note": "самая нужная фраза для разговора с носителем",
    "ctx": "показываешь на предмет в стороне, слова не знаешь → that",
    "src": "30 ноября · Это и то",
-   "day": "2026-11-30"
+   "day": "2026-11-30",
+   "alt": [
+    "What do you call that in English?",
+    "How do you say that in English?"
+   ]
   },
   {
    "en": "That's a good question.",
@@ -2037,7 +2269,10 @@
    "note": "",
    "ctx": "ответ на вопрос собеседника → that",
    "src": "30 ноября · Это и то",
-   "day": "2026-11-30"
+   "day": "2026-11-30",
+   "alt": [
+    "Good question."
+   ]
   },
   {
    "en": "That's right.",
@@ -2045,7 +2280,12 @@
    "note": "",
    "ctx": "согласен с тем, что сказал собеседник → that",
    "src": "30 ноября · Это и то",
-   "day": "2026-11-30"
+   "day": "2026-11-30",
+   "alt": [
+    "Right.",
+    "That's correct.",
+    "Exactly."
+   ]
   },
   {
    "en": "That sounds great!",
@@ -2053,7 +2293,13 @@
    "note": "",
    "ctx": "друг предложил план, отвечаешь на его слова → that",
    "src": "30 ноября · Это и то",
-   "day": "2026-11-30"
+   "day": "2026-11-30",
+   "alt": [
+    "Sounds great!",
+    "It sounds great!",
+    "That sounds good!",
+    "Sounds good!"
+   ]
   },
   {
    "en": "This is my friend Erich.",
@@ -2069,7 +2315,11 @@
    "note": "",
    "ctx": "место прямо рядом с тобой → this",
    "src": "30 ноября · Это и то",
-   "day": "2026-11-30"
+   "day": "2026-11-30",
+   "alt": [
+    "Is this place free?",
+    "Is this seat available?"
+   ]
   },
   {
    "en": "How much is this?",
@@ -2077,14 +2327,24 @@
    "note": "",
    "ctx": "держишь вещь в руке → this",
    "src": "30 ноября · Это и то",
-   "day": "2026-11-30"
+   "day": "2026-11-30",
+   "alt": [
+    "How much does this cost?",
+    "How much is it?",
+    "How much does it cost?"
+   ]
   },
   {
    "en": "These days I'm reading a lot.",
    "ru": "В последнее время я много читаю.",
    "note": "these days = в последнее время",
    "src": "30 ноября · Это и то",
-   "day": "2026-11-30"
+   "day": "2026-11-30",
+   "alt": [
+    "I'm reading a lot these days.",
+    "Lately I've been reading a lot.",
+    "I've been reading a lot lately."
+   ]
   },
   {
    "en": "That's all.",
@@ -2092,14 +2352,20 @@
    "note": "на слух «зэтс-ол», почти слитно",
    "ctx": "закончил говорить, про всё сказанное → that",
    "src": "1 декабря · Walks, likes reading, is walking",
-   "day": "2026-12-01"
+   "day": "2026-12-01",
+   "alt": [
+    "That's it."
+   ]
   },
   {
    "en": "I'm into philosophy.",
    "ru": "Я увлекаюсь философией.",
    "note": "be into = увлекаться, очень разговорное",
    "src": "1 декабря · Walks, likes reading, is walking",
-   "day": "2026-12-01"
+   "day": "2026-12-01",
+   "alt": [
+    "I'm interested in philosophy."
+   ]
   },
   {
    "en": "I'm not really into it.",
@@ -2107,7 +2373,11 @@
    "note": "",
    "ctx": "занятие уже названо (футбол, игра) → it",
    "src": "1 декабря · Walks, likes reading, is walking",
-   "day": "2026-12-01"
+   "day": "2026-12-01",
+   "alt": [
+    "I'm not really interested in it.",
+    "It doesn't really interest me."
+   ]
   },
   {
    "en": "What do you mean?",
@@ -2121,14 +2391,22 @@
    "ru": "Я с тобой согласен.",
    "note": "без am: не I am agree",
    "src": "1 декабря · Walks, likes reading, is walking",
-   "day": "2026-12-01"
+   "day": "2026-12-01",
+   "alt": [
+    "I agree."
+   ]
   },
   {
    "en": "I don't agree.",
    "ru": "Я не согласен.",
    "note": "agree это глагол → don't, не I'm not agree",
    "src": "1 декабря · Walks, likes reading, is walking",
-   "day": "2026-12-01"
+   "day": "2026-12-01",
+   "alt": [
+    "I disagree.",
+    "I don't agree with you.",
+    "I disagree with you."
+   ]
   },
   {
    "en": "What's it about?",
@@ -2136,28 +2414,42 @@
    "note": "it: фильм уже назван",
    "ctx": "фильм или книга уже названы → it",
    "src": "1 декабря · Walks, likes reading, is walking",
-   "day": "2026-12-01"
+   "day": "2026-12-01",
+   "alt": [
+    "What's this about?"
+   ]
   },
   {
    "en": "I enjoy talking about life.",
    "ru": "Мне нравится говорить о жизни.",
    "note": "enjoy + -ing, всегда",
    "src": "1 декабря · Walks, likes reading, is walking",
-   "day": "2026-12-01"
+   "day": "2026-12-01",
+   "alt": [
+    "I like talking about life.",
+    "I like to talk about life.",
+    "I love talking about life."
+   ]
   },
   {
    "en": "I'm up to my ears in work.",
    "ru": "Я по уши в работе.",
    "note": "up to my ears = по уши, с to be: I'm",
    "src": "2 декабря · Один глагол, свой предлог",
-   "day": "2026-12-02"
+   "day": "2026-12-02",
+   "alt": [
+    "I'm up to my neck in work."
+   ]
   },
   {
    "en": "What's your opinion?",
    "ru": "Каково твоё мнение?",
    "note": "what's = what is; с opinion нужен is, а с think нужен do",
    "src": "2 декабря · Один глагол, свой предлог",
-   "day": "2026-12-02"
+   "day": "2026-12-02",
+   "alt": [
+    "What do you think?"
+   ]
   },
   {
    "en": "Could you tell me more about it?",
@@ -2165,21 +2457,41 @@
    "note": "«не мог бы» → could you, «можешь» → can you; may you не бывает",
    "ctx": "тема уже названа → it",
    "src": "2 декабря · Один глагол, свой предлог",
-   "day": "2026-12-02"
+   "day": "2026-12-02",
+   "alt": [
+    "Can you tell me more about it?",
+    "Could you tell me more about that?",
+    "Could you please tell me more about it?",
+    "Could you tell me more about this?",
+    "Could you tell me about it in more detail?"
+   ]
   },
   {
    "en": "I usually listen to music when I work.",
    "ru": "Обычно я слушаю музыку, когда работаю.",
    "note": "listen to; music без a",
    "src": "2 декабря · Один глагол, свой предлог",
-   "day": "2026-12-02"
+   "day": "2026-12-02",
+   "alt": [
+    "Usually I listen to music when I work.",
+    "I usually listen to music while I work.",
+    "I usually listen to music when I'm working.",
+    "I usually listen to music while I'm working.",
+    "When I work, I usually listen to music."
+   ]
   },
   {
    "en": "Take your time.",
    "ru": "Не торопись.",
    "note": "не «отнимает время»",
    "src": "2 декабря · Один глагол, свой предлог",
-   "day": "2026-12-02"
+   "day": "2026-12-02",
+   "alt": [
+    "Don't rush.",
+    "Don't hurry.",
+    "There's no hurry.",
+    "There's no rush."
+   ]
   },
   {
    "en": "I don't know what she looks like.",
@@ -2193,14 +2505,23 @@
    "ru": "Можешь меня подождать?",
    "note": "wait for = ждать кого-то; can you = просьба",
    "src": "3 декабря · Половина среды",
-   "day": "2026-12-03"
+   "day": "2026-12-03",
+   "alt": [
+    "Could you wait for me?"
+   ]
   },
   {
    "en": "Could you help me, please?",
    "ru": "Не мог бы ты мне помочь, пожалуйста?",
    "note": "«не мог бы» → could you, «можешь» → can you; may you не бывает",
    "src": "3 декабря · Половина среды",
-   "day": "2026-12-03"
+   "day": "2026-12-03",
+   "alt": [
+    "Could you please help me?",
+    "Can you help me, please?",
+    "Can you please help me?",
+    "Could you give me a hand, please?"
+   ]
   },
   {
    "en": "Look at this!",
@@ -2208,7 +2529,11 @@
    "note": "look всегда с at",
    "ctx": "показываешь на что-то рядом с собой → this",
    "src": "3 декабря · Половина среды",
-   "day": "2026-12-03"
+   "day": "2026-12-03",
+   "alt": [
+    "Take a look at this!",
+    "Have a look at this!"
+   ]
   },
   {
    "en": "That's not a bad idea.",
@@ -2216,7 +2541,11 @@
    "note": "that = «это» в ответ на слова собеседника",
    "ctx": "отвечаешь на чужое предложение → that",
    "src": "4 декабря · Этот, тот и одна больница",
-   "day": "2026-12-04"
+   "day": "2026-12-04",
+   "alt": [
+    "Not a bad idea.",
+    "It's not a bad idea."
+   ]
   },
   {
    "en": "This one or that one?",
@@ -2224,7 +2553,10 @@
    "note": "one заменяет предмет, чтобы не повторять слово",
    "ctx": "один предмет рядом с тобой, другой дальше",
    "src": "4 декабря · Этот, тот и одна больница",
-   "day": "2026-12-04"
+   "day": "2026-12-04",
+   "alt": [
+    "This or that?"
+   ]
   },
   {
    "en": "These are my favorites.",
@@ -2232,7 +2564,12 @@
    "note": "these + are: много, рядом; favorites здесь существительное, поэтому -s",
    "ctx": "показываешь на свои вещи рядом → these",
    "src": "4 декабря · Этот, тот и одна больница",
-   "day": "2026-12-04"
+   "day": "2026-12-04",
+   "alt": [
+    "These are my favourites.",
+    "These are my favorite ones.",
+    "These are my favourite ones."
+   ]
   },
   {
    "en": "That's very kind of you.",
@@ -2240,7 +2577,15 @@
    "note": "that: отвечаешь на поступок собеседника",
    "ctx": "тебе помогли или что-то подарили → that",
    "src": "5 декабря · Это: it, this, that",
-   "day": "2026-12-05"
+   "day": "2026-12-05",
+   "alt": [
+    "That's so kind of you.",
+    "That's very nice of you.",
+    "It's very kind of you.",
+    "It's very nice of you.",
+    "That's really kind of you.",
+    "That's very sweet of you."
+   ]
   },
   {
    "en": "It's up to you.",
@@ -2248,7 +2593,13 @@
    "note": "it без конкретной вещи: «решение за тобой»",
    "ctx": "друг спрашивает, куда пойти, а тебе всё равно → it",
    "src": "5 декабря · Это: it, this, that",
-   "day": "2026-12-05"
+   "day": "2026-12-05",
+   "alt": [
+    "You decide.",
+    "It's your decision.",
+    "It's your choice.",
+    "It's your call."
+   ]
   },
   {
    "en": "What's this?",
@@ -2256,7 +2607,10 @@
    "note": "this: вещь рядом, в руке",
    "ctx": "держишь в руке незнакомую вещь → this",
    "src": "5 декабря · Это: it, this, that",
-   "day": "2026-12-05"
+   "day": "2026-12-05",
+   "alt": [
+    "What is this thing?"
+   ]
   },
   {
    "en": "That makes sense.",
@@ -2264,7 +2618,12 @@
    "note": "that: оцениваешь чужие слова. Makes с -s: that = оно",
    "ctx": "друг объяснил, почему он так сделал → that",
    "src": "7 декабря · После выходных: «это» в деле",
-   "day": "2026-12-07"
+   "day": "2026-12-07",
+   "alt": [
+    "Makes sense.",
+    "It makes sense.",
+    "That's logical."
+   ]
   },
   {
    "en": "It doesn't matter.",
@@ -2272,7 +2631,11 @@
    "note": "it: про ситуацию вообще. Matter = иметь значение, действие → doesn't",
    "ctx": "друг извиняется, что опоздал, а тебе всё равно → it",
    "src": "7 декабря · После выходных: «это» в деле",
-   "day": "2026-12-07"
+   "day": "2026-12-07",
+   "alt": [
+    "That doesn't matter.",
+    "It's not important."
+   ]
   },
   {
    "en": "This is my favorite place.",
@@ -2280,21 +2643,32 @@
    "note": "this: показываешь рядом",
    "ctx": "показываешь гостю место в своей комнате → this",
    "src": "7 декабря · После выходных: «это» в деле",
-   "day": "2026-12-07"
+   "day": "2026-12-07",
+   "alt": [
+    "This is my favourite place.",
+    "This is my favorite spot.",
+    "This is my favourite spot."
+   ]
   },
   {
    "en": "We're on the same team.",
    "ru": "Мы в одной команде.",
    "note": "из твоей сцены Infinity Train. On the team: «в команде»",
    "src": "8 декабря · Много: -s, -es, people, children",
-   "day": "2026-12-08"
+   "day": "2026-12-08",
+   "alt": [
+    "We're in the same team."
+   ]
   },
   {
    "en": "I'm not a morning person.",
    "ru": "Я не жаворонок.",
    "note": "person = один человек, people = много",
    "src": "8 декабря · Много: -s, -es, people, children",
-   "day": "2026-12-08"
+   "day": "2026-12-08",
+   "alt": [
+    "I'm not an early bird."
+   ]
   },
   {
    "en": "Good things take time.",
@@ -2308,7 +2682,11 @@
    "ru": "Сиди спокойно и жди.",
    "note": "из Infinity Train: «Sit tight, and I'll…»",
    "src": "10 декабря · Герои, полки и контент",
-   "day": "2026-12-10"
+   "day": "2026-12-10",
+   "alt": [
+    "Sit still and wait.",
+    "Hang tight."
+   ]
   },
   {
    "en": "The more, the better.",
@@ -2322,14 +2700,21 @@
    "ru": "Я не люблю толпы.",
    "note": "crowd → crowds: про толпы вообще",
    "src": "10 декабря · Герои, полки и контент",
-   "day": "2026-12-10"
+   "day": "2026-12-10",
+   "alt": [
+    "I don't like big crowds."
+   ]
   },
   {
    "en": "I highly recommend it.",
    "ru": "Очень советую.",
    "note": "recommend + it, вещь уже названа",
    "src": "11 декабря · It, Sartre’s и концовка",
-   "day": "2026-12-11"
+   "day": "2026-12-11",
+   "alt": [
+    "I really recommend it.",
+    "I strongly recommend it."
+   ]
   },
   {
    "en": "It's not for everyone.",
@@ -2343,14 +2728,27 @@
    "ru": "Я попробую.",
    "note": "I'll = I will, пока как готовая фраза: «но я попробую» из твоего письма",
    "src": "11 декабря · It, Sartre’s и концовка",
-   "day": "2026-12-11"
+   "day": "2026-12-11",
+   "alt": [
+    "I'll try.",
+    "I'll try it.",
+    "I'll give it a go.",
+    "I'll give it a shot."
+   ]
   },
   {
    "en": "I see your point.",
    "ru": "Понимаю, о чём ты.",
    "note": "point = мысль, довод. Можно спорить дальше: I see your point, but…",
    "src": "12 декабря · Это книга, полки и уловки",
-   "day": "2026-12-12"
+   "day": "2026-12-12",
+   "alt": [
+    "I get your point.",
+    "I understand your point.",
+    "I see what you mean.",
+    "I understand what you mean.",
+    "I know what you mean."
+   ]
   },
   {
    "en": "On the surface, it's my choice.",
@@ -2358,7 +2756,11 @@
    "note": "on the surface = на первый взгляд, из твоего письма",
    "ctx": "про выбор: на первый взгляд это (выбор) → it",
    "src": "12 декабря · Это книга, полки и уловки",
-   "day": "2026-12-12"
+   "day": "2026-12-12",
+   "alt": [
+    "At first glance, it's my choice.",
+    "At first sight, it's my choice."
+   ]
   },
   {
    "en": "What was your first book?",
@@ -2372,14 +2774,23 @@
    "ru": "Как прошёл твой день?",
    "note": "how: ответ — оценка (fine, long). Was = прошедшее от is, пока как готовая фраза",
    "src": "16 декабря · Как = what или how",
-   "day": "2026-12-16"
+   "day": "2026-12-16",
+   "alt": [
+    "How did your day go?"
+   ]
   },
   {
    "en": "How do you spell it?",
    "ru": "Как это пишется (по буквам)?",
    "note": "how: спрашиваешь способ. Spell = называть буквы",
    "src": "16 декабря · Как = what или how",
-   "day": "2026-12-16"
+   "day": "2026-12-16",
+   "alt": [
+    "How is it spelled?",
+    "How is it spelt?",
+    "How do you spell that?",
+    "How do you spell this?"
+   ]
   },
   {
    "en": "What's it like?",
@@ -2387,21 +2798,33 @@
    "note": "what … like: like в конце уже значит «как»",
    "ctx": "спрашиваешь о незнакомом месте или опыте → it",
    "src": "16 декабря · Как = what или how",
-   "day": "2026-12-16"
+   "day": "2026-12-16",
+   "alt": [
+    "How is it?"
+   ]
   },
   {
    "en": "I'm low on energy today.",
    "ru": "У меня сегодня мало сил.",
    "note": "low on = «мало чего-то»: low on money, low on time",
    "src": "17 декабря · Короткий день: what, how и «мне трудно»",
-   "day": "2026-12-17"
+   "day": "2026-12-17",
+   "alt": [
+    "I don't have much energy today.",
+    "I have little energy today.",
+    "Today I'm low on energy.",
+    "I don't have a lot of energy today."
+   ]
   },
   {
    "en": "One step at a time.",
    "ru": "По шагу за раз. / Не всё сразу.",
    "note": "готовая фраза, когда задача кажется огромной",
    "src": "17 декабря · Короткий день: what, how и «мне трудно»",
-   "day": "2026-12-17"
+   "day": "2026-12-17",
+   "alt": [
+    "Step by step."
+   ]
   },
   {
    "en": "It's too much for me right now.",
@@ -2409,28 +2832,49 @@
    "note": "too much = слишком много; it — про ситуацию целиком",
    "ctx": "всё сразу кажется тяжёлым → it",
    "src": "18 декабря · Too или very, to + глагол",
-   "day": "2026-12-18"
+   "day": "2026-12-18",
+   "alt": [
+    "Right now it's too much for me.",
+    "It's too much for me now.",
+    "It's too much for me at the moment.",
+    "This is too much for me right now."
+   ]
   },
   {
    "en": "I want to try.",
    "ru": "Я хочу попробовать.",
    "note": "want + to + голый глагол",
    "src": "18 декабря · Too или very, to + глагол",
-   "day": "2026-12-18"
+   "day": "2026-12-18",
+   "alt": [
+    "I want to try it.",
+    "I'd like to try.",
+    "I'd like to try it."
+   ]
   },
   {
    "en": "Sorry for the late reply.",
    "ru": "Извини, что долго не отвечал.",
    "note": "готовая фраза для писем; sorry for + что",
    "src": "19 декабря · Likes + -ing, good или well",
-   "day": "2026-12-19"
+   "day": "2026-12-19",
+   "alt": [
+    "I'm sorry for the late reply.",
+    "Sorry for the late response.",
+    "Sorry for replying so late.",
+    "Sorry for not replying for so long.",
+    "Sorry it took me so long to reply."
+   ]
   },
   {
    "en": "I'm burned out.",
    "ru": "Я выгорел.",
    "note": "burned out = выгоревший, состояние, как I'm tired",
    "src": "19 декабря · Likes + -ing, good или well",
-   "day": "2026-12-19"
+   "day": "2026-12-19",
+   "alt": [
+    "I'm burnt out."
+   ]
   },
   {
    "en": "I'm back.",
@@ -2452,28 +2896,52 @@
    "ru": "Какой в этом смысл?",
    "note": "point = смысл; the — смысл этой ситуации, он один",
    "src": "22 декабря · A или the: глубже",
-   "day": "2026-12-22"
+   "day": "2026-12-22",
+   "alt": [
+    "What's the point of this?",
+    "What's the point of it?"
+   ]
   },
   {
    "en": "There's no rush.",
    "ru": "Спешить некуда.",
    "note": "rush = спешка; no rush = «не торопись»",
    "src": "23 декабря · There is / there are",
-   "day": "2026-12-23"
+   "day": "2026-12-23",
+   "alt": [
+    "No rush.",
+    "There's no hurry.",
+    "No hurry.",
+    "There's no need to hurry.",
+    "There's no need to rush."
+   ]
   },
   {
    "en": "Is there anything I can do?",
    "ru": "Я могу чем-то помочь?",
    "note": "anything в вопросе = «что-нибудь»",
    "src": "23 декабря · There is / there are",
-   "day": "2026-12-23"
+   "day": "2026-12-23",
+   "alt": [
+    "Is there anything I can do to help?",
+    "Can I help you with anything?",
+    "Can I help with anything?",
+    "Can I do anything to help?",
+    "Can I help you?",
+    "Can I help?"
+   ]
   },
   {
    "en": "There's nothing to lose.",
    "ru": "Терять нечего.",
    "note": "nothing = ничего, уже отрицание",
    "src": "24 декабря · Is there…? · there is или it",
-   "day": "2026-12-24"
+   "day": "2026-12-24",
+   "alt": [
+    "We have nothing to lose.",
+    "I have nothing to lose.",
+    "You have nothing to lose."
+   ]
   },
   {
    "en": "I really like it.",
@@ -2481,7 +2949,13 @@
    "note": "really + глагол; very с глаголом не ставят",
    "ctx": "друг спросил, как тебе «Носферату» → it",
    "src": "24 декабря · Is there…? · there is или it",
-   "day": "2026-12-24"
+   "day": "2026-12-24",
+   "alt": [
+    "I like it a lot.",
+    "I like it very much.",
+    "I really love it.",
+    "I like it so much."
+   ]
   },
   {
    "en": "I can't wait!",
@@ -2495,7 +2969,13 @@
    "ru": "Можно тебя кое о чём спросить?",
    "note": "действую я → Can I",
    "src": "25 декабря · Can: умею, могу, можно",
-   "day": "2026-12-25"
+   "day": "2026-12-25",
+   "alt": [
+    "Can I ask you a question?",
+    "May I ask you something?",
+    "Could I ask you something?",
+    "Can I ask you about something?"
+   ]
   }
  ],
  "words": [

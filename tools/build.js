@@ -124,6 +124,16 @@ for (const f of walk(C('days')).sort()) {
     nTr: (d.translate || []).length, nPh: (d.phrases || []).length, hasLetter: !!d.letter, hasTasks: !!(d.tasks && d.tasks.length), tasks: (d.tasks || []).map(t => t.block), ...(d.plan ? { plan: d.plan } : {}) });
 }
 
+/* другие верные ответы к фразам: content/alt.js */
+const alts = (await load(C('alt.js'))).default, byEn = new Map(cards.map(c => [c.en, c]));
+for (const [en, list] of Object.entries(alts)) {
+  const c = byEn.get(en), seen = new Set([norm(en)]);
+  if (!c) { err('content/alt.js', `фразы нет в базе: «${en}»`); continue; }
+  if (!Array.isArray(list) || !list.length) { err('content/alt.js', `пустой список: «${en}»`); continue; }
+  list.forEach(a => { if (seen.has(norm(a))) err('content/alt.js', `вариант повторяется: «${a}»`); seen.add(norm(a)); });
+  c.alt = list;
+}
+
 dupes(words).forEach(x => err('слова', 'слово уже было в другом модуле: ' + x));
 
 /* ---------- итог ---------- */

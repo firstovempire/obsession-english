@@ -1,7 +1,8 @@
 /* Интервальное повторение фраз. Тексты карточек берутся из каталога (исправил опечатку в контенте — исправилось везде),
    прогресс по карточке лежит в S.srs[en] = {b: ступень, due, …}, поля описаны в srs-core.js. */
-import { S, save, CAT, DAY, today, route, show, crumbs, esc, norm, diff, say, sayBtns, wireCommon, plural, iso } from './core.js';
+import { S, save, CAT, DAY, today, route, show, crumbs, esc, diff, say, sayBtns, wireCommon, plural, iso } from './core.js';
 import { constrOf } from './constr.js';
+import { matchPhrase } from './answer.js';
 import { pickNorm, spreadBacklog, kindOf, answer, requeue, dayState, fromLog, missedKeys, hardKeys, inMissed, hitsOf, missCount, shownCount, MISS_OUT, HARD_IN, HARD_OUT } from './srs-core.js';
 
 export const LEARNED = 3;
@@ -134,9 +135,9 @@ function review(drill) {
       <div class="trrow"><input class="inp" id="ri" autocomplete="off" spellcheck="false" placeholder="Enter = показать ответ"><button class="btn" id="rv">Показать</button></div><div id="rfb"></div>`, cr);
     const inp = document.getElementById('ri'), fb = document.getElementById('rfb'); inp.focus(); t0 = Date.now();
     const reveal = () => {
-      const v = inp.value.trim(), ok = v && norm(v) === norm(c.en);
+      const v = inp.value.trim(), { ok, exact, best } = matchPhrase(v, c.en, c.alt);
       inp.disabled = true; document.getElementById('rv').remove(); say(c.en);
-      fb.innerHTML = `<div class="why ${ok ? 'ok' : ''}"><b class="h">${ok ? 'Точно' : 'Ответ'}</b><p class="df">${v && !ok ? diff(v, c.en) : esc(c.en)}</p>${c.ctx && c.ctx.includes(' → ') ? `<p class="mute">«Это»: ${esc(c.ctx)}</p>` : ''}${c.note ? `<p class="mute">${c.note}</p>` : ''}${sayBtns(c.en)}</div>
+      fb.innerHTML = `<div class="why ${ok ? 'ok' : ''}"><b class="h">${exact ? 'Точно' : ok ? 'Тоже верно' : 'Ответ'}</b><p class="df">${v && !ok ? diff(v, best) : esc(ok ? best : c.en)}</p>${exact || best === c.en ? '' : `<p>Фраза базы: <b>${esc(c.en)}</b></p>`}${c.alt ? `<details><summary>Так тоже верно</summary><p>${c.alt.map(esc).join('<br>')}</p></details>` : ''}${c.ctx && c.ctx.includes(' → ') ? `<p class="mute">«Это»: ${esc(c.ctx)}</p>` : ''}${c.note ? `<p class="mute">${c.note}</p>` : ''}${sayBtns(c.en)}</div>
         <p class="mute">Как вспомнил? Клавиши 1–4. <b>Частично</b> = вспомнил смысл или половину фразы, но не всю (не то слово, нет предлога). После 1 и 2 фраза вернётся.</p><div class="btns g4"><button class="btn alt g" data-g="0">1 · Не вспомнил</button><button class="btn alt g" data-g="1">2 · Частично</button><button class="btn alt g" data-g="2">3 · С трудом</button><button class="btn ${ok ? '' : 'alt '}g" data-g="3">4 · Легко</button></div>
         <p><button class="lnk" id="off">Знаю намертво или фраза не нужна → убрать из повторения</button></p>`;
       wireCommon(fb);

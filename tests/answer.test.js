@@ -54,3 +54,17 @@ test('старая ошибка: несколько пропусков подр�
 test('старая ошибка: целиком неверный ответ зачёркнут весь, текст экранирован', () => {
   assert.equal(pastError('<b>', ['Hello']), '<del>&lt;b&gt;</del>');
 });
+
+/* фразы повторения: другие верные ответы (26.12) */
+const { matchPhrase } = await import('../engine/answer.js');
+test('фраза базы: точный ответ, другой верный, неверный, пустой', () => {
+  const main = 'Could you help me, please?', alt = ['Can you help me, please?', 'Could you please help me?'];
+  assert.deepEqual(matchPhrase('could you help me please', main, alt), { ok: true, exact: true, best: main });
+  assert.deepEqual(matchPhrase('Can you help me please', main, alt), { ok: true, exact: false, best: alt[0] });
+  const bad = matchPhrase('Can you to help me please', main, alt); assert.equal(bad.ok, false); assert.equal(bad.best, alt[0]);
+  assert.equal(matchPhrase('', main, alt).ok, false); assert.equal(matchPhrase('  ', main).ok, false);
+  assert.equal(matchPhrase('May you help me, please?', main, alt).ok, false);
+});
+test('у фразы без вариантов сокращение и полная форма равны, другой ответ неверный', () => {
+  assert.equal(matchPhrase('I am back', "I'm back.").exact, true); assert.equal(matchPhrase('I back', "I'm back.").ok, false);
+});

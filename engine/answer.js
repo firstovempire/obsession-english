@@ -23,6 +23,13 @@ export function compare(answer, variants) {
   return { ok: min === 0, best, rest };
 }
 
+/* фраза повторения: main — фраза базы, alt — другие верные ответы.
+   ok — ответ верный, exact — совпал с фразой базы, best — с чем сравнивать, если не совпал (при равенстве фраза базы) */
+export function matchPhrase(answer, main, alt = []) {
+  const { ok, best } = compare(answer, [main, ...alt]);
+  return { ok: ok && !!norm(answer), exact: norm(answer) === norm(main), best };
+}
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export function diff(user, model) { // подсветка: чего не хватает (ins) и что лишнее (del), по словам
   const a = user.trim().split(/\s+/).filter(Boolean), b = model.trim().split(/\s+/), k = norm;
