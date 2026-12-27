@@ -4,7 +4,8 @@
    Список всех слов живёт в «Словаре» (words.js), коллекции и направление — в блоке «Свой набор» на «Тренировке».
    Прогресс: S.vocab[en] = {er, re, t}; журнал ответов S.vlog[время] = {e, d, g, c, up} (60 дней). */
 import { S, save, CAT, DAY, today, iso, route, show, crumbs, esc, say, sayBtns, wireCommon, diff, plural, dayName, monName, redirect, refreshNav, rerender } from './core.js';
-import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, trackWord, suggest, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, latestWords, NORM, MORE, posLabel } from './vocab-core.js';
+import { grade, unlockRe, check, todayQueue, missedList, hardList, status, isKnown, session, fresh, STREAK, swipe, tilt, glow, SWIPE, collections, monthReviewDue, pickRandom, trackWord, suggest, withDir, VDIRS, shuffle, MISS_OUT, sessionMisses, normQueue, latestWords, normSize, MORE, posLabel } from './vocab-core.js';
+import { vocabMin } from './method.js';
 
 const V = () => S.vocab || (S.vocab = {});
 /* все слова: из модулей и свои. Свои с теми же en перекрываются словами модуля */
@@ -22,10 +23,10 @@ export function enrollWords() {
   if (ch) save();
 }
 const live = list => { const m = wordMap(); return list.filter(x => m.has(x.en)); };
-/* норма слов на сегодня: NORM карточек, «ещё» добавляет MORE только до перезагрузки страницы */
+/* норма слов на сегодня: по минутам «Слов» в плане дня, «ещё» добавляет MORE только до перезагрузки страницы */
 let extra = 0;
 const latest = (m = wordMap()) => latestWords([...m.values()], isOpen);
-const norm = () => { const m = wordMap(); return normQueue(V(), today(), NORM + extra, en => m.has(en), latest(m)); }; // карта слов одна на весь подсчёт
+const norm = () => { const m = wordMap(); return normQueue(V(), today(), normSize(vocabMin()) + extra, en => m.has(en), latest(m)); }; // карта слов одна на весь подсчёт
 const waiting = () => { const n = new Set(norm().map(x => x.en + '|' + x.d)); return live(todayQueue(V(), today(), latest())).filter(x => !n.has(x.en + '|' + x.d)).length; };
 export const dueCount = () => { enrollWords(); return norm().length; };
 
@@ -114,6 +115,7 @@ function home() {
   <div class="btns">${c.due ? `<a class="btn" href="#/vocab/go">Начать: ${c.due}</a>` : '<span class="badge ok">✓ норма на сегодня сделана</span>'}
     ${c.miss ? `<a class="btn alt" href="#/vocab/miss">Не угаданные: ${c.miss}</a>` : ''}${c.hard ? `<a class="btn alt" href="#/vocab/hard">Трудные: ${c.hard}</a>` : ''}</div>
   ${d !== 'mix' && (c.miss || c.hard) ? `<p class="mute">«Не угаданные» и «Трудные» сейчас идут ${VDIR_T[d].toLowerCase()}. Поменять можно в «Своём наборе».</p>` : ''}
+  <p class="mute">Норма дня: ${normSize(vocabMin())} карточек${vocabMin() ? ` на ${vocabMin()} мин по плану` : ''}. Остальные подождут, это не долг.</p>
   ${statLine()}
   ${c.all ? setHtml() : '<p>Пока пусто: слова появятся с модулем дня.</p>'}
   <details><summary>Как это работает</summary>

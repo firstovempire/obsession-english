@@ -1,6 +1,6 @@
 /* Модули дня: архив год → месяц → число, страница модуля, отчёт для Claude. */
 import { S, save, CAT, loadModule, route, show, crumbs, link, esc, fmt, plain, diff, sayBtns, wireCommon, copyText, dayName, monName, plural, loading, iso, redirect } from './core.js';
-import { compare, pastError } from './answer.js';
+import { compare, pastError, quizOptions } from './answer.js';
 import { enrollDay, todayList, srsReport } from './srs.js';
 import { modScore, mastery, topicEntry, PASS, testRuns } from './grammar.js';
 import { planReport, factMin, readingNow } from './method.js';
@@ -99,24 +99,40 @@ const trReport = (items, bucket) => {
 };
 
 /* ---------- тест дня ----------
-   Свои вопросы в модуле: quiz: [{q, ru?, hint?, a, w: {вариант: почему}, err?}]. Варианты = ключи w (6–8 штук, сборка требует от 6),
-   порядок перемешивается при каждом показе, цветных подсказок нет. Ответ один раз: первый клик и есть результат (s.qz[i] = {v, fo}). */
+   Свои вопросы в модуле: quiz: [{q, ru?, hint?, a, w: {вариант: почему}, err?}]. Варианты = ключи w, на экране их 4 (quizOptions в answer.js),
+   порядок перемешивается при каждом показе, цветных подсказок нет. Клик только выделяет, ответ засчитывается один раз по кнопке «Проверить» (s.qz[i] = {v, fo}). */
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const qzText = q => esc(q.q).replace(/___/g, '<span class="gap">&nbsp;</span>');
 const qzLong = q => Object.keys(q.w).some(k => k.length > 12);
 const qzOpt = x => x === '—' ? '— <small class="mute">ничего</small>' : esc(x);
 function wireQuiz(d, s, onChange) {
-  const B = s.qz || (s.qz = {});
-  document.querySelectorAll('.qz').forEach(box => {
-    const i = +box.dataset.i, q = d.quiz[i], ord = shuffle(Object.keys(q.w)), ob = box.querySelector('.opts'), fb = box.querySelector('.trfb');
+  const B = s.qz || (s.qz = {}), boxes = [...document.querySelectorAll('.qz')];
+  boxes.forEach((box, bi) => {
+    const i = +box.dataset.i, q = d.quiz[i], ord = shuffle(quizOptions(q, (B[i] || {}).v)), ob = box.querySelector('.opts'), fb = box.querySelector('.trfb');
+    let pick = null; // выделенный вариант: до «Проверить» его можно менять, в результат он не идёт
+    const choose = o => { pick = o; ob.querySelectorAll('.opt').forEach(b => { const on = b.dataset.o === o; b.classList.toggle('sel', on); b.setAttribute('aria-pressed', on); }); fb.querySelector('.qgo').disabled = false; };
+    const check = () => { if (pick === null || B[i]) return; B[i] = { v: pick, fo: pick === q.a }; save(); render(); onChange(); box.focus({ preventScroll: true }); };
     const render = () => {
       const r = B[i];
-      ob.innerHTML = ord.map(o => `<button class="opt${r ? (o === q.a ? ' ok' : o === r.v ? ' bad' : '') : ''}" data-o="${esc(o)}"${r ? ' disabled' : ''}><span>${qzOpt(o)}</span></button>`).join('');
-      if (!r) { fb.innerHTML = ''; ob.querySelectorAll('.opt').forEach(b => b.onclick = () => { B[i] = { v: b.dataset.o, fo: b.dataset.o === q.a }; save(); render(); onChange(); }); return; }
+      ob.innerHTML = ord.map((o, n) => `<button class="opt${r ? (o === q.a ? ' ok' : o === r.v ? ' bad' : '') : ''}" data-o="${esc(o)}"${r ? ' disabled' : ' aria-pressed="false"'}><kbd>${n + 1}</kbd><span>${qzOpt(o)}</span></button>`).join('');
+      if (!r) {
+        fb.innerHTML = '<div class="btns sm"><button class="btn qgo" disabled>Проверить</button></div>';
+        ob.querySelectorAll('.opt').forEach(b => b.onclick = () => choose(b.dataset.o)); fb.querySelector('.qgo').onclick = check; return;
+      }
       const why = (x, c, h) => `<div class="why ${c}"><b class="h">${h}</b>${q.w[x]}</div>`, rest = ord.filter(x => x !== q.a && x !== r.v);
       fb.innerHTML = (r.fo ? `<p class="res ok">Верно</p>` : `<p class="res bad">Неверно</p>${why(r.v, 'bad', `Твой ответ «${esc(r.v)}»: почему нет`)}`) +
         (q.ru ? `<p class="mute">${esc(q.ru)}</p>` : '') + why(q.a, 'ok', `Правильно «${esc(q.a)}»: почему`) +
         `<details><summary>Почему не остальные</summary>${rest.map(x => why(x, '', `«${esc(x)}»`)).join('')}</details>`;
+    };
+    /* клавиши работают в том вопросе, где фокус: цифра выделяет, Enter проверяет, ещё раз Enter — следующий вопрос */
+    box.onkeydown = e => {
+      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      const o = !B[i] && /^[1-9]$/.test(e.key) && ord[e.key - 1];
+      if (o) { e.preventDefault(); return choose(o); }
+      if (e.key !== 'Enter' || (e.target !== box && !e.target.matches('.opt,.qgo'))) return;
+      if (!B[i]) { if (pick !== null) { e.preventDefault(); check(); } return; }
+      const nx = boxes.slice(bi + 1).find(x => !B[x.dataset.i]);
+      if (nx) { e.preventDefault(); nx.focus({ preventScroll: true }); nx.scrollIntoView({ block: 'center' }); }
     };
     render();
   });
@@ -230,7 +246,7 @@ async function dayPage(id, to) {
   if (d.review) sec('err', 'Разбор твоих ошибок', 'понять', d.review);
   const oldTests = (d.related || []).length ? `<div class="list">${d.related.map((r, i) => refRow(r, i + 1)).join('')}</div>` : '';
   if (d.theory) sec('th', 'Грамматика дня', 'понять', G('grammar') + fmt(d.theory) + (!oldTests ? '' : d.quiz ? `<details><summary>Тесты по теме из раздела «Грамматика» (не обязательно)</summary>${oldTests}</details>` : `<h2>Закрепи тестами</h2><p class="mute">В тестах другие предложения, чем в теории: они проверяют, что ты понял правило, а не запомнил пример. Зачёт: ${PASS}%.</p>${oldTests}`));
-  if (d.quiz && d.quiz.length) sec('qz', 'Тест дня', 'проверить', `<p class="mute">Вопросы новые и собраны по твоим ошибкам. В каждом много вариантов, порядок меняется. Засчитывается первый клик: сначала найди главный глагол и подумай, потом жми.</p>${d.quiz.map((q, i) => `<div class="qz" data-i="${i}"><p class="trq"><span class="mute">${i + 1}.</span> ${qzText(q)}</p>${q.hint ? `<p class="mute">${q.hint}</p>` : ''}<div class="opts ${qzLong(q) ? 'long' : ''}"></div><div class="trfb"></div></div>`).join('')}`);
+  if (d.quiz && d.quiz.length) sec('qz', 'Тест дня', 'проверить', `<p class="mute">Вопросы новые и собраны по твоим ошибкам. Клик только выделяет вариант, его можно поменять. Засчитывается после «Проверить». С клавиатуры: 1–4 и Enter.</p>${d.quiz.map((q, i) => `<div class="qz" data-i="${i}" tabindex="-1"><p class="trq"><span class="mute">${i + 1}.</span> ${qzText(q)}</p>${q.hint ? `<p class="mute">${q.hint}</p>` : ''}<div class="opts ${qzLong(q) ? 'long' : ''}"></div><div class="trfb"></div></div>`).join('')}`);
   const phInVw = d.date >= '2026-12-09';
   if (d.phrases && !phInVw) sec('ph', 'Фразы дня', 'выучить', `<p class="mute">Послушай каждую, повтори вслух 3 раза с той же интонацией. Специально не зубри: с завтрашнего дня они будут приходить в повторение.</p><table class="ex ph">` +
     d.phrases.map(p => `<tr><td><b>${esc(p.en)}</b>${p.note ? `<small class="mute">${p.note}</small>` : ''}</td><td>${esc(p.ru)}</td><td class="say">${sayBtns(p.en)}</td></tr>`).join('') + '</table>');

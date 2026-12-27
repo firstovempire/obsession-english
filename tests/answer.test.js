@@ -1,7 +1,7 @@
 // Тесты сравнения перевода с образцами (engine/answer.js). Запуск: npm test.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { norm, compare, pastError } from '../engine/answer.js';
+import { norm, compare, pastError, quizOptions } from '../engine/answer.js';
 
 const PHIL = ['I like talking to you about philosophy.', 'I like talking with you about philosophy.', 'I enjoy talking to you about philosophy.', 'I enjoy talking with you about philosophy.'];
 
@@ -67,4 +67,19 @@ test('фраза базы: точный ответ, другой верный, �
 });
 test('у фразы без вариантов сокращение и полная форма равны, другой ответ неверный', () => {
   assert.equal(matchPhrase('I am back', "I'm back.").exact, true); assert.equal(matchPhrase('I back', "I'm back.").ok, false);
+});
+
+/* ---------- варианты теста дня ---------- */
+const quiz = (a, ...keys) => ({ a, w: Object.fromEntries(keys.map(k => [k, 'почему'])) });
+test('тест дня: из шести вариантов показаны верный и три первые ловушки', () => {
+  assert.deepEqual(quizOptions(quiz('c', 'a', 'b', 'c', 'd', 'e', 'f')), ['c', 'a', 'b', 'd']);
+  assert.deepEqual(quizOptions(quiz('f', 'a', 'b', 'c', 'd', 'e', 'f')), ['f', 'a', 'b', 'c'], 'верный последний в списке — всё равно показан');
+});
+test('тест дня: старый выбранный ответ остаётся на экране, вариантов по-прежнему четыре', () => {
+  assert.deepEqual(quizOptions(quiz('a', 'a', 'b', 'c', 'd', 'e', 'f'), 'f'), ['a', 'b', 'c', 'f']);
+  for (const picked of ['a', 'b', undefined, 'нет такого']) assert.deepEqual(quizOptions(quiz('a', 'a', 'b', 'c', 'd', 'e', 'f'), picked), ['a', 'b', 'c', 'd']);
+});
+test('тест дня: вариантов четыре и меньше — показаны все, без повторов', () => {
+  assert.deepEqual(quizOptions(quiz('a', 'a', 'b', 'c', 'd'), 'd'), ['a', 'b', 'c', 'd']);
+  assert.deepEqual(quizOptions(quiz('b', 'a', 'b')), ['b', 'a']);
 });

@@ -30,6 +30,15 @@ export function matchPhrase(answer, main, alt = []) {
   return { ok: ok && !!norm(answer), exact: norm(answer) === norm(main), best };
 }
 
+/* тест дня: какие варианты показать. Верный ответ и первые ловушки по порядку автора, всего QUIZ_N.
+   В старых модулях вариантов 6–8: лишние не показываем, но уже выбранный раньше ответ (picked) остаётся на экране */
+export const QUIZ_N = 4;
+export function quizOptions(q, picked) {
+  const wrong = Object.keys(q.w).filter(k => k !== q.a), out = wrong.slice(0, QUIZ_N - 1);
+  if (wrong.includes(picked) && !out.includes(picked)) out[out.length - 1] = picked;
+  return [q.a, ...out];
+}
+
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 export function diff(user, model) { // подсветка: чего не хватает (ins) и что лишнее (del), по словам
   const a = user.trim().split(/\s+/).filter(Boolean), b = model.trim().split(/\s+/), k = norm;

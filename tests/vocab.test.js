@@ -282,7 +282,8 @@ test('промахи сессии: без повторов, в порядке п
 });
 
 /* ---------- дневная норма слов (normQueue) ---------- */
-import { normQueue, NORM, MORE, NORM_PATTERN, doneToday } from '../engine/vocab-core.js';
+import { normQueue, normSize, NORM, MORE, NORM_PATTERN, doneToday } from '../engine/vocab-core.js';
+const BIG = 40, STEP = 20; // размер нормы в тестах состава, от боевого NORM не зависит
 // o старых (учу, оба направления просрочены), n новых, m не угаданных; t — порядок добавления
 function bank(o, n, m) {
   const V = {}; let t = 0;
@@ -293,9 +294,9 @@ function bank(o, n, m) {
 }
 const kinds = q => q.reduce((a, x) => (a[x.en[0]]++, a), { o: 0, n: 0, m: 0 });
 
-test('норма слов: большой завал → NORM карточек, смесь 20 старых + 10 новых + 10 не угаданных', () => {
-  const q = normQueue(bank(100, 30, 30), D0);
-  assert.equal(q.length, NORM);
+test('норма слов: большой завал → BIG карточек, смесь 20 старых + 10 новых + 10 не угаданных', () => {
+  const q = normQueue(bank(100, 30, 30), D0, BIG);
+  assert.equal(q.length, BIG);
   assert.deepEqual(kinds(q), { o: 20, n: 10, m: 10 });
   assert.equal(NORM_PATTERN.length, 4);
 });
@@ -319,23 +320,23 @@ test('норма слов: слово, отвеченное сегодня в о
   assert.ok(normQueue(V, day(1)).some(x => x.en === 'o0' && x.d === 'er'));
 });
 
-test('норма слов: отвеченные сегодня уменьшают остаток; «ещё MORE» даёт новые карточки без повторов', () => {
+test('норма слов: отвеченные сегодня уменьшают остаток; «ещё STEP» даёт новые карточки без повторов', () => {
   const V = bank(100, 30, 30);
-  const first = normQueue(V, D0);
+  const first = normQueue(V, D0, BIG);
   first.forEach(x => grade(V[x.en][x.d], true, D0 + 9, D0));
-  assert.equal(doneToday(V, D0), NORM);
-  assert.deepEqual(normQueue(V, D0), []);
-  const more = normQueue(V, D0, NORM + MORE);
-  assert.equal(more.length, MORE);
+  assert.equal(doneToday(V, D0), BIG);
+  assert.deepEqual(normQueue(V, D0, BIG), []);
+  const more = normQueue(V, D0, BIG + STEP);
+  assert.equal(more.length, STEP);
   const seen = new Set(first.map(x => x.en));
   assert.ok(more.every(x => !seen.has(x.en)));
   assert.deepEqual(kinds(more), { o: 15, n: 0, m: 5 }, 'новые на сегодня кончились, их места занимают старые');
 });
 
 test('норма слов: групп не хватает → добирают другие; мало слов → отдаёт все; keep отсекает удалённые', () => {
-  assert.equal(normQueue(bank(50, 0, 0), D0).length, NORM);
+  assert.equal(normQueue(bank(50, 0, 0), D0, BIG).length, BIG);
   assert.equal(normQueue(bank(2, 1, 1), D0).length, 4);
-  assert.deepEqual(normQueue(bank(3, 0, 0), D0, NORM, en => en !== 'o1').map(x => x.en).sort(), ['o0', 'o2']);
+  assert.deepEqual(normQueue(bank(3, 0, 0), D0, BIG, en => en !== 'o1').map(x => x.en).sort(), ['o0', 'o2']);
 });
 
 test('норма слов: старые по давности, новые по порядку добавления, лимит новых в день сохраняется', () => {
@@ -354,14 +355,14 @@ function withLatest(V) { const L = new Set(); for (let i = 0; i < 8; i++) { V['z
 const count = (q, c) => q.filter(x => x.en[0] === c).length;
 
 test('последний модуль: при завале все 8 в норме, плюс 2 ранних новых, 20 старых и 10 не угаданных', () => {
-  const V = bank(100, 30, 30), L = withLatest(V), q = normQueue(V, D0, NORM, () => true, L);
-  assert.equal(q.length, NORM);
+  const V = bank(100, 30, 30), L = withLatest(V), q = normQueue(V, D0, BIG, () => true, L);
+  assert.equal(q.length, BIG);
   assert.deepEqual(['z', 'n', 'o', 'm'].map(c => count(q, c)), [8, 2, 20, 10]);
 });
 
 test('последний модуль: остаток нормы мал или исчерпан — непоказанные слова всё равно приходят', () => {
   const V = bank(100, 0, 0), L = withLatest(V);
-  normQueue(V, D0, NORM).filter(x => x.en[0] === 'o').slice(0, 30).forEach(x => grade(V[x.en][x.d], true, D0 + 9, D0));
+  normQueue(V, D0, BIG).filter(x => x.en[0] === 'o').slice(0, 30).forEach(x => grade(V[x.en][x.d], true, D0 + 9, D0));
   for (const size of [30, 35]) {
     const q = normQueue(V, D0, size, () => true, L);
     assert.equal(q.length, 8); assert.equal(count(q, 'z'), 8);
@@ -377,14 +378,14 @@ test('последний модуль: вместе с ранними новым
 
 test('последний модуль: удалённое из каталога слово не приходит; нет новых — норма из старых', () => {
   const V = bank(100, 0, 0), L = withLatest(V);
-  assert.equal(count(normQueue(V, D0, NORM, en => en !== 'z0', L), 'z'), 7);
-  assert.equal(count(normQueue(bank(100, 0, 0), D0, NORM, () => true, L), 'o'), NORM);
+  assert.equal(count(normQueue(V, D0, BIG, en => en !== 'z0', L), 'z'), 7);
+  assert.equal(count(normQueue(bank(100, 0, 0), D0, BIG, () => true, L), 'o'), BIG);
 });
 
 test('непройденное «пишу» идёт со старыми по сроку и не занимает места новых', () => {
   const V = bank(30, 20, 0);
   for (let i = 0; i < 40; i++) V['r' + i] = { er: { lv: 0, k: 1, due: day(2), n: 1, l: 0, first: day(-9) }, re: fresh(day(-9)), t: i };
-  const q = normQueue(V, D0);
+  const q = normQueue(V, D0, BIG);
   assert.equal(count(q, 'n'), 10);
   assert.ok(count(q, 'r') > 0 && count(q, 'o') > 0);
   assert.equal(count(q, 'r') + count(q, 'o'), 30);
@@ -459,4 +460,13 @@ test('фраза в прогоне «рус → англ»: ответ идёт 
 
 test('оценка сайта: написал верно → угадал, неверно → не угадал, не писал → решает ученик', () => {
   assert.equal(suggest(true, true), 1); assert.equal(suggest(true, false), 0); assert.equal(suggest(false, false), null);
+});
+
+test('размер нормы — по минутам плана: 5 мин → 15, 10 → 30, слов в плане нет → NORM', () => {
+  assert.deepEqual([5, 10, 0, undefined].map(normSize), [15, 30, NORM, NORM]);
+  const V = bank(100, 30, 30), q = normQueue(V, D0, normSize(5));
+  assert.equal(q.length, 15);
+  q.slice(0, 6).forEach(x => grade(V[x.en][x.d], true, D0 + 9, D0));
+  assert.equal(normQueue(V, D0, normSize(5)).length, 9, 'отвеченные сегодня вычитаются');
+  assert.equal(normQueue(V, D0, normSize(5) + MORE).length, 9 + MORE);
 });

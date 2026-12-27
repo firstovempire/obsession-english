@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 import { dupes, TAGS, POS, posOk } from '../engine/vocab-core.js';
+import { QUIZ_N } from '../engine/answer.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const C = p => path.join(ROOT, 'content', p);
@@ -90,12 +91,12 @@ for (const f of walk(C('days')).sort()) {
     t.a.forEach(a => { if (known.has(norm(a))) err(where, `перевод «${t.ru}»: ответ «${a}» совпадает с теорией или фразами дня`); });
   });
   (d.warmup || []).forEach(t => { if (t.topic && !refOk(t.topic)) err(where, `warmup topic '${t.topic}' не найден`); });
-  /* тест дня: от 6 вариантов (мало вариантов = подсказка), у каждого объяснение, вопросы без повторов в модуле */
+  /* тест дня: ровно 4 варианта (в модулях до 28.12.2026 бывает больше, сайт показывает 4), у каждого объяснение, вопросы без повторов в модуле */
   const qseen = new Set();
   (d.quiz || []).forEach((q, i) => {
     const qw = `тест дня ${i + 1}`, keys = Object.keys(q.w || {});
     if (!q.q || !q.a) return err(where, `${qw}: нужны q и a`);
-    if (keys.length < 6) err(where, `${qw}: вариантов ${keys.length}, нужно от 6`);
+    if (keys.length < QUIZ_N || (date >= '2026-12-28' && keys.length > QUIZ_N)) err(where, `${qw}: вариантов ${keys.length}, нужно ${QUIZ_N}`);
     if (!keys.includes(q.a)) err(where, `${qw}: ответ '${q.a}' не среди вариантов`);
     keys.forEach(k => { if (!String(q.w[k] || '').trim()) err(where, `${qw}: нет объяснения для «${k}»`); });
     if (qseen.has(q.q + '|' + q.a)) err(where, `${qw}: повтор вопроса`); qseen.add(q.q + '|' + q.a);

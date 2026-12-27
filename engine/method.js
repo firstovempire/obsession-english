@@ -63,6 +63,8 @@ const hasModule = k => CAT.days.some(d => d.id === k);
 const studyDay = () => { const t = new Date(), k = iso(t), y = new Date(t); y.setDate(t.getDate() - 1);
   if (!hasModule(k) && hasModule(iso(y)) && !(S.plan[iso(y)] || {}).closed) return y;
   if (!(S.plan[k] || {}).closed) return t; const n = new Date(t); n.setDate(t.getDate() + 1); return hasModule(iso(n)) ? n : t; };
+/* минуты блока «Слова» в плане учебного дня; блока нет → 0. По ним тренажёр считает норму карточек */
+export const vocabMin = () => { const d = studyDay(), b = blocksFor(d, S.plan[iso(d)] || {}).find(x => x.href === '#/vocab'); return b ? b.min : 0; };
 const selDate = () => sel ? new Date(sel + 'T12:00') : studyDay();
 /* крупный вход в модуль того дня, чей план показан; модуля нет → последний модуль и что делать */
 function moduleCard(k, isToday) {
